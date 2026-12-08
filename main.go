@@ -1,41 +1,47 @@
-// Command zanders.cloud renders the site: every Markdown page under content/ goes through one
-// HTML template, and the files in static/ are copied alongside.
+// Command zanders.cloud renders the site: content.yaml holds everything the site says, and every
+// theme under themes/ shows all of it in its own way.
 //
 //	go run .                       build into public/
 //	go run . -serve localhost:1111 serve public/, rebuilding on every request
+//
+// Each theme is a folder with a page.html template and whatever files it needs (style.css);
+// it is published at /<theme>/. The front page is the default theme with a small script that
+// jumps to a random theme, so visitors with JavaScript get a different look each time and
+// everyone else still gets a whole page.
 package main
 
 import (
 	"bytes"
+	"crypto/sha1"
+	"encoding/hex"
 	"errors"
 	"flag"
 	"fmt"
 	"html/template"
-	"io"
 	"io/fs"
 	"log"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
+	"regexp"
+	"slices"
+	"strconv"
 	"strings"
 	"sync"
+	texttemplate "text/template"
+	"unicode/utf8"
 
-	"github.com/alecthomas/chroma/v3"
-	chromahtml "github.com/alecthomas/chroma/v3/formatters/html"
-	"github.com/alecthomas/chroma/v3/lexers"
-	highlighting "github.com/yuin/goldmark-highlighting/v3"
-	"github.com/yuin/goldmark/v2/extension"
-	"github.com/yuin/goldmark/v2/parser"
-	"github.com/yuin/goldmark/v2/renderer/html"
 	"go.yaml.in/yaml/v3"
 )
 
 func main() {
 	s := site{}
-	flag.StringVar(&s.contentDir, "content", "content", "directory of Markdown pages")
+	flag.StringVar(&s.contentPath, "content", "content.yaml", "everything the site says")
+	flag.StringVar(&s.themesDir, "themes", "themes", "directory of themes, one folder each")
 	flag.StringVar(&s.staticDir, "static", "static", "directory of files copied as they are")
-	flag.StringVar(&s.templatePath, "template", "templates/page.html", "HTML template every page is rendered into")
 	flag.StringVar(&s.outDir, "out", "public", "output directory; emptied on every build")
+	flag.StringVar(&s.defaultTheme, "default", "man", "theme shown on / without JavaScript")
 	serve := flag.String("serve", "", "serve the site on this address, rebuilding on every request")
 	flag.Parse()
 
@@ -48,30 +54,118 @@ func main() {
 }
 
 type site struct {
-	contentDir, staticDir, templatePath, outDir string
+	contentPath, themesDir, staticDir, outDir, defaultTheme string
 }
 
-// frontMatter is the YAML block between the two `---` lines that opens every page.
-type frontMatter struct {
-	Title       string `yaml:"title"`
-	Description string `yaml:"description"`
+// Content is content.yaml. Text fields may hold Markdown-style links, [text](https://...).
+type Content struct {
+	Name        string   `yaml:"name"`
+	Formerly    string   `yaml:"formerly"` // optional; themes may joke about it, none must show it
+	Handle      string   `yaml:"handle"`
+	Greeting    string   `yaml:"greeting"`
+	Description string   `yaml:"description"` // the <meta> description, not shown on the page
+	Location    string   `yaml:"location"`
+	Host        string   `yaml:"host"`
+	OS          string   `yaml:"os"`
+	Editor      string   `yaml:"editor"`
+	WM          string   `yaml:"wm"`
+	Work        string   `yaml:"work"`
+	Intro       string   `yaml:"intro"`
+	Interests   []string `yaml:"interests"`
+	Languages   []string `yaml:"languages"`
+	About       []string `yaml:"about"`
+	Facts       []string `yaml:"facts"`
+	Hobbies     []string `yaml:"hobbies"`
+	Links       []Link   `yaml:"links"`
 }
 
-// page is what the template sees.
+type Link struct {
+	Name  string `yaml:"name"`
+	Label string `yaml:"label"`
+	URL   string `yaml:"url"`
+	Note  string `yaml:"note"`
+}
+
+// Texts is every piece of text that each theme must show, as plain text (links reduced to
+// their words). main_test.go checks every theme against it.
+func (c Content) Texts() []string {
+	t := []string{c.Name, c.Handle, c.Greeting, c.Location, c.Host, c.OS, c.Editor, c.WM, c.Work, c.Intro}
+	t = append(t, c.Interests...)
+	t = append(t, c.Languages...)
+	t = append(t, c.About...)
+	t = append(t, c.Facts...)
+	t = append(t, c.Hobbies...)
+	for _, l := range c.Links {
+		t = append(t, l.Name, l.Label, l.Note)
+	}
+	for i := range t {
+		t[i] = plain(t[i])
+	}
+	return slices.DeleteFunc(t, func(s string) bool { return s == "" })
+}
+
+func loadContent(path string) (Content, error) {
+	var c Content
+	src, err := os.ReadFile(path)
+	if err != nil {
+		return c, err
+	}
+	dec := yaml.NewDecoder(bytes.NewReader(src))
+	dec.KnownFields(true) // a misspelt key is an error, not a silently missing line
+	if err := dec.Decode(&c); err != nil {
+		return c, fmt.Errorf("%s: %w", path, err)
+	}
+	required := map[string]string{
+		"name": c.Name, "handle": c.Handle, "greeting": c.Greeting, "description": c.Description,
+		"location": c.Location, "host": c.Host, "os": c.OS, "editor": c.Editor, "wm": c.WM,
+		"work": c.Work, "intro": c.Intro,
+	}
+	for _, key := range slices.Sorted(maps.Keys(required)) {
+		if strings.TrimSpace(required[key]) == "" {
+			return c, fmt.Errorf("%s: %s is required", path, key)
+		}
+	}
+	for _, l := range c.Links {
+		if l.Name == "" || !strings.HasPrefix(l.URL, "https://") {
+			return c, fmt.Errorf("%s: every link needs a name and an https:// url", path)
+		}
+	}
+	return c, nil
+}
+
+// page is what a theme's template sees.
 type page struct {
-	frontMatter
-	Content template.HTML
+	C       Content
+	Theme   string   // this theme's name, which is also its folder and URL
+	Themes  []string // every theme, sorted
+	Next    string   // the theme after this one, for the shuffle link without JavaScript
+	IsIndex bool     // rendering / rather than /<theme>/
 }
+
+// sharedFile holds the partials every theme uses: the <head>, and the 404 page. plainFile is the
+// text/template for /index.txt, the version for curl and other text-only clients.
+const (
+	sharedFile = "_shared.html"
+	plainFile  = "_plain.txt"
+)
 
 func (s site) build() error {
 	switch filepath.Clean(s.outDir) {
-	case ".", "/", filepath.Clean(s.contentDir), filepath.Clean(s.staticDir):
+	case ".", "/", filepath.Clean(s.themesDir), filepath.Clean(s.staticDir):
 		return fmt.Errorf("refusing to empty %q to build into it", s.outDir)
 	}
-	tmpl, err := template.ParseFiles(s.templatePath)
+	c, err := loadContent(s.contentPath)
 	if err != nil {
 		return err
 	}
+	themes, err := s.themes()
+	if err != nil {
+		return err
+	}
+	if !slices.Contains(themes, s.defaultTheme) {
+		return fmt.Errorf("default theme %q is not one of %v", s.defaultTheme, themes)
+	}
+
 	if err := os.RemoveAll(s.outDir); err != nil {
 		return err
 	}
@@ -79,52 +173,101 @@ func (s site) build() error {
 		return fmt.Errorf("copying static files: %w", err)
 	}
 
-	md := newMarkdown()
-	return filepath.WalkDir(s.contentDir, func(path string, d fs.DirEntry, err error) error {
-		if err != nil || d.IsDir() || filepath.Ext(path) != ".md" {
-			return err
-		}
-		rel, err := filepath.Rel(s.contentDir, path)
+	shared := filepath.Join(s.themesDir, sharedFile)
+	for i, theme := range themes {
+		dir := filepath.Join(s.themesDir, theme)
+		tmpl, err := template.New("page.html").Funcs(funcs).ParseFiles(shared, filepath.Join(dir, "page.html"))
 		if err != nil {
 			return err
 		}
-		src, err := os.ReadFile(path)
+		p := page{C: c, Theme: theme, Themes: themes, Next: themes[(i+1)%len(themes)]}
+		if err := render(tmpl, "page.html", p, filepath.Join(s.outDir, theme, "index.html")); err != nil {
+			return fmt.Errorf("theme %s: %w", theme, err)
+		}
+		if err := copyAssets(dir, filepath.Join(s.outDir, theme)); err != nil {
+			return fmt.Errorf("theme %s: %w", theme, err)
+		}
+		if theme == s.defaultTheme {
+			p.IsIndex = true
+			if err := render(tmpl, "page.html", p, filepath.Join(s.outDir, "index.html")); err != nil {
+				return fmt.Errorf("theme %s as index: %w", theme, err)
+			}
+			if err := render(tmpl, "404", p, filepath.Join(s.outDir, "404.html")); err != nil {
+				return fmt.Errorf("404 page: %w", err)
+			}
+		}
+	}
+
+	txt, err := texttemplate.New(plainFile).Funcs(textFuncs).ParseFiles(filepath.Join(s.themesDir, plainFile))
+	if err != nil {
+		return err
+	}
+	var out bytes.Buffer
+	if err := txt.Execute(&out, page{C: c, Themes: themes}); err != nil {
+		return fmt.Errorf("plain text: %w", err)
+	}
+	return writeNew(filepath.Join(s.outDir, "index.txt"), out.Bytes())
+}
+
+// themes lists the folders under themesDir that hold a page.html.
+func (s site) themes() ([]string, error) {
+	entries, err := os.ReadDir(s.themesDir)
+	if err != nil {
+		return nil, err
+	}
+	var themes []string
+	for _, e := range entries {
+		if !e.IsDir() {
+			continue
+		}
+		if _, err := os.Stat(filepath.Join(s.themesDir, e.Name(), "page.html")); err == nil {
+			themes = append(themes, e.Name())
+		}
+	}
+	if len(themes) == 0 {
+		return nil, fmt.Errorf("no themes in %s", s.themesDir)
+	}
+	return themes, nil // ReadDir sorts by name
+}
+
+func render(tmpl *template.Template, name string, p page, dst string) error {
+	var out bytes.Buffer
+	if err := tmpl.ExecuteTemplate(&out, name, p); err != nil {
+		return err
+	}
+	return writeNew(dst, out.Bytes())
+}
+
+// copyAssets copies a theme's files, all but its template, next to its rendered page.
+func copyAssets(src, dst string) error {
+	return filepath.WalkDir(src, func(path string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || path == filepath.Join(src, "page.html") {
+			return err
+		}
+		rel, err := filepath.Rel(src, path)
 		if err != nil {
 			return err
 		}
-		p, err := md.render(src)
+		b, err := os.ReadFile(path)
 		if err != nil {
-			return fmt.Errorf("%s: %w", path, err)
-		}
-		var out bytes.Buffer
-		if err := tmpl.Execute(&out, p); err != nil {
-			return fmt.Errorf("%s: %w", path, err)
-		}
-		dst := filepath.Join(s.outDir, outputPath(rel))
-		if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
 			return err
 		}
-		// O_EXCL: two sources mapping to one output (about.md and about/index.md, or a static
-		// file) is a mistake, not something to settle by build order.
-		f, err := os.OpenFile(dst, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
-		if err != nil {
-			return fmt.Errorf("%s: %w", path, err)
-		}
-		_, err = f.Write(out.Bytes())
-		return errors.Join(err, f.Close())
+		return writeNew(filepath.Join(dst, rel), b)
 	})
 }
 
-// outputPath maps content/x.md to x/index.html, so pages get clean URLs (/x/) from a plain file
-// server. index.md stays index.html, and 404.md becomes the 404.html static-web-server serves
-// for missing pages.
-func outputPath(rel string) string {
-	stem := strings.TrimSuffix(rel, ".md")
-	switch filepath.Base(stem) {
-	case "index", "404":
-		return stem + ".html"
+// writeNew refuses to overwrite: two things writing one output path (a theme named like a
+// static folder, say) is a mistake, not something to settle by build order.
+func writeNew(dst string, b []byte) error {
+	if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+		return err
 	}
-	return filepath.Join(stem, "index.html")
+	f, err := os.OpenFile(dst, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+	if err != nil {
+		return err
+	}
+	_, err = f.Write(b)
+	return errors.Join(err, f.Close())
 }
 
 // serve rebuilds the whole site before answering each request, so an edit shows on the next
@@ -146,84 +289,98 @@ func (s site) serve(addr string) error {
 	}))
 }
 
-type markdown struct {
-	parser   parser.Parser
-	renderer html.Renderer
+// Template functions.
+
+var funcs = template.FuncMap{
+	"inline": inline,
+	"plain":  plain,
+	"yq":     yamlQuote,
+	"kebab":  kebab,
+	"hash":   shortHash,
+	"upper":  strings.ToUpper,
+	"lower":  strings.ToLower,
+	"join":   strings.Join,
+	"split":  strings.Fields,
 }
 
-func newMarkdown() markdown {
-	return markdown{
-		parser: parser.New(
-			parser.WithAutoHeadingID(),
-			parser.WithAttribute(), // `## Heading {#id .class}`
-			parser.WithExtensions(
-				extension.NewGFMParser(),
-				extension.NewTypographerParser(),
-				highlighting.NewParser(),
-			),
-		),
-		renderer: html.New(
-			// The content is ours, so raw HTML in it is allowed through.
-			html.WithUnsafe(),
-			html.WithExtensions(
-				extension.NewGFMHTMLRenderer(),
-				// Classes rather than inline colours, so the palette lives in style.css.
-				highlighting.NewHTMLRenderer(highlighting.WithFormatterOptions(chromahtml.WithClasses(true))),
-			),
-		),
-	}
+var linkRE = regexp.MustCompile(`\[([^\]]+)\]\((https://[^)\s]+)\)`)
+
+// inline escapes text for HTML and turns its [text](https://...) links into <a> elements.
+func inline(s string) template.HTML {
+	return template.HTML(linkRE.ReplaceAllString(template.HTMLEscapeString(s), `<a href="$2">$1</a>`))
 }
 
-func (m markdown) render(src []byte) (page, error) {
-	fm, body, err := splitFrontMatter(src)
-	if err != nil {
-		return page{}, err
-	}
-	var buf bytes.Buffer
-	if err := m.renderer.Render(&buf, body, m.parser.Parse(body)); err != nil {
-		return page{}, err
-	}
-	return page{frontMatter: fm, Content: template.HTML(buf.String())}, nil
+// plain reduces [text](url) links to their text.
+func plain(s string) string {
+	return linkRE.ReplaceAllString(s, "$1")
 }
 
-// splitFrontMatter separates the YAML front matter from the Markdown body. Front matter is
-// required, since every page needs a title, and unknown keys are an error so a typo can't
-// silently drop a value.
-func splitFrontMatter(src []byte) (frontMatter, []byte, error) {
-	var fm frontMatter
-	src = bytes.ReplaceAll(src, []byte("\r\n"), []byte("\n"))
-	rest, ok := bytes.CutPrefix(src, []byte("---\n"))
-	if !ok {
-		return fm, nil, errors.New("missing front matter: the file must start with a --- line")
+var yamlBareRE = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9 ._/+()-]*$`)
+
+// yamlQuote shows text as a YAML scalar, quoted only when it has to be, with any links kept.
+func yamlQuote(s string) template.HTML {
+	if yamlBareRE.MatchString(plain(s)) {
+		return inline(s)
 	}
-	head, body, ok := bytes.Cut(rest, []byte("\n---\n"))
-	if !ok {
-		return fm, nil, errors.New("front matter is not closed with a --- line")
-	}
-	dec := yaml.NewDecoder(bytes.NewReader(head))
-	dec.KnownFields(true)
-	if err := dec.Decode(&fm); err != nil && !errors.Is(err, io.EOF) {
-		return fm, nil, fmt.Errorf("front matter: %w", err)
-	}
-	if fm.Title == "" {
-		return fm, nil, errors.New("front matter: title is required")
-	}
-	return fm, body, nil
+	q := strconv.Quote(s)
+	return template.HTML(`"`) + inline(q[1:len(q)-1]) + template.HTML(`"`)
 }
 
-// The terminal lexer highlights a shell session with a starship-style prompt: a context line
-// such as "~ @ nostromo", then commands after "❯", then their output. Chroma's own
-// shell-session lexer only recognises $, #, % and > as prompts.
-func init() {
-	lexers.Register(chroma.MustNewLexer(
-		&chroma.Config{Name: "Terminal", Aliases: []string{"terminal"}, EnsureNL: true},
-		func() chroma.Rules {
-			return chroma.Rules{"root": {
-				{Pattern: `^(❯)(\s*)(.*\n?)`, Type: chroma.ByGroups(chroma.GenericPrompt, chroma.Text, chroma.Using("bash"))},
-				{Pattern: `^(\S+)( @ )(\S+)(\n?)`, Type: chroma.ByGroups(chroma.NameVariable, chroma.Punctuation, chroma.NameLabel, chroma.Text)},
-				{Pattern: `^.+\n?`, Type: chroma.GenericOutput},
-				{Pattern: `\n`, Type: chroma.Text},
-			}}
-		},
-	))
+var nonAlnumRE = regexp.MustCompile(`[^a-z0-9]+`)
+
+// kebab turns "Cloud Native" into "cloud-native".
+func kebab(s string) string {
+	return strings.Trim(nonAlnumRE.ReplaceAllString(strings.ToLower(plain(s)), "-"), "-")
+}
+
+// shortHash gives text a stable, git-looking seven-character hash.
+func shortHash(s string) string {
+	sum := sha1.Sum([]byte(s))
+	return hex.EncodeToString(sum[:])[:7]
+}
+
+// Functions for the plain-text template.
+
+var textFuncs = texttemplate.FuncMap{
+	"upper": strings.ToUpper,
+	"join":  strings.Join,
+	"urls":  urls,
+	"wrap":  wrap,
+	"underline": func(s, ch string) string {
+		return strings.Repeat(ch, utf8.RuneCountInString(s))
+	},
+}
+
+// textWidth is where wrap breaks lines: comfortably inside an 80-column terminal.
+const textWidth = 78
+
+// wrap reduces links in s to their text, then word-wraps it to textWidth. The first line starts
+// with prefix ("  * "), and the rest are indented to line up under it.
+func wrap(prefix, s string) string {
+	indent := strings.Repeat(" ", utf8.RuneCountInString(prefix))
+	var b strings.Builder
+	line, n := prefix, utf8.RuneCountInString(prefix)
+	empty := true
+	for _, w := range strings.Fields(plain(s)) {
+		wn := utf8.RuneCountInString(w)
+		if !empty && n+1+wn > textWidth {
+			b.WriteString(line + "\n")
+			line, n, empty = indent, len(indent), true
+		}
+		if !empty {
+			line, n = line+" ", n+1
+		}
+		line, n, empty = line+w, n+wn, false
+	}
+	b.WriteString(line)
+	return b.String()
+}
+
+// urls lists the links in s as "text: url", for the plain-text version to print under it.
+func urls(s string) []string {
+	var out []string
+	for _, m := range linkRE.FindAllStringSubmatch(s, -1) {
+		out = append(out, m[1]+": "+m[2])
+	}
+	return out
 }

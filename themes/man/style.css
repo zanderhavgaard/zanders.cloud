@@ -1,0 +1,87 @@
+/* man zander: a Unix manual page in a terminal pager. */
+
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(/fonts/ibm-plex-mono-400.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 700; font-display: swap; src: url(/fonts/ibm-plex-mono-700.woff2) format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --bg: #1b1b1b;
+  --text: #cfcfcf;
+  --bold: #ffffff;
+  --under: #7fd4ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.6 "IBM Plex Mono", ui-monospace, monospace;
+}
+
+a { color: var(--under); text-underline-offset: 3px; }
+a:hover { color: #c2ebff; }
+:focus-visible { outline: 2px solid var(--under); outline-offset: 2px; }
+b, h2, dt { color: var(--bold); font-weight: 700; }
+u { color: var(--under); text-underline-offset: 3px; }
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.man {
+  flex-grow: 1;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--bold);
+}
+
+section { display: flex; flex-direction: column; gap: 4px; }
+h2 { margin: 0; font-size: inherit; }
+section > p, section > dl, section > ul { margin: 0 0 0 clamp(16px, 7vw, 56px); }
+section > p + p { margin-top: 12px; }
+
+.name { font-size: clamp(17px, 3vw, 28px); }
+.opt { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+
+dl {
+  display: grid;
+  grid-template-columns: minmax(120px, max-content) minmax(0, 1fr);
+  gap: 8px 28px;
+}
+dd { margin: 0; }
+
+ul { padding: 0; list-style: none; }
+ul li::before { content: "· "; color: var(--bold); }
+
+@media (max-width: 560px) {
+  .mid { display: none; }
+  dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  dd { margin: 0 0 10px 24px; }
+}
+
+/* less(1)'s prompt line, in reverse video. */
+.pager {
+  position: sticky;
+  bottom: 0;
+  background: var(--text);
+  color: var(--bg);
+  padding: 2px 16px;
+  font-size: 15px;
+}
+.pager a { color: var(--bg); font-weight: 700; }

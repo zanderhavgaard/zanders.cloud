@@ -1,0 +1,92 @@
+/* git log --graph: the content as commit history, hobbies on a branch of their own. */
+
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(/fonts/jetbrains-mono-var.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-var.woff2) format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --text: #d4d8de;
+  --dim: #8b949e;
+  --rule: #262b33;
+  --lane1: #f78166;
+  --lane2: #a5d6ff;
+  --hash: #e3b341;
+  --ref: #56d4dd;
+  --branch: #7ee787;
+  --link: #79c0ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/1.55 "JetBrains Mono", ui-monospace, monospace;
+}
+
+a { color: var(--link); text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:hover { color: #b6dcff; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.dim { color: var(--dim); }
+.p { color: var(--lane1); }
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+header { display: flex; flex-direction: column; gap: 12px; }
+.prompt { color: var(--dim); }
+h1 {
+  margin: 0;
+  font: 800 clamp(36px, 6vw, 72px)/1.02 Inter, system-ui, sans-serif;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+/* The graph: lane 1 is main, lane 2 the off-hours branch. Each row draws its own slice of the
+   lines, so rows can be any height. */
+.row { display: flex; }
+.g { position: relative; width: 52px; flex: none; }
+.g::before { content: ""; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: var(--lane1); }
+.first .g::before { top: 22px; }
+.last .g::before { bottom: auto; height: 17px; }
+.b .g::after { content: ""; position: absolute; left: 35px; top: 0; bottom: 0; width: 2px; background: var(--lane2); }
+.dot {
+  position: absolute;
+  left: 9px;
+  top: 12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--lane1);
+  background: var(--bg);
+}
+.b .dot { left: 29px; border-color: var(--lane2); }
+.merge .dot { background: var(--lane1); }
+.g svg { position: absolute; left: 0; width: 52px; fill: none; stroke: var(--lane2); stroke-width: 2; }
+.merge svg { top: 22px; height: calc(100% - 22px); }
+.fork svg { top: 0; height: 17px; }
+
+.msg { padding: 6px 0 22px; min-width: 0; }
+.msg > div + div { margin-top: 4px; }
+.last .msg { padding-bottom: 0; }
+.hash { color: var(--hash); }
+.ref { color: var(--ref); }
+.branch { color: var(--branch); }
+.subject { color: #ffffff; font-weight: 700; }
+
+.remote {
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.remotes { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 24px; }

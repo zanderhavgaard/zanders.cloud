@@ -1,0 +1,55 @@
+# Everything zanders.cloud says. Every theme in themes/ shows all of it, in its own way, and so
+# does the plain-text version; `go test` fails if one of them leaves something out.
+#
+# Text may hold links written as [text](https://...). Unknown keys are an error.
+
+name: Zander Hornung Havgaard
+formerly: Zander Havgaard # optional: a theme may mention it, none has to
+handle: zander
+greeting: Hi there, I'm zander!
+description: Software development and operations in Copenhagen. Cloud native, Kubernetes, Linux and FOSS.
+
+location: Copenhagen
+host: nostromo
+os: Arch Linux
+editor: NeoVim
+wm: tiling
+
+work: I'm currently hacking @ [green.ai](https://green.ai) in Copenhagen.
+intro: I do a bit of everything within software development and operations.
+
+interests:
+  - Cloud Native
+  - DevOps
+  - CI/CD
+  - Running everything in Kubernetes
+  - Operations and observability
+  - Linux system administration
+
+languages: [python, golang, rust]
+
+about:
+  - I'm a big fan of FOSS, Linux, tiling WMs and NeoVim.
+  - I'm active in the meetup scene, and I help organize CNCF meetups in Copenhagen. If you see me, please come and say hi, I'd love to chat!
+
+facts:
+  - I name all of my computers after spaceships, real and fictional.
+  - I run Arch Linux (btw).
+  - This website is hosted on my pet Kubernetes cluster running Talos Linux!
+
+hobbies:
+  - obsessing over my dotfiles and NeoVim configuration
+  - trying to brew the perfect cup of filter coffee
+  - building and collecting (mechanical) keyboards
+  - DnD
+  - cyberpunk (the genre)
+  - cyberpunk (the pen and paper RPG)
+
+links:
+  - name: GitHub
+    label: "@zanderhavgaard"
+    url: https://github.com/zanderhavgaard
+  - name: LinkedIn
+    label: zanderhavgaard
+    url: https://linkedin.com/in/zanderhavgaard
+    note: I rarely look at it. Feel free to contact me there, but don't expect a quick answer.

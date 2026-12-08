@@ -1,0 +1,81 @@
+{{template "open" .}}
+<body>
+{{template "noscript" .}}
+<div class="wrap">
+  <header>
+    <div class="pills">
+      <span class="pill kind">kind: Engineer</span>
+      <span class="pill">namespace: {{kebab .C.Location}}</span>
+      <span class="pill ok">● Running</span>
+    </div>
+    <h1>{{.C.Name}}</h1>
+    <p class="lede">{{inline .C.Work}}</p>
+  </header>
+
+  <main class="term">
+    <div class="chrome"><i></i><i></i><i></i><span>{{.C.Handle}}@{{.C.Host}}: ~</span></div>
+{{- $name := kebab .C.Name}}
+<pre><span class="p">❯</span> kubectl get engineers -n {{kebab .C.Location}}
+<span class="c">{{printf "%-*s  %s" (len $name) "NAME" "STATUS"}}</span>
+{{$name}}  <span class="p">Running</span>
+
+<span class="p">❯</span> kubectl get engineer {{$name}} -o yaml
+<span class="k">apiVersion</span>: people.zanders.cloud/v1
+<span class="k">kind</span>: Engineer
+<span class="k">metadata</span>:
+  <span class="k">name</span>: {{$name}}
+  <span class="k">namespace</span>: {{kebab .C.Location}}
+  <span class="k">labels</span>:
+    <span class="k">os</span>: {{kebab .C.OS}}
+    <span class="k">editor</span>: {{kebab .C.Editor}}
+    <span class="k">wm</span>: {{kebab .C.WM}}
+  <span class="k">annotations</span>:
+    <span class="k">display-name</span>: <span class="v">{{yq .C.Name}}</span>
+{{- with .C.Formerly}}
+    <span class="k">formerly</span>: <span class="v">{{yq .}}</span>
+{{- end}}
+<span class="k">spec</span>:
+  <span class="k">greeting</span>: <span class="v">{{yq .C.Greeting}}</span>
+  <span class="k">intro</span>: <span class="v">{{yq .C.Intro}}</span>
+  <span class="k">work</span>: <span class="v">{{yq .C.Work}}</span>
+  <span class="k">location</span>: <span class="v">{{yq .C.Location}}</span>
+  <span class="k">host</span>: <span class="v">{{yq .C.Host}}</span>
+  <span class="k">setup</span>:
+    <span class="k">os</span>: <span class="v">{{yq .C.OS}}</span>
+    <span class="k">editor</span>: <span class="v">{{yq .C.Editor}}</span>
+    <span class="k">wm</span>: <span class="v">{{yq .C.WM}}</span>
+  <span class="k">interests</span>:
+{{- range .C.Interests}}
+    - <span class="v">{{yq .}}</span>
+{{- end}}
+  <span class="k">languages</span>: [{{join .C.Languages ", "}}]
+  <span class="k">about</span>:
+{{- range .C.About}}
+    - <span class="v">{{yq .}}</span>
+{{- end}}
+  <span class="k">facts</span>:
+{{- range .C.Facts}}
+    - <span class="v">{{yq .}}</span>
+{{- end}}
+  <span class="k">offHours</span>:
+{{- range .C.Hobbies}}
+    - <span class="v">{{yq .}}</span>
+{{- end}}
+  <span class="k">contact</span>:
+{{- range .C.Links}}
+    - <span class="k">name</span>: {{.Name}}
+      <span class="k">handle</span>: <span class="v">{{yq .Label}}</span>
+      <span class="k">url</span>: <a href="{{.URL}}">{{.URL}}</a>
+{{- with .Note}}
+      <span class="k">note</span>: <span class="v">{{yq .}}</span>
+{{- end}}
+{{- end}}
+<span class="k">status</span>:
+  <span class="k">phase</span>: Running
+
+<span class="p">❯</span> kubectl apply -f <a href="/{{.Next}}/" data-shuffle>another-theme.yaml</a>
+<span class="p">❯</span> <span class="cursor"></span></pre>
+  </main>
+</div>
+</body>
+</html>

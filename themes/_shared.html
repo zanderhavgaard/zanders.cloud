@@ -1,0 +1,68 @@
+{{/* Partials every theme uses. A theme's page.html starts with {{template "open" .}}, puts
+{{template "noscript" .}} first in its <body>, and gives its shuffle link data-shuffle. */}}
+
+{{define "open" -}}
+<!doctype html>
+<html lang="en" data-theme="{{.Theme}}" data-themes="{{join .Themes " "}}">
+<head>
+  <meta charset="utf-8">
+  {{- if .IsIndex}}
+  {{/* Before anything else loads: jump to a random theme, other than the one seen last. */}}
+  <script>
+    (function () {
+      var themes = {{.Themes}}, last = null;
+      try { last = localStorage.getItem("zc-theme"); } catch (e) {}
+      var pool = themes.filter(function (t) { return t !== last; });
+      if (!pool.length) pool = themes;
+      location.replace("/" + pool[Math.floor(Math.random() * pool.length)] + "/");
+    })();
+  </script>
+  {{- end}}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.C.Name}} · zanders.cloud</title>
+  <meta name="description" content="{{.C.Description}}">
+  <link rel="canonical" href="https://zanders.cloud/">
+  <link rel="alternate" type="text/plain" href="/index.txt" title="Plain text">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/{{.Theme}}/style.css">
+  <script src="/shuffle.js" defer></script>
+</head>
+{{- end}}
+
+{{define "noscript" -}}
+{{- if .IsIndex}}
+<noscript>
+  <div style="font: 14px/1.5 system-ui, sans-serif; padding: 8px 16px; background: #fff8c5; color: #1f1f1f; border-bottom: 1px solid #d4c15a">
+    No JavaScript, no random theme: this is the {{.Theme}} one. Try another:
+    {{- range .Themes}} <a style="color: #1f1f1f" href="/{{.}}/">{{.}}</a>{{end}},
+    or <a style="color: #1f1f1f" href="/index.txt">plain text</a> (also: <code>curl zanders.cloud/index.txt</code>).
+  </div>
+</noscript>
+{{- end}}
+{{- end}}
+
+{{define "404" -}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Not found · zanders.cloud</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f1214; color: #d6dde0; font: 17px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+    main { padding: 24px; max-width: 40rem; }
+    .p { color: #7ee787; }
+    .o { color: #8a979c; }
+    a { color: #7ee787; }
+  </style>
+</head>
+<body>
+  <main>
+    <div><span class="p">❯</span> cat this-page</div>
+    <div class="o">cat: this-page: No such file or directory</div>
+    <p>Lost in space. Head back to <a href="/">{{.C.Name}}</a>'s front page.</p>
+  </main>
+</body>
+</html>
+{{- end}}

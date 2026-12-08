@@ -1,0 +1,84 @@
+{{template "open" .}}
+<body>
+{{template "noscript" .}}
+<div class="desktop">
+  <nav class="topbar" aria-label="Workspaces">
+    <span class="workspaces">
+      <span class="ws on">1</span><span class="ws">2</span><span class="ws">3</span><span class="ws">4</span>
+    </span>
+    <span class="dim">{{.C.Handle}}@{{.C.Host}}</span>
+    <a href="/{{.Next}}/" data-shuffle>[ change theme ]</a>
+  </nav>
+
+  <main class="tiles">
+    <section class="pane active readme">
+      <div class="title">~/README.md</div>
+      <div class="content">
+        <div class="term">
+          <div><span class="accent">~</span> <span class="dim">@</span> <span class="blue">{{.C.Host}}</span></div>
+          <div><span class="accent">❯</span> <span class="blue">cat</span> hello.txt</div>
+          <div class="dim">{{.C.Greeting}}</div>
+        </div>
+        <h1><span class="dim"># </span>{{.C.Name}}</h1>
+        <ul class="md">
+          <li>{{inline .C.Work}}</li>
+          <li>{{inline .C.Intro}}</li>
+          {{- range .C.About}}
+          <li>{{inline .}}</li>
+          {{- end}}
+        </ul>
+      </div>
+    </section>
+
+    <section class="pane interests">
+      <div class="title">~/interests.yaml</div>
+      <div class="content code">
+        <div><span class="key">interests</span>:</div>
+        {{- range .C.Interests}}
+        <div class="indent">- {{.}}</div>
+        {{- end}}
+        <div><span class="key">languages</span>: [{{join .C.Languages ", "}}]</div>
+      </div>
+    </section>
+
+    <section class="pane contact">
+      <div class="title">~/contact.toml</div>
+      <div class="content code">
+        {{- range $i, $l := .C.Links}}
+        <div{{if $i}} class="gap"{{end}}><span class="dim">[{{$l.Name}}]</span></div>
+        <div><span class="key">user</span> = <a href="{{$l.URL}}">"{{$l.Label}}"</a></div>
+        {{- if $l.Note}}
+        <div class="dim"># {{$l.Note}}</div>
+        {{- end}}
+        {{- end}}
+      </div>
+    </section>
+
+    <section class="pane facts">
+      <div class="title">~/facts.log</div>
+      <div class="content code">
+        {{- range .C.Facts}}
+        <div><span class="blue">[info]</span> {{inline .}}</div>
+        {{- end}}
+      </div>
+    </section>
+
+    <section class="pane hobbies">
+      <div class="title">~/off-hours.todo</div>
+      <div class="content code">
+        {{- range .C.Hobbies}}
+        <div><span class="accent">[ ]</span> {{.}}</div>
+        {{- end}}
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusline">
+    <span class="mode">NORMAL</span>
+    <span class="branch">{{.C.Location}}</span>
+    <span class="file">README.md</span>
+    <span class="dim">{{.C.OS}} · {{.C.Editor}} · {{.C.WM}} wm</span>
+  </footer>
+</div>
+</body>
+</html>

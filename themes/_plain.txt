@@ -1,0 +1,58 @@
+{{- /* The plain-text version, published as /index.txt for curl and friends. A text/template,
+so nothing here is HTML-escaped. Keep it ASCII and within 78 columns. */ -}}
+{{.C.Name}}
+{{underline .C.Name "="}}
+
+{{.C.Greeting}}
+
+{{wrap "" .C.Intro}}
+{{wrap "" .C.Work}}
+{{- range urls .C.Work}}
+  -> {{.}}
+{{- end}}
+{{range .C.About}}
+{{wrap "  * " .}}
+{{- end}}
+
+
+Interests
+---------
+{{range .C.Interests -}}
+{{wrap "  * " .}}
+{{end -}}
+{{wrap "  " (printf "Languages: %s" (join .C.Languages ", "))}}
+
+
+Fun facts
+---------
+{{range .C.Facts -}}
+{{wrap "  * " .}}
+{{end}}
+
+Off hours
+---------
+{{range .C.Hobbies -}}
+{{wrap "  * " .}}
+{{end}}
+
+Setup
+-----
+  Host      {{.C.Host}} ({{.C.Location}})
+  OS        {{.C.OS}}
+  Editor    {{.C.Editor}}
+  WM        {{.C.WM}}
+
+
+Links
+-----
+{{range .C.Links -}}
+{{printf "  %-10s%-20s%s" .Name .Label .URL}}
+{{- with .Note}}
+{{wrap "            " .}}
+{{- end}}
+{{end}}
+
+--
+Prefer pictures? https://zanders.cloud/ picks a random theme, or choose one:
+{{range .Themes}}  https://zanders.cloud/{{.}}/
+{{end -}}

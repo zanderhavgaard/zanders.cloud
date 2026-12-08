@@ -1,0 +1,105 @@
+{{template "open" .}}
+<body>
+{{template "noscript" .}}
+<div class="screen">
+  <main class="man">
+    <header class="line">
+      <span>{{upper .C.Handle}}(1)</span><span class="mid">People Commands</span><span>{{upper .C.Handle}}(1)</span>
+    </header>
+
+    <section>
+      <h2>NAME</h2>
+      <p>{{.C.Handle}} — <b class="name">{{.C.Name}}</b></p>
+    </section>
+
+    <section>
+      <h2>SYNOPSIS</h2>
+      <p><b>{{.C.Handle}}</b>
+        {{- range .C.Interests}} <span class="opt">[<b>--{{kebab .}}</b>]</span>{{end}}
+        <span class="opt">[<b>--lang</b>=<u>{{join .C.Languages "|"}}</u>]</span></p>
+    </section>
+
+    <section>
+      <h2>DESCRIPTION</h2>
+      <p>{{.C.Greeting}}</p>
+      <p>{{inline .C.Intro}} {{inline .C.Work}}</p>
+      {{- range .C.About}}
+      <p>{{inline .}}</p>
+      {{- end}}
+    </section>
+
+    <section>
+      <h2>OPTIONS</h2>
+      <dl>
+        {{- range .C.Interests}}
+        <dt>--{{kebab .}}</dt><dd>{{.}}</dd>
+        {{- end}}
+        <dt>--lang=<u>LANG</u></dt><dd>One of: {{join .C.Languages ", "}}.</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>FILES</h2>
+      <dl>
+        <dt><u>/etc/hostname</u></dt><dd>{{.C.Host}}</dd>
+        <dt><u>/etc/os-release</u></dt><dd>{{.C.OS}}</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>ENVIRONMENT</h2>
+      <dl>
+        <dt>EDITOR</dt><dd>{{.C.Editor}}</dd>
+        <dt>WINDOW_MANAGER</dt><dd>{{.C.WM}}</dd>
+        <dt>LOCATION</dt><dd>{{.C.Location}}</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>NOTES</h2>
+      {{- range .C.Facts}}
+      <p>{{inline .}}</p>
+      {{- end}}
+    </section>
+
+    <section>
+      <h2>OFF HOURS</h2>
+      <ul>
+        {{- range .C.Hobbies}}
+        <li>{{.}}</li>
+        {{- end}}
+      </ul>
+    </section>
+
+    <section>
+      <h2>BUGS</h2>
+      {{- range .C.Links}}{{if .Note}}
+      <p>{{.Name}}: {{.Note}}</p>
+      {{- end}}{{end}}
+    </section>
+
+    <section>
+      <h2>SEE ALSO</h2>
+      <dl>
+        {{- range .C.Links}}
+        <dt><a href="{{.URL}}">{{.Name}}</a>(1)</dt><dd>{{.Label}}</dd>
+        {{- end}}
+      </dl>
+    </section>
+
+    <section>
+      <h2>AUTHOR</h2>
+      <p>{{.C.Name}}.{{with .C.Formerly}} Formerly known as {{.}}.{{end}}</p>
+    </section>
+
+    <footer class="line">
+      <span>zanders.cloud</span><span>{{upper .C.Handle}}(1)</span>
+    </footer>
+  </main>
+
+  <div class="pager">
+    Manual page {{.C.Handle}}(1) line 1 (press q to quit, or <a href="/{{.Next}}/" data-shuffle>try another theme</a>)
+  </div>
+</div>
+</body>
+</html>

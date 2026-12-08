@@ -1,0 +1,79 @@
+{{template "open" .}}
+<body>
+{{template "noscript" .}}
+<div class="screen">
+  <div class="titlebar">ZANDERS.CLOUD SETUP UTILITY</div>
+  <nav class="tabs">
+    <a href="#main" class="on">Main</a>
+    <a href="#advanced">Advanced</a>
+    <a href="#boot">Boot</a>
+    <a href="#exit">Exit</a>
+  </nav>
+
+  <div class="frame">
+    <main class="settings">
+      <section id="main" class="grid">
+        <span>System Owner</span><div>[<h1>{{.C.Name}}</h1>]</div>
+        <span>Handle</span><span>[{{.C.Handle}}]</span>
+        <span>Location</span><span>[{{.C.Location}}]</span>
+        <span>Hostname</span><span>[{{.C.Host}}]</span>
+        <span>Operating System</span><span>[{{.C.OS}}]</span>
+        <span>Editor</span><span>[{{.C.Editor}}]</span>
+        <span>Window Manager</span><span>[{{.C.WM}}]</span>
+      </section>
+
+      <section id="advanced">
+        <h2>▸ Advanced Interests Configuration</h2>
+        <div class="grid opts">
+          {{- range .C.Interests}}
+          <span>{{.}}</span><span>[Enabled]</span>
+          {{- end}}
+          {{- range .C.Languages}}
+          <span>Language: {{.}}</span><span>[Enabled]</span>
+          {{- end}}
+        </div>
+      </section>
+
+      <section id="boot">
+        <h2>▸ Off-hours Modules</h2>
+        <div class="grid opts">
+          {{- range .C.Hobbies}}
+          <span>{{.}}</span><span>[Loaded]</span>
+          {{- end}}
+        </div>
+      </section>
+
+      <section id="exit">
+        <h2>▸ Save Changes &amp; Connect</h2>
+        <div class="links">
+          {{- range .C.Links}}
+          <a href="{{.URL}}">{{.Name}} — {{.Label}}</a>
+          {{- if .Note}}<p>{{.Note}}</p>{{end}}
+          {{- end}}
+        </div>
+      </section>
+    </main>
+
+    <aside class="help">
+      <h2>Item Specific Help</h2>
+      <p class="hi">{{.C.Greeting}}</p>
+      <p>{{inline .C.Intro}}</p>
+      <p>{{inline .C.Work}}</p>
+      {{- range .C.About}}
+      <p>{{inline .}}</p>
+      {{- end}}
+      {{- range .C.Facts}}
+      <p class="dim">{{inline .}}</p>
+      {{- end}}
+    </aside>
+  </div>
+
+  <footer class="keys">
+    <span>F1 Help</span>
+    <span>↑↓ Select Item</span>
+    <a href="/{{.Next}}/" data-shuffle>F5 Change Theme</a>
+    <span>F10 Save and Exit</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{{template "open" .}}
+<body>
+{{template "noscript" .}}
+<div class="wrap">
+  <header>
+    <div class="prompt">~/zanders.cloud <span class="p">❯</span> git log --graph</div>
+    <h1>{{.C.Name}}</h1>
+  </header>
+
+  <main class="log">
+    {{- /* Newest first. The hobbies sit on an off-hours branch that forks at the first "about"
+           commit and merges back in just below HEAD. */}}
+    {{- $head := printf "feat: %s" .C.Name}}{{with .C.Formerly}}{{$head = printf "feat(name)!: %s → %s" . $.C.Name}}{{end}}
+    <div class="row first">
+      <div class="g"><i class="dot"></i></div>
+      <div class="msg">
+        <div><span class="hash">{{hash $head}}</span> <span class="ref">(HEAD -&gt; main{{if .C.Formerly}}, tag: v2.0.0{{end}})</span></div>
+        <div class="subject">{{$head}}</div>
+        {{- if .C.Formerly}}
+        <div class="dim">BREAKING CHANGE: new surname, same {{.C.Handle}}.</div>
+        {{- end}}
+      </div>
+    </div>
+
+    <div class="row merge">
+      <div class="g"><svg viewBox="0 0 52 100" preserveAspectRatio="none" aria-hidden="true"><path d="M36 100 C36 40 16 40 16 0" vector-effect="non-scaling-stroke"/></svg><i class="dot"></i></div>
+      <div class="msg"><span class="hash">{{hash "merge off-hours"}}</span> Merge branch 'off-hours'</div>
+    </div>
+
+    {{- range $i, $h := .C.Hobbies}}
+    <div class="row b">
+      <div class="g"><i class="dot"></i></div>
+      <div class="msg"><span class="hash">{{hash $h}}</span> {{if eq $i 0}}<span class="branch">(off-hours)</span> {{end}}feat(off-hours): {{$h}}</div>
+    </div>
+    {{- end}}
+
+    {{- range $i, $a := .C.About}}
+    <div class="row{{if eq $i 0}} fork{{end}}">
+      <div class="g">{{if eq $i 0}}<svg viewBox="0 0 52 17" preserveAspectRatio="none" aria-hidden="true"><path d="M16 17 C16 6 36 10 36 0" vector-effect="non-scaling-stroke"/></svg>{{end}}<i class="dot"></i></div>
+      <div class="msg"><span class="hash">{{hash $a}}</span> feat: {{inline $a}}</div>
+    </div>
+    {{- end}}
+
+    {{- range .C.Facts}}
+    <div class="row">
+      <div class="g"><i class="dot"></i></div>
+      <div class="msg"><span class="hash">{{hash .}}</span> chore: {{inline .}}</div>
+    </div>
+    {{- end}}
+
+    <div class="row">
+      <div class="g"><i class="dot"></i></div>
+      <div class="msg"><span class="hash">{{hash .C.Work}}</span> feat(work): {{inline .C.Work}}</div>
+    </div>
+
+    <div class="row">
+      <div class="g"><i class="dot"></i></div>
+      <div class="msg">
+        <div><span class="hash">{{hash .C.Intro}}</span> feat: {{inline .C.Intro}}</div>
+        <div class="dim">Interests: {{join .C.Interests ", "}}.</div>
+        <div class="dim">Languages: {{join .C.Languages ", "}}.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="g"><i class="dot"></i></div>
+      <div class="msg"><span class="hash">{{hash .C.OS}}</span> chore: set up {{.C.OS}}, a {{.C.WM}} WM and {{.C.Editor}} on {{.C.Host}}</div>
+    </div>
+
+    <div class="row last">
+      <div class="g"><i class="dot"></i></div>
+      <div class="msg"><span class="hash">0000001</span> Initial commit ({{.C.Location}}): {{.C.Greeting}}</div>
+    </div>
+  </main>
+
+  <section class="remote">
+    <div class="prompt">~/zanders.cloud <span class="p">❯</span> git remote -v</div>
+    <div class="remotes">
+      {{- range .C.Links}}
+      <span>{{lower .Name}}</span>
+      <span><a href="{{.URL}}">{{.URL}}</a> ({{.Name}}: {{.Label}}){{with .Note}}<br><span class="dim"># {{.}}</span>{{end}}</span>
+      {{- end}}
+    </div>
+    <div class="prompt">~/zanders.cloud <span class="p">❯</span> git switch <a href="/{{.Next}}/" data-shuffle>another-theme</a></div>
+  </section>
+</div>
+</body>
+</html>

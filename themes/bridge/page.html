@@ -1,0 +1,68 @@
+{{template "open" .}}
+<body>
+{{template "noscript" .}}
+<div class="wrap">
+  <header class="bar">
+    <span>zanders.cloud // personnel file</span>
+    <span>node: {{.C.Host}}</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <p class="ack">&gt; {{.C.Greeting}}</p>
+      <h1>{{range $i, $w := split .C.Name}}{{if $i}} <br>{{end}}{{$w}}{{end}}</h1>
+      <p class="work">&gt; {{inline .C.Work}}<span class="cursor" aria-hidden="true"></span></p>
+    </div>
+    <dl class="ident">
+      <dt>Handle</dt><dd>{{.C.Handle}}</dd>
+      <dt>Base</dt><dd>{{.C.Location}}</dd>
+      <dt>Host</dt><dd>{{.C.Host}}</dd>
+      <dt>OS</dt><dd>{{.C.OS}}</dd>
+      <dt>Editor</dt><dd>{{.C.Editor}}</dd>
+      <dt>WM</dt><dd>{{.C.WM}}</dd>
+    </dl>
+  </section>
+
+  <section class="row">
+    <h2>01 — Systems</h2>
+    <div class="body">
+      <p>{{inline .C.Intro}}</p>
+      <ul class="tags">
+        {{- range .C.Interests}}<li>{{.}}</li>{{end}}
+      </ul>
+      <p class="dim">Languages: {{join .C.Languages " · "}}</p>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>02 — Log</h2>
+    <ul class="body log">
+      {{- range .C.About}}<li>{{inline .}}</li>{{end}}
+      {{- range .C.Facts}}<li>{{inline .}}</li>{{end}}
+    </ul>
+  </section>
+
+  <section class="row">
+    <h2>03 — Off duty</h2>
+    <ol class="body trivia">
+      {{- range $i, $h := .C.Hobbies}}<li><span class="dim">0x{{$i}}</span> {{$h}}</li>{{end}}
+    </ol>
+  </section>
+
+  <section class="row">
+    <h2>04 — Comms</h2>
+    <div class="body">
+      <div class="comms">
+        {{- range .C.Links}}<a class="btn" href="{{.URL}}">[ {{.Name}} ] {{.Label}}</a>{{end}}
+      </div>
+      {{- range .C.Links}}{{if .Note}}<p class="dim">{{.Name}}: {{.Note}}</p>{{end}}{{end}}
+    </div>
+  </section>
+
+  <footer class="bar">
+    <span>End of file ▮</span>
+    <a href="/{{.Next}}/" data-shuffle>&gt; load another theme</a>
+  </footer>
+</div>
+</body>
+</html>
