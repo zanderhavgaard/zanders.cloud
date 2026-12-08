@@ -1,10 +1,14 @@
 ---
 name: cd
 
+# Base images are digest-pinned, so the image only changes with a commit: base updates arrive
+# as Renovate PRs (renovate.yaml), and merging one pushes to main. workflow_dispatch is for a
+# manual rebuild.
 on:
   push:
     branches:
       - "main"
+  workflow_dispatch:
 
 jobs:
   docker-build-push:
@@ -13,9 +17,6 @@ jobs:
       contents: read
       packages: write
     steps:
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
-
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -30,5 +31,5 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           push: true
-          platforms: linux/amd64,linux/arm64,linux/arm/v7
+          platforms: linux/amd64
           tags: ghcr.io/zanderhavgaard/zanders.cloud:release
