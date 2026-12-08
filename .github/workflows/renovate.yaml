@@ -1,0 +1,37 @@
+---
+name: renovate
+
+# Self-hosted Renovate for this repo only. It opens PRs that bump the digest-pinned base images
+# in the Dockerfile and the actions in .github/workflows (see renovate.json); merging one pushes
+# to main, which rebuilds and pushes the image via cd.yaml.
+#
+# Auth: a fine-grained PAT scoped to this repo, stored as the RENOVATE_TOKEN secret, with
+# read/write on Contents, Pull requests, Issues, Commit statuses and Workflows. The built-in
+# GITHUB_TOKEN won't do: it can't change files under .github/workflows, so every action bump
+# would fail.
+on:
+  schedule:
+    - cron: "17 4 * * *" # daily, off the hour to dodge the top-of-hour queue
+  workflow_dispatch:
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Renovate
+        uses: renovatebot/github-action@v48.0.2
+        with:
+          token: ${{ secrets.RENOVATE_TOKEN }}
+        env:
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          # renovate.json is committed, so skip the onboarding PR.
+          RENOVATE_ONBOARDING: "false"
+          RENOVATE_GIT_AUTHOR: "Renovate Bot <renovate@zanders.cloud>"
+          LOG_LEVEL: info
