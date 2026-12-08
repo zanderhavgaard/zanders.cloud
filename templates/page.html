@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}}</title>
+  {{- with .Description}}
+  <meta name="description" content="{{.}}">
+  {{- end}}
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">zanders.cloud<span class="cursor" aria-hidden="true">_</span></a>
+  </header>
+  <main>
+{{.Content}}
+  </main>
+  <footer>
+    <p>Rendered from Markdown by a bit of Go · <a href="https://github.com/zanderhavgaard/zanders.cloud">source</a></p>
+  </footer>
+</body>
+</html>

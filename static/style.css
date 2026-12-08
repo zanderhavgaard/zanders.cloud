@@ -1,0 +1,279 @@
+/* Plain CSS, no build step. Colours follow the visitor's light/dark preference via
+   light-dark(); the palette is the block of custom properties below. */
+
+:root {
+  color-scheme: dark light;
+
+  --bg: light-dark(#fbfbf8, #0f1214);
+  --surface: light-dark(#f1f3ef, #161b1e);
+  --border: light-dark(#dde2dc, #263035);
+  --text: light-dark(#1c2326, #d6dde0);
+  --muted: light-dark(#5b6870, #8a979c);
+  --accent: light-dark(#1a7f37, #7ee787);
+  --accent-2: light-dark(#0b6bcb, #79c0ff);
+  --string: light-dark(#8a5a00, #e3b341);
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "Iosevka", "SF Mono", Menlo, Consolas, monospace;
+
+  /* In rem, not ch, so header, main and footer line up despite their different font sizes. */
+  --measure: 44rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 clamp(1rem, 0.95rem + 0.25vw, 1.125rem) / 1.65 var(--sans);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+}
+
+header,
+main,
+footer {
+  width: min(100% - 2.5rem, var(--measure));
+  margin-inline: auto;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Header ------------------------------------------------------------------------------- */
+
+header {
+  padding-block: 1.75rem 0;
+}
+
+.logo {
+  font: 600 0.95rem var(--mono);
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.cursor {
+  color: var(--accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
+/* Content ------------------------------------------------------------------------------ */
+
+main {
+  padding-block: clamp(2.5rem, 8vh, 5rem) 4rem;
+
+  > :first-child {
+    margin-top: 0;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--mono);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 2.5rem 0 1.5rem;
+}
+
+h2 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 3.5rem 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+
+  &::before {
+    content: "## ";
+    color: var(--accent);
+  }
+}
+
+p {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Lists: a › marker in the accent colour; a list inside a list becomes a row of tags. */
+
+ul {
+  padding-left: 1.4rem;
+  margin: 0 0 1rem;
+}
+
+li {
+  padding-left: 0.2rem;
+
+  & + & {
+    margin-top: 0.7rem;
+  }
+
+  &::marker {
+    content: "›  ";
+    color: var(--accent);
+    font-family: var(--mono);
+    font-weight: 700;
+  }
+
+  > p {
+    margin: 0;
+  }
+}
+
+li > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0.25rem;
+
+  > li {
+    /* Flex items keep display: list-item, and with it the › marker; make them plain boxes. */
+    display: block;
+    margin: 0;
+    padding: 0.15rem 0.7rem;
+    font: 0.82em / 1.6 var(--mono);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+}
+
+/* Code: the terminal block. Token classes come from chroma (see the terminal lexer in
+   main.go); only the few that appear on the site are coloured. */
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+:not(pre) > code {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.05em 0.35em;
+}
+
+pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1.25rem 1.1rem;
+  margin: 0 0 1.5rem;
+  overflow-x: auto;
+  line-height: 1.6;
+  box-shadow: 0 1px 0 light-dark(#fff, #ffffff08) inset, 0 12px 32px -18px #0006;
+
+  /* Three window-control dots, drawn with one pseudo-element and two shadows. */
+  &::before {
+    content: "";
+    display: block;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-bottom: 0.85rem;
+    border-radius: 50%;
+    background: var(--border);
+    box-shadow: 1.05rem 0 var(--border), 2.1rem 0 var(--border);
+  }
+
+  code {
+    font-size: 0.88em;
+  }
+}
+
+.chroma {
+  .gp,
+  .nv {
+    color: var(--accent);
+  }
+  .nl,
+  .k,
+  .nb {
+    color: var(--accent-2);
+  }
+  .s,
+  .s1,
+  .s2 {
+    color: var(--string);
+  }
+  .p,
+  .go,
+  .c,
+  .c1 {
+    color: var(--muted);
+  }
+}
+
+/* Footer ------------------------------------------------------------------------------- */
+
+footer {
+  padding-block: 1.5rem 2.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font: 0.8rem / 1.5 var(--mono);
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+  }
+}

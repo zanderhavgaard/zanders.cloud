@@ -1,5 +1,8 @@
 /public/
 .git/
 .github/
-.gitsubmodules
 Dockerfile
+mise.toml
+mise.lock
+Taskfile.yaml
+renovate.json

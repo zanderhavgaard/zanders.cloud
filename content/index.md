@@ -1,13 +1,15 @@
-+++
-+++
+---
+title: Zander Havgaard
+description: Software and operations engineer in Copenhagen. Cloud native, Kubernetes, Linux and FOSS.
+---
 
-```bash
+```terminal
 ~ @ nostromo
 ❯ echo "Hi there, I'm $(whoami)\!"
 Hi there, I'm zander!
 ```
 
-### Zander Havgaard
+# Zander Havgaard
 
 - I'm currently hacking @ [green.ai](https://green.ai) in Copenhagen 🌇
 
@@ -15,21 +17,21 @@ Hi there, I'm zander!
   - Cloud Native
   - DevOps
   - CI/CD
-  - Running _everthing_ in Kubernetes
+  - Running _everything_ in Kubernetes
   - Development: python, golang, rust
   - Operations, observability, Linux system administration
 
 - I'm a big fan of FOSS, Linux, tiling WMs and NeoVim ❤️
 
-- I'm active in the meetup scene, and I help organize CNCF meetups in Copenhagen. If you see me, please come and say hi, I'd love chat! 👋
+- I'm active in the meetup scene, and I help organize CNCF meetups in Copenhagen. If you see me, please come and say hi, I'd love to chat! 👋
 
 - On GitHub I am [@zanderhavgaard](https://github.com/zanderhavgaard)
 
-#### Getting in touch
+## Getting in touch
 
 I have a profile on [linkedin](https://linkedin.com/in/zanderhavgaard), though I rarely look at it, feel free to contact me, but don't expect a quick answer.
 
-#### Fun facts:
+## Fun facts
 
 - I name all of my computers after spaceships, real and fictional 🛸
 

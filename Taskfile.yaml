@@ -2,20 +2,53 @@
 version: "3"
 
 tasks:
-  submodule-init:
+  mise:
+    desc: "Run mise install and lock"
     cmds:
-      - git submodule update --init --recursive
+      - mise install
+      - mise lock
+
+  do:
+    desc: "Fix, lint, test, build"
+    cmds:
+      - task: fix
+      - task: lint
+      - task: test
+      - task: build
 
   serve:
+    desc: "Serve the site on localhost:1111, rebuilding it on every request"
     cmds:
-      - zola serve
-      - firefox "http://localhost:8080"
+      - go run . -serve localhost:1111
+
+  build:
+    desc: "Render the site into public/"
+    cmds:
+      - go run .
+
+  fix:
+    desc: "Format and apply automatic fixers"
+    cmds:
+      - go fmt ./...
+
+  lint:
+    desc: "Run go vet and golangci-lint"
+    cmds:
+      - go vet ./...
+      - golangci-lint run ./...
+
+  test:
+    desc: "Run go test"
+    cmds:
+      - go test ./...
 
   build-docker:
+    desc: "Build the image as zanders.cloud:local"
     cmds:
       - docker build -t "zanders.cloud:local" .
 
   run-docker-local:
+    desc: "Run the image on localhost:8080 with homeworld's restrictions"
     cmds:
       - >-
         docker run --rm -it -p 8080:8080
@@ -27,6 +60,7 @@ tasks:
 
   # The runtime image is scratch-based and has no shell, so list its files instead.
   list-docker-local-files:
+    desc: "List the files in zanders.cloud:local"
     cmds:
       - |
         id=$(docker create "zanders.cloud:local")

@@ -1,4 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "docker:pinDigests"]
+  "extends": ["config:recommended", "docker:pinDigests"],
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "One Go version in three places: the golang build image, go.mod's go directive and mise.toml. Bump them in one PR so they never disagree.",
+      "matchPackageNames": ["go", "golang"],
+      "groupName": "go"
+    }
+  ]
 }

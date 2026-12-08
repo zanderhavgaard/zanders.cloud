@@ -1,0 +1,11 @@
+version: "2"
+
+linters:
+  enable:
+    - forbidigo
+
+  settings:
+    forbidigo:
+      forbid:
+        - pattern: '^runtime\.Breakpoint$'
+          msg: "debug breakpoint left in code"
