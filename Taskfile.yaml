@@ -17,8 +17,18 @@ tasks:
 
   run-docker-local:
     cmds:
-      - docker run --rm -it -p 8080:80 -t "zanders.cloud:local"
+      - >-
+        docker run --rm -it -p 8080:8080
+        --user 10001:10001
+        --read-only
+        --cap-drop ALL
+        --security-opt no-new-privileges
+        "zanders.cloud:local"
 
-  run-docker-local-shell:
+  # The runtime image is scratch-based and has no shell, so list its files instead.
+  list-docker-local-files:
     cmds:
-      - docker run --rm -it --entrypoint sh "zanders.cloud:local"
+      - |
+        id=$(docker create "zanders.cloud:local")
+        docker export "$id" | tar -tvf -
+        docker rm "$id" > /dev/null
