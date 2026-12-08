@@ -1,0 +1,20 @@
+/* One Dark, the one palette for everything on the site that looks like code or a terminal.
+   Themes map their own names onto these (--bg: var(--od-bg)). */
+
+:root {
+  --od-bg: #282c34;
+  --od-dark: #21252b;    /* side bars, and whatever is behind a window */
+  --od-line: #2c313c;    /* the current line */
+  --od-select: #3e4451;  /* selections, borders */
+  --od-gutter: #636d83;  /* line numbers and other decoration */
+  --od-dim: #9299a5;     /* One Dark's comment grey, lightened until it's readable as text */
+  --od-text: #abb2bf;
+  --od-bright: #d7dae0;
+  --od-red: #e4757e;     /* a touch lighter than One Dark's, to be readable as text */
+  --od-orange: #d19a66;
+  --od-yellow: #e5c07b;
+  --od-green: #98c379;
+  --od-cyan: #56b6c2;
+  --od-blue: #61afef;
+  --od-purple: #c678dd;
+}

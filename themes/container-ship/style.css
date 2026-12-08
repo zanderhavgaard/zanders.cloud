@@ -1,0 +1,114 @@
+/* Container ship: what the site says, as cargo. */
+
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 400; font-display: swap; src: url(/fonts/barlow-semi-condensed-400.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url(/fonts/barlow-semi-condensed-700.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --sky: #ffb199;
+  --sea: #0f5f78;
+  --deep: #0a3346;
+  --ink: #10212b;
+  --red: #cf3a22;
+  --yellow: #ffd23f;
+  --mint: #a9e2d5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--ink);
+  font: 400 18px/1.4 "Barlow Semi Condensed", system-ui, sans-serif;
+}
+
+a { color: #0b5a75; text-underline-offset: 3px; }
+a:hover { color: #c8371e; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h2 { font-size: 32px; line-height: 1; }
+.wrap { position: relative; max-width: 1160px; margin: 0 auto; }
+.defs { position: absolute; }
+
+.air { position: relative; overflow: hidden; background: var(--sky); }
+.air .wrap { padding: 40px 20px 0; max-width: 1200px; }
+.sky { position: absolute; left: 0; top: 0; width: 100%; height: 700px; }
+header { padding-bottom: 32px; }
+header p { font-size: 24px; }
+h1 {
+  max-width: 900px;
+  margin-top: 8px;
+  font-size: clamp(46px, 8.4vw, 108px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+main { display: flex; flex-wrap: wrap; align-items: flex-end; padding: 0 3%; }
+.tower { flex: 1 1 170px; max-width: 220px; }
+.tower svg { display: block; width: 100%; }
+.stack {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(152px, 48%), 1fr));
+  gap: 3px;
+}
+.stack li {
+  min-height: 112px;
+  padding: 12px 14px;
+  border: 3px solid var(--ink);
+  background: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.12) 0 4px, transparent 4px 15px) var(--mint);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.stack .interest { background-color: var(--red); color: #ffffff; }
+.stack .language { background-color: var(--yellow); }
+.stack span { font-size: 15px; }
+.stack b { font-size: 23px; line-height: 1.05; }
+
+.hull {
+  clip-path: polygon(0 0, 100% 0, 93% 100%, 4% 100%);
+  padding: 40px 10% 78px 7%;
+  background: linear-gradient(#ffffff 0 14px, var(--ink) 14px calc(100% - 46px), var(--red) calc(100% - 46px));
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 48px;
+}
+.hull div { flex: 999 1 400px; min-width: 0; font-size: 23px; line-height: 1.35; }
+.hull p + p { margin-top: 6px; }
+.hull a { color: var(--yellow); }
+.hull a:focus-visible { outline-color: var(--yellow); }
+.hull span { font-size: clamp(34px, 4.6vw, 58px); font-weight: 700; line-height: 1; letter-spacing: 0.04em; }
+.waves { position: relative; display: block; width: 100%; height: 44px; margin-top: -30px; }
+
+.sea { padding: 40px 20px 64px; background: linear-gradient(var(--sea), var(--deep)); color: #ffffff; }
+.sea h2 { font-size: 40px; }
+.sea a { color: var(--yellow); }
+.sea ul { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px 56px; }
+.sea li { display: flex; align-items: flex-start; gap: 20px; font-size: 21px; color: #ffffff; }
+.sea svg { flex: none; width: 76px; color: #ff8f6b; --fin: #d9583a; }
+.sea li:nth-child(3n + 2) svg { color: var(--yellow); --fin: #d99f10; }
+.sea li:nth-child(3n) svg { color: var(--mint); --fin: #5fb3a2; }
+.fin { fill: var(--fin); }
+.gill { fill: none; stroke: var(--fin); stroke-width: 4; stroke-linecap: round; }
+
+.deep { padding: 0 20px 56px; }
+.papers { padding: clamp(22px, 4vw, 44px); background: #ffffff; display: flex; flex-wrap: wrap; gap: 28px 56px; }
+.papers h2 { margin-bottom: 14px; }
+.setup { flex: 1.2 1 380px; min-width: 0; }
+.links { flex: 1 1 340px; min-width: 0; }
+dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+dl div, .links div { padding: 8px 0; border-top: 2px solid var(--ink); }
+dt { font-size: 16px; }
+dd { font-size: 24px; font-weight: 700; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 24px; font-weight: 700; }
+
+@media (max-width: 860px) { .sky { display: none; } }

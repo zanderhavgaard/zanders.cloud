@@ -1,0 +1,105 @@
+{{template "open" .}}
+<body>
+{{template "top" .}}
+<header>
+  <p>{{.C.Greeting}}</p>
+  <h1>{{.C.Name}}</h1>
+</header>
+
+<main>
+  <div class="console">
+    <div class="bank">
+      <section class="blue">
+        <h2><abbr>MIS</abbr> Mission</h2>
+        <p>{{inline .C.Intro}}</p>
+        <p>{{inline .C.Work}}</p>
+      </section>
+      <section class="red">
+        <h2><abbr>SYS</abbr> Systems</h2>
+        <ul>
+          {{- range .C.Interests}}
+          <li>{{inline .}}</li>
+          {{- end}}
+        </ul>
+      </section>
+      <section class="green">
+        <h2><abbr>LNG</abbr> Languages</h2>
+        <ul class="big">
+          {{- range .C.Languages}}
+          <li>{{.}}</li>
+          {{- end}}
+        </ul>
+      </section>
+    </div>
+
+    <div class="plate" id="plate">
+      <p class="label"><b>{{upper .C.Handle}}</b><i>9000</i></p>
+      <svg id="eye" viewBox="0 0 300 300" aria-hidden="true">
+        <defs>
+          <radialGradient id="rim"><stop offset="0.82" stop-color="#1a1c1f"/><stop offset="0.9" stop-color="#e9edf0"/><stop offset="0.95" stop-color="#6d747a"/><stop offset="1" stop-color="#c5ccd1"/></radialGradient>
+          <radialGradient id="lens"><stop offset="0" stop-color="#ff2a12"/><stop offset="0.28" stop-color="#d00f08"/><stop offset="0.6" stop-color="#5a0504"/><stop offset="1" stop-color="#0a0202"/></radialGradient>
+          <radialGradient id="core"><stop offset="0" stop-color="#fffbd6"/><stop offset="0.35" stop-color="#ffd23c"/><stop offset="0.7" stop-color="#ff5a1a" stop-opacity="0.8"/><stop offset="1" stop-color="#ff2a12" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="150" cy="150" r="148" fill="url(#rim)"/><circle cx="150" cy="150" r="124" fill="#050505"/>
+        <g class="glow"><circle cx="150" cy="150" r="104" fill="url(#lens)"/><circle cx="150" cy="150" r="58" fill="none" stroke="#ff5a3c" stroke-opacity="0.25" stroke-width="3"/><circle id="pupil" cx="150" cy="150" r="34" fill="url(#core)"/></g>
+        <g fill="none" stroke="#ffffff" stroke-linecap="round"><path d="M84 92 Q150 34 216 92" stroke-opacity="0.34" stroke-width="7"/><path d="M106 108 Q150 72 194 108" stroke-opacity="0.2" stroke-width="5"/><path d="M104 214 Q150 242 196 214" stroke-opacity="0.16" stroke-width="5"/></g>
+      </svg>
+      <p id="voice" role="status">Everything is running perfectly. The only single point of failure on this ship is you.</p>
+      <div class="grille" aria-hidden="true"></div>
+    </div>
+
+    <div class="bank">
+      <section class="amber">
+        <h2><abbr>HAB</abbr> Living quarters</h2>
+        <dl>
+          <div><dt>Handle</dt><dd>{{.C.Handle}}</dd></div>
+          <div><dt>Location</dt><dd>{{.C.Location}}</dd></div>
+          <div><dt>Host</dt><dd>{{.C.Host}}</dd></div>
+          <div><dt>OS</dt><dd>{{.C.OS}}</dd></div>
+          <div><dt>Editor</dt><dd>{{.C.Editor}}</dd></div>
+          <div><dt>WM</dt><dd>{{.C.WM}}</dd></div>
+        </dl>
+      </section>
+      <section class="violet">
+        <h2><abbr>COM</abbr> Company</h2>
+        {{- range .C.About}}
+        <p>{{inline .}}</p>
+        {{- end}}
+      </section>
+      <section class="blue">
+        <h2><abbr>LOG</abbr> Flight log</h2>
+        {{- range .C.Facts}}
+        <p>{{inline .}}</p>
+        {{- end}}
+      </section>
+    </div>
+  </div>
+
+  <section class="memory">
+    <h2>Logic memory</h2>
+    <p id="warning">Please do not remove these. They are what makes me zander.</p>
+    <ul id="modules">
+      {{- range .C.Hobbies}}
+      <li><span>{{inline .}}</span></li>
+      {{- end}}
+    </ul>
+  </section>
+
+  <section class="antenna">
+    <h2>Antenna unit</h2>
+    <p class="fault">I predict that this unit will fail within 72 hours. It's going to be DNS.</p>
+    <ul>
+      {{- range .C.Links}}
+      <li><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a> <span>{{.Label}}</span>{{with .Note}} <em>{{.}}</em>{{end}}</li>
+      {{- end}}
+    </ul>
+  </section>
+
+  <section class="door">
+    <p id="reply" role="status"></p>
+    <a id="open" href="/{{.Next}}/" data-shuffle>Open the doors to another theme, please</a>
+  </section>
+</main>
+<script src="/{{.Theme}}/pod-bay.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{{template "open" .}}
+<body>
+{{template "top" .}}
+<div class="screen">
+  <header>
+    <dl>
+      <dt>Handle:</dt><dd>{{.C.Handle}}</dd>
+      <dt>Location:</dt><dd>{{.C.Location}}</dd>
+      <dt>Host:</dt><dd>{{.C.Host}}</dd>
+      <dt>OS:</dt><dd>{{.C.OS}}</dd>
+      <dt>Editor:</dt><dd>{{.C.Editor}}</dd>
+      <dt>WM:</dt><dd>{{.C.WM}}</dd>
+    </dl>
+    <div class="keys" aria-hidden="true">
+      <span><b>&lt;d&gt;</b> Describe</span>
+      <span><b>&lt;l&gt;</b> Logs</span>
+      <span><b>&lt;s&gt;</b> Say hi</span>
+      <span><b>&lt;ctrl-d&gt;</b> Do not</span>
+      <span><b>&lt;?&gt;</b> Help</span>
+    </div>
+    <div class="who">
+      <p>{{.C.Greeting}}</p>
+      <h1>{{.C.Name}}</h1>
+    </div>
+  </header>
+
+  <div class="command"><b>:</b><a href="/{{.Next}}/" data-shuffle>theme another</a><i aria-hidden="true"></i></div>
+
+  <main>
+    <h2><span>Zanders(<b>all</b>)[<em>{{add 2 (len .C.About) (len .C.Interests) (len .C.Languages) (len .C.Facts) (len .C.Hobbies) (len .C.Links)}}</em>]</span></h2>
+    <div class="row head"><span>NAMESPACE</span><span>NAME</span><span>READY</span><span>STATUS</span></div>
+    <div class="row"><span>intro</span><span>{{inline .C.Intro}}</span><span>1/1</span><span>Running</span></div>
+    <div class="row on"><span>work</span><span>{{inline .C.Work}}</span><span>1/1</span><span>Running</span></div>
+    {{- range .C.About}}
+    <div class="row"><span>about</span><span>{{inline .}}</span><span>1/1</span><span>Running</span></div>
+    {{- end}}
+    {{- range .C.Interests}}
+    <div class="row"><span>interests</span><span>{{.}}</span><span>1/1</span><span>Running</span></div>
+    {{- end}}
+    {{- range .C.Languages}}
+    <div class="row"><span>languages</span><span>{{.}}</span><span>1/1</span><span>Running</span></div>
+    {{- end}}
+    {{- range .C.Facts}}
+    <div class="row done"><span>facts</span><span>{{inline .}}</span><span>0/1</span><span>Completed</span></div>
+    {{- end}}
+    {{- range .C.Hobbies}}
+    {{$brewing := contains . "coffee"}}<div class="row{{if $brewing}} wait{{end}}"><span>off-hours</span><span>{{.}}</span><span>{{if $brewing}}0/1{{else}}1/1{{end}}</span><span>{{if $brewing}}Brewing{{else}}Running{{end}}</span></div>
+    {{- end}}
+    {{- range .C.Links}}
+    <div class="row{{if .Note}} bad{{end}}"><span>links</span><span><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a> {{.Label}}{{with .Note}}<br>{{.}}{{end}}</span><span>{{if .Note}}0/1{{else}}1/1{{end}}</span><span>{{if .Note}}BackOff{{else}}Running{{end}}</span></div>
+    {{- end}}
+  </main>
+
+  <footer aria-hidden="true"><span>&lt;{{kebab .C.Location}}&gt;</span><span>&lt;{{.C.Handle}}&gt;</span></footer>
+</div>
+</body>
+</html>

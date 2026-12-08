@@ -1,0 +1,111 @@
+/* Agent: a session with a coding agent, where visitors ask and the site answers. */
+
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(/fonts/jetbrains-mono-var.woff2) format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --bg: var(--od-bg);
+  --raised: var(--od-select);
+  --text: var(--od-text);
+  --dim: var(--od-dim);
+  --spark: var(--od-orange);
+  --ok: var(--od-green);
+  --bad: var(--od-red);
+  --blue: var(--od-blue);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.55 "JetBrains Mono", ui-monospace, monospace;
+  font-variant-ligatures: none;
+}
+
+a { color: var(--blue); text-underline-offset: 4px; }
+a:hover { color: var(--od-bright); }
+:focus-visible { outline: 2px solid var(--spark); outline-offset: 2px; }
+.dim { color: var(--dim); }
+p, ul, ol, dl, dd, h2, h3 { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+.session {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 28px clamp(12px, 2.6vw, 36px) 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+header {
+  border: 1px solid var(--spark);
+  border-radius: 10px;
+  padding: clamp(18px, 2.6vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 26px 56px;
+}
+.who { flex: 999 1 480px; min-width: 0; }
+.star { width: 19px; height: 19px; margin-right: 6px; vertical-align: -3px; }
+.star path { stroke: var(--spark); stroke-width: 2.6; stroke-linecap: round; }
+h1 {
+  margin: 18px 0 16px;
+  font-size: clamp(36px, 5.4vw, 66px);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  color: var(--od-bright);
+}
+dl { flex: 1 1 260px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 24px; }
+dt { color: var(--dim); }
+
+/* What the visitor asks. */
+h2 { margin-top: 14px; padding: 7px 12px; background: var(--raised); color: var(--od-bright); font-size: inherit; }
+h2::before { content: "> "; color: var(--dim); }
+
+/* What the site answers: a dot, then text or a tool call with its result. */
+.turn { position: relative; padding-left: 25px; }
+.turn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--text);
+}
+.turn.ok::before { background: var(--ok); }
+.turn.bad::before { background: var(--bad); }
+.turn p + p, .turn p + ul { margin-top: 8px; }
+.turn li { position: relative; padding-left: 2ch; }
+.turn li::before { content: "-"; position: absolute; left: 0; }
+.lang { color: var(--blue); }
+
+.result { position: relative; padding-left: 3ch; }
+.result::before { content: "└"; position: absolute; left: 0; color: var(--dim); }
+.ok .result:not(.todos) { color: var(--dim); }
+.todos li { padding-left: 4ch; }
+.todos li::before { content: "[ ]"; }
+.todos .doing { color: var(--spark); font-weight: 700; }
+.todos .doing::before { content: "[~]"; }
+
+.spinner { margin-top: 14px; color: var(--spark); }
+.spinner .star { animation: turn 2.4s steps(12) infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner .star { animation: none; } }
+
+.ask { border: 1px solid var(--blue); border-radius: 10px; padding: 16px clamp(12px, 1.8vw, 22px); }
+.ask h3 { font-size: inherit; color: var(--blue); }
+.ask p { margin: 8px 0; }
+.ask a { position: relative; display: flex; align-items: center; min-height: 44px; padding-left: 2ch; color: var(--text); text-decoration: none; }
+.ask li:first-child a { color: var(--blue); font-weight: 700; }
+.ask li:first-child a::before { content: "❯"; position: absolute; left: 0; }
+.ask a:hover { background: var(--raised); color: var(--od-bright); }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; }
+
+@media (max-width: 600px) { body { font-size: 15px; } }

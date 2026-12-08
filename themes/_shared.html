@@ -1,0 +1,84 @@
+{{/* Partials every theme uses. A theme's page.html starts with {{template "open" .}}, puts
+{{template "top" .}} first in its <body>, and gives its shuffle link data-shuffle. */}}
+
+{{define "open" -}}
+<!doctype html>
+<html lang="en" data-theme="{{.Theme}}" data-themes="{{join .Themes " "}}">
+<head>
+  <meta charset="utf-8">
+  {{- if .IsIndex}}
+  {{/* Before anything else loads: jump to a random theme, other than the one seen last. */}}
+  <script>
+    (function () {
+      var themes = {{.Themes}}, last = null;
+      try { last = localStorage.getItem("zc-theme"); } catch (e) {}
+      var pool = themes.filter(function (t) { return t !== last; });
+      if (!pool.length) pool = themes;
+      location.replace("/" + pool[Math.floor(Math.random() * pool.length)] + "/");
+    })();
+  </script>
+  {{- end}}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.C.Name}} · zanders.cloud</title>
+  <meta name="description" content="{{.C.Description}}">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{.C.Name}}">
+  <meta property="og:description" content="{{.C.Description}}">
+  <meta property="og:url" content="https://zanders.cloud/">
+  <link rel="canonical" href="https://zanders.cloud/">
+  <link rel="alternate" type="text/plain" href="/index.txt" title="Plain text">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/banner.css">
+  <link rel="stylesheet" href="/onedark.css">
+  <link rel="stylesheet" href="/{{.Theme}}/style.css">
+  <script src="/shuffle.js" defer></script>
+</head>
+{{- end}}
+
+{{/* The theme banner, the same in every theme: first in the page, but shown at the bottom of the
+window. It links to the gallery, and to the front page,
+which picks a random theme other than this one. The noscript part is for when there's no JavaScript to do that. */}}
+{{define "top" -}}
+<nav id="theme-banner" aria-label="Themes">
+  <span>This theme is {{.Theme}}</span>
+  <a class="curl" href="/index.txt">curl -L zanders.cloud/index.txt</a>
+  <a class="all" href="/themes/">See all {{len .Themes}} themes</a>
+  <a class="another" href="/">Show me another</a>
+</nav>
+{{- if .IsIndex}}
+<noscript>
+  <div style="font: 14px/1.5 system-ui, sans-serif; padding: 8px 16px; background: #fff8c5; color: #1f1f1f; border-bottom: 1px solid #d4c15a">
+    No JavaScript, no random theme: this is the {{.Theme}} one. Try another:
+    {{- range .Themes}} <a style="color: #1f1f1f" href="/{{.}}/">{{.}}</a>{{end}},
+    or <a style="color: #1f1f1f" href="/index.txt">plain text</a> (also: <code>curl -L zanders.cloud/index.txt</code>).
+  </div>
+</noscript>
+{{- end}}
+{{- end}}
+
+{{define "404" -}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Not found · zanders.cloud</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/onedark.css">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--od-bg); color: var(--od-text); font: 17px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+    main { padding: 24px; max-width: 40rem; }
+    .p { color: var(--od-green); }
+    .o { color: var(--od-dim); }
+    a { color: var(--od-green); }
+  </style>
+</head>
+<body>
+  <main>
+    <div><span class="p">❯</span> cat this-page</div>
+    <div class="o">cat: this-page: No such file or directory</div>
+    <p>In space, no one can hear you 404. Head back to <a href="/">{{.C.Name}}</a>'s front page.</p>
+  </main>
+</body>
+</html>
+{{- end}}

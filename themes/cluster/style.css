@@ -1,0 +1,79 @@
+/* Cluster: a terminal UI for a Kubernetes cluster, where everything the site says is a pod. */
+
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(/fonts/jetbrains-mono-var.woff2) format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --bg: var(--od-bg);
+  --text: var(--od-bright);
+  --dim: var(--od-dim);
+  --cyan: var(--od-cyan);
+  --orange: var(--od-orange);
+  --pink: var(--od-purple);
+  --red: var(--od-red);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.5 "JetBrains Mono", ui-monospace, monospace;
+}
+
+a { color: inherit; text-underline-offset: 4px; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+.screen { min-height: calc(100vh - var(--banner-h)); padding: 24px clamp(12px, 2vw, 28px); }
+
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; padding-bottom: 22px; }
+dl { margin: 0; display: grid; grid-template-columns: auto auto; gap: 0 18px; align-content: start; justify-content: start; }
+dt { color: var(--orange); }
+dd { margin: 0; font-weight: 700; }
+.keys { display: flex; flex-direction: column; color: var(--dim); }
+.keys b { color: var(--pink); font-weight: 400; }
+.who { flex: 0 1 600px; min-width: 0; }
+.who p { margin: 0 0 8px; }
+h1 {
+  margin: 0;
+  color: var(--orange);
+  font-size: clamp(32px, 5vw, 62px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.command { display: flex; align-items: center; gap: 10px; border: 2px solid var(--cyan); padding: 8px 14px; margin-bottom: 28px; }
+.command b { color: var(--orange); }
+.command i { width: 10px; height: 20px; background: var(--orange); }
+
+main { position: relative; border: 2px solid var(--cyan); padding: 24px 6px 14px; color: var(--cyan); }
+/* The title sits on the border. */
+h2 { position: absolute; top: -13px; left: 0; right: 0; margin: 0; text-align: center; font-size: 16px; }
+h2 span { background: var(--bg); padding: 0 12px; }
+h2 b { color: var(--pink); }
+h2 em { color: var(--text); font-style: normal; }
+
+.row { display: grid; grid-template-columns: 130px minmax(0, 1fr) 70px 110px; gap: 0 20px; padding: 3px 12px; }
+.head { padding-bottom: 6px; color: var(--text); font-weight: 700; }
+.on { background: var(--cyan); color: var(--bg); }
+.on a:hover { color: var(--bg); text-decoration-thickness: 3px; }
+.done { color: var(--dim); }
+.bad { color: var(--red); }
+.wait { color: var(--orange); }
+.bad > :nth-child(2) { color: var(--od-text); }
+.bad a { color: var(--red); }
+
+footer { padding-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+footer span { background: var(--cyan); color: var(--bg); padding: 3px 14px; font-weight: 700; }
+footer span + span { background: var(--orange); }
+
+@media (max-width: 700px) {
+  .head { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; padding: 7px 10px; }
+  .row > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .row > :nth-child(3) { display: none; }
+  .row > :nth-child(1), .row > :nth-child(4) { font-size: 14px; }
+}

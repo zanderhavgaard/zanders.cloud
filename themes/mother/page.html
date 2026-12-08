@@ -1,0 +1,127 @@
+{{template "open" .}}
+<body>
+{{template "top" .}}
+<header class="room">
+  <div class="bulbs" aria-hidden="true"></div>
+  <div class="crt first">
+    <p class="ask">Is anybody there?</p>
+    <p class="hi">{{.C.Greeting}}</p>
+    <h1>{{.C.Name}}</h1>
+    <p class="ask">What is this place?<span class="cursor" aria-hidden="true"></span></p>
+    <p>You are aboard the {{.C.Host}}. Everyone else is asleep. Please keep your voice down.</p>
+  </div>
+  <div class="keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<main>
+  <section class="crew">
+    <h2><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#b3261e"/><circle cx="20" cy="14" r="6" fill="#fff"/><path d="M8 34 Q8 22 20 22 Q32 22 32 34 Z" fill="#fff"/></svg>Crew file</h2>
+    <div class="crt">
+      <p>{{inline .C.Intro}}</p>
+      <p>{{inline .C.Work}}</p>
+      {{- range .C.About}}
+      <p>{{inline .}}</p>
+      {{- end}}
+    </div>
+  </section>
+
+  <section class="flight">
+    <h2><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#1d1a16"/><path d="M20 6 L32 32 L20 26 L8 32 Z" fill="#ffc766"/></svg>Flight computer</h2>
+    <div class="crt">
+      <dl>
+        <div><dt>Handle</dt><dd>{{.C.Handle}}</dd></div>
+        <div><dt>Location</dt><dd>{{.C.Location}}</dd></div>
+        <div><dt>Host</dt><dd>{{.C.Host}}</dd></div>
+        <div><dt>OS</dt><dd>{{.C.OS}}</dd></div>
+        <div><dt>Editor</dt><dd>{{.C.Editor}}</dd></div>
+        <div><dt>WM</dt><dd>{{.C.WM}}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="systems">
+    <h2><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#1f5c8c"/><path d="M7 14 H33 M7 26 H33" stroke="#fff" stroke-width="4"/><circle cx="15" cy="14" r="5" fill="#fff"/><circle cx="26" cy="26" r="5" fill="#fff"/></svg>Ship systems</h2>
+    <div class="crt">
+      <ul class="status">
+        {{- range .C.Interests}}
+        <li><span>{{inline .}}</span> <b>{{if contains . "Kubernetes"}}holding it together{{else if contains . "omelab"}}warm to the touch{{else}}nominal{{end}}</b></li>
+        {{- end}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="tongues">
+    <h2><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#2d6b46"/><path d="M8 10 H32 V25 H20 L12 32 V25 H8 Z" fill="#fff"/></svg>Languages understood</h2>
+    <div class="crt">
+      <ul class="big">
+        {{- range .C.Languages}}
+        <li>{{.}}</li>
+        {{- end}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="tracker">
+    <h2><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#e0a21b"/><path d="M6 30 A14 14 0 0 1 34 30 M13 30 A7 7 0 0 1 27 30" fill="none" stroke="#1d1a16" stroke-width="4"/><circle cx="20" cy="30" r="3" fill="#1d1a16"/></svg>Movement in the vents</h2>
+    <div class="crt">
+      <svg class="scope" viewBox="0 0 400 220" aria-hidden="true">
+        <g fill="none" stroke="#3f8a62" stroke-width="2"><path d="M10 210 A190 190 0 0 1 390 210 Z M70 210 A130 130 0 0 1 330 210 M130 210 A70 70 0 0 1 270 210"/><path d="M200 210 V20 M200 210 L66 76 M200 210 L334 76"/></g>
+        <path class="sweep" d="M200 210 L10 210 A190 190 0 0 1 38 110 Z" fill="#b6ffcf" fill-opacity="0.22"/>
+        {{- range $i, $h := .C.Hobbies}}
+        <g transform="translate({{pick $i "92" "150" "178" "236" "284" "326"}} {{pick $i "160" "96" "166" "62" "142" "176"}})"><circle r="12" fill="#b6ffcf"/><text y="6" text-anchor="middle" font-size="18" fill="#06140d">{{add $i 1}}</text></g>
+        {{- end}}
+        <g class="cat"><path d="M-13 10 V-12 L-6 -5 H6 L13 -12 V10 Q0 18 -13 10 Z" fill="#ffb347"/><circle cx="-5" cy="2" r="2" fill="#06140d"/><circle cx="5" cy="2" r="2" fill="#06140d"/></g>
+      </svg>
+      <div>
+        <ol>
+          {{- range .C.Hobbies}}
+          <li>{{inline .}}</li>
+          {{- end}}
+        </ol>
+        <p class="amber">One more contact, closing fast. It's the cat. It's always the cat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="logbook">
+    <h2><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#5a4632"/><path d="M10 8 H30 V32 H10 Z" fill="#fff"/><path d="M14 15 H26 M14 20 H26 M14 25 H22" stroke="#5a4632" stroke-width="2.500"/></svg>Ship's log</h2>
+    <div class="crt">
+      <ul class="log">
+        {{- range .C.Facts}}
+        <li>{{inline .}}</li>
+        {{- end}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="order">
+    <h2><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#b3261e"/><rect x="10" y="18" width="20" height="14" rx="2" fill="#fff"/><path d="M14 18 V13 Q14 7 20 7 Q26 7 26 13 V18" fill="none" stroke="#fff" stroke-width="4"/></svg>Order 418</h2>
+    <div class="crt">
+      <details>
+        <summary>For the science officer's eyes only. Read it anyway</summary>
+        <p class="amber">Priority one: ensure the perfect cup of filter coffee.</p>
+        <p class="amber">All other priorities rescinded. Crew may be woken for tasting.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="beacon">
+    <h2><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#1f5c8c"/><path d="M20 16 L28 34 H12 Z" fill="#fff"/><circle cx="20" cy="12" r="4" fill="#fff"/><path d="M11 5 Q6 12 11 19 M29 5 Q34 12 29 19" fill="none" stroke="#fff" stroke-width="3"/></svg>Beacon</h2>
+    <div class="crt">
+      <ul class="links">
+        {{- range .C.Links}}
+        <li><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a> <span>{{.Label}}</span>{{with .Note}} <em class="amber">{{.}}</em>{{end}}</li>
+        {{- end}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="destruct" id="destruct">
+    <h2>Emergency self-destruct</h2>
+    <p id="count" role="status">The ship will become another theme. Please bring the cat.</p>
+    <p><a id="fuse" href="/{{.Next}}/" data-shuffle>Start the countdown</a> <button id="abort" type="button" hidden>Never mind</button></p>
+  </section>
+</main>
+<script src="/{{.Theme}}/mother.js" defer></script>
+</body>
+</html>

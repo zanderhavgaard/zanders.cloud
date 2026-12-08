@@ -1,0 +1,85 @@
+{{define "progressing"}}<span class="health wait"><svg viewBox="0 0 16 15" aria-hidden="true"><path d="M8 1 A6.5 6.5 0 1 1 1.5 7.5 H4 A4 4 0 1 0 8 3.5 Z"/></svg>Progressing</span>{{end}}
+{{- define "healthy"}}<span class="health"><svg viewBox="0 0 16 15" aria-hidden="true"><path d="M8 14 L1.5 7.5 A3.8 3.8 0 0 1 8 2.8 A3.8 3.8 0 0 1 14.5 7.5 Z"/></svg>Healthy</span>{{end}}
+{{- define "degraded"}}<span class="health bad"><svg viewBox="0 0 16 15" aria-hidden="true"><path d="M8 14 L1.5 7.5 A3.8 3.8 0 0 1 8 2.8 A3.8 3.8 0 0 1 14.5 7.5 Z"/></svg>Degraded</span>{{end -}}
+{{template "open" .}}
+<body>
+{{template "top" .}}
+<div class="app">
+  <aside>
+    <svg viewBox="0 0 120 104" aria-hidden="true"><path d="M22 58 Q14 92 6 98 M44 66 Q40 92 34 102 M76 66 Q80 92 86 102 M98 58 Q106 92 114 98" fill="none" stroke="#d4572a" stroke-width="10" stroke-linecap="round"/><path d="M12 46 Q12 4 60 4 Q108 4 108 46 Q108 76 60 76 Q12 76 12 46 Z" fill="#d4572a"/><circle cx="42" cy="42" r="14" fill="#ffffff"/><circle cx="78" cy="42" r="14" fill="#ffffff"/><circle cx="45" cy="44" r="6" fill="#12212c"/><circle cx="75" cy="44" r="6" fill="#12212c"/><path d="M52 62 Q60 69 68 62" fill="none" stroke="#12212c" stroke-width="4" stroke-linecap="round"/></svg>
+    <div><strong>zanders.cloud</strong><br><span class="dim">continuously deployed</span></div>
+    <dl>
+      <div><dt>Handle</dt><dd>{{.C.Handle}}</dd></div>
+      <div><dt>Location</dt><dd>{{.C.Location}}</dd></div>
+      <div><dt>Host</dt><dd>{{.C.Host}}</dd></div>
+      <div><dt>OS</dt><dd>{{.C.OS}}</dd></div>
+      <div><dt>Editor</dt><dd>{{.C.Editor}}</dd></div>
+      <div><dt>WM</dt><dd>{{.C.WM}}</dd></div>
+    </dl>
+  </aside>
+
+  <div class="view">
+    <header>
+      <div class="bar">
+        <h1>{{.C.Name}}</h1>
+        <a class="btn" href="/{{.Next}}/" data-shuffle>Sync another theme</a>
+      </div>
+      <div class="panels">
+        <div><span>App health</span><strong>{{template "healthy"}}</strong><p>{{.C.Greeting}}</p></div>
+        <div><span>Sync status</span><strong><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.2 L7 10.7 L11.6 5.8" fill="none" stroke="#ffffff" stroke-width="2"/></svg>Synced</strong><p>to HEAD of main</p></div>
+        <div><span>Last sync</span><strong>Sync OK</strong><p>{{inline .C.Work}}</p></div>
+      </div>
+    </header>
+
+    <main class="tree">
+      <div class="root"><div class="node big"><span class="kind">app</span><div><b>{{.C.Handle}}</b><p>{{inline .C.Intro}}</p>{{template "healthy"}}</div></div></div>
+      <div class="groups">
+        <section>
+          <div class="node"><span class="kind">app</span><div><h2>interests</h2>{{template "healthy"}}</div></div>
+          <div class="leaves">
+            {{- range .C.Interests}}
+            <div class="leaf"><div class="node"><span class="kind">deploy</span><div><b>{{.}}</b>{{template "healthy"}}</div></div></div>
+            {{- end}}
+          </div>
+        </section>
+        <section>
+          <div class="node"><span class="kind">app</span><div><h2>languages</h2>{{template "healthy"}}</div></div>
+          <div class="leaves">
+            {{- range .C.Languages}}
+            <div class="leaf"><div class="node"><span class="kind">cm</span><div><b>{{.}}</b>{{template "healthy"}}</div></div></div>
+            {{- end}}
+          </div>
+        </section>
+        <section>
+          <div class="node"><span class="kind">app</span><div><h2>about</h2>{{template "healthy"}}</div></div>
+          <div class="leaves">
+            {{- range .C.About}}
+            <div class="leaf"><div class="node"><span class="kind">doc</span><div><b>{{inline .}}</b>{{template "healthy"}}</div></div></div>
+            {{- end}}
+            {{- range .C.Facts}}
+            <div class="leaf"><div class="node"><span class="kind">doc</span><div><b>{{inline .}}</b>{{template "healthy"}}</div></div></div>
+            {{- end}}
+          </div>
+        </section>
+        <section>
+          <div class="node"><span class="kind">app</span><div><h2>off-hours</h2>{{template "healthy"}}</div></div>
+          <div class="leaves">
+            {{- range .C.Hobbies}}
+            <div class="leaf"><div class="node"><span class="kind">job</span><div><b>{{.}}</b>{{if contains . "coffee"}}{{template "progressing"}}{{else}}{{template "healthy"}}{{end}}</div></div></div>
+            {{- end}}
+          </div>
+        </section>
+        <section>
+          <div class="node"><span class="kind">app</span><div><h2>links</h2>{{template "healthy"}}</div></div>
+          <div class="leaves">
+            {{- range .C.Links}}
+            <div class="leaf"><div class="node"><span class="kind">ing</span><div><b><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a></b><p>{{.Label}}{{with .Note}}<br>{{.}}{{end}}</p>{{if .Note}}{{template "degraded"}}{{else}}{{template "healthy"}}{{end}}</div></div></div>
+            {{- end}}
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

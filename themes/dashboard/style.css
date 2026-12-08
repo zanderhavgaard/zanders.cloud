@@ -1,0 +1,98 @@
+/* Dashboard: the content on an observability dashboard. */
+
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-var.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(/fonts/jetbrains-mono-var.woff2) format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --bg: #0f1218;
+  --panel: #181c25;
+  --rule: #2b313d;
+  --text: #e8ebf2;
+  --dim: #a3acbd;
+  --series: #f7a531;
+  --ok: #5fd38d;
+  --bad: #ff8a7a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.45 Inter, system-ui, sans-serif;
+}
+
+a { color: #8fc1ff; text-underline-offset: 3px; }
+a:hover { color: #ffffff; }
+:focus-visible { outline: 2px solid var(--series); outline-offset: 2px; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+.dim { color: var(--dim); }
+.defs { position: absolute; }
+
+.app { padding: 14px clamp(10px, 1.4vw, 18px) 24px; display: flex; flex-direction: column; gap: 12px; }
+
+.app > nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.app > nav strong { flex-grow: 1; font-weight: 600; }
+.btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 3px; background: var(--series); color: var(--bg); font-weight: 600; text-decoration: none; }
+.btn:hover { background: #ffc26b; color: var(--bg); }
+
+.vars { display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; }
+.vars div { display: flex; border: 1px solid var(--rule); border-radius: 3px; }
+.vars dt { padding: 6px 10px; background: var(--panel); color: var(--dim); }
+.vars dd { padding: 6px 12px; font-weight: 600; }
+.vars dd::after { content: " ▾"; color: var(--dim); }
+
+main { display: flex; flex-wrap: wrap; gap: 12px; }
+section { min-width: 0; padding: 12px 18px 18px; background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; display: flex; flex-direction: column; gap: 9px; }
+h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; font-size: 16px; font-weight: 600; }
+h2 .dim { font-size: 14px; font-weight: 400; }
+
+.curve { display: block; width: 100%; color: var(--series); }
+.curve use { fill: currentColor; }
+
+.hero { flex: 1 1 100%; padding: 22px 0 0; font-size: 20px; }
+.hero p, .hero h1 { padding: 0 clamp(18px, 2.4vw, 30px); }
+.hero .curve { height: 130px; margin-top: 12px; }
+h1 { color: var(--series); font-size: clamp(40px, 7.6vw, 98px); font-weight: 700; line-height: 0.96; letter-spacing: -0.045em; }
+
+.interests { flex: 1 1 360px; }
+.interests ul { flex-grow: 1; list-style: none; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+/* A bar gauge, always full. */
+.interests li { position: relative; padding-bottom: 23px; }
+.interests li::before { content: "max"; float: right; color: var(--dim); }
+.interests li::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 18px;
+  background: repeating-linear-gradient(90deg, transparent 0 7px, var(--panel) 7px 10px), var(--series);
+}
+
+.logs { flex: 1.4 1 460px; background: var(--od-bg); color: var(--od-text); font: 15px/1.5 "JetBrains Mono", ui-monospace, monospace; }
+.logs h2 { color: var(--text); font-family: Inter, system-ui, sans-serif; }
+.logs p { padding-left: 12px; border-left: 4px solid var(--od-green); }
+.logs b { color: var(--od-green); font-weight: 400; }
+
+.hobbies { flex: 1 1 100%; }
+.graphs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px 24px; }
+.graphs div { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+.graphs .curve { height: 74px; border-bottom: 1px solid var(--rule); }
+h3 { font-size: 16px; font-weight: 400; }
+
+.languages { flex: 1.2 1 400px; }
+.gauges { flex-grow: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 25px; font-weight: 600; text-align: center; }
+.gauges div { flex: 1 1 110px; min-width: 0; }
+.gauges svg { display: block; width: 100%; max-width: 170px; margin: 0 auto; }
+.arc { fill: none; stroke: var(--series); stroke-width: 15; }
+.needle { stroke: var(--text); stroke-width: 4; stroke-linecap: round; }
+.gauges circle { fill: var(--text); }
+
+.alerts { flex: 1 1 400px; }
+.alerts div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 14px; padding: 12px 16px; border: 1px solid var(--rule); border-radius: 4px; }
+.alerts a { display: inline-flex; align-items: center; min-height: 44px; font-size: 20px; font-weight: 600; }
+.alerts b { color: var(--ok); font-weight: 600; }
+.alerts .firing { border-color: var(--bad); }
+.alerts .firing b { color: var(--bad); }
+.alerts p { flex-basis: 100%; }

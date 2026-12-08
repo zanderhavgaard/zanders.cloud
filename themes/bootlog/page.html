@@ -1,0 +1,61 @@
+{{template "open" .}}
+<body>
+{{template "top" .}}
+<main class="tty">
+  <div class="l"><span class="s dim">[0.137000]</span><span>Linux version 7.x ({{.C.Handle}}@{{.C.Host}}) booting {{.C.OS}}</span></div>
+  <div class="l"><span class="s dim">[0.274000]</span><span>Command line: editor={{.C.Editor}} wm={{.C.WM}} location={{.C.Location}} coffee=filter quiet=no</span></div>
+  <div class="l"><span class="s dim">[0.411000]</span><span>Memory: mostly keyboard layouts</span></div>
+  <div class="l"><span class="s dim">[0.548000]</span><span>random: crng init done, dice are warm</span></div>
+
+  <header>
+    <div>{{.C.Greeting}} Welcome to</div>
+    <h1>{{.C.Name}}</h1>
+  </header>
+
+  <h2>:: about.service</h2>
+  <div class="l"><span class="s ok">OK</span><span>{{inline .C.Intro}}</span></div>
+  <div class="l"><span class="s ok">OK</span><span>{{inline .C.Work}}</span></div>
+  {{- range .C.About}}
+  <div class="l"><span class="s ok">OK</span><span>{{inline .}}</span></div>
+  {{- end}}
+
+  <h2>:: interests.target</h2>
+  {{- range .C.Interests}}
+  <div class="l"><span class="s ok">OK</span><span>Started <b>{{.}}</b></span></div>
+  {{- end}}
+  {{- range .C.Languages}}
+  <div class="l"><span class="s ok">OK</span><span>Loaded language module <b>{{.}}</b></span></div>
+  {{- end}}
+
+  <h2>:: facts.socket</h2>
+  {{- range .C.Facts}}
+  <div class="l"><span class="s info">INFO</span><span>{{inline .}}</span></div>
+  {{- end}}
+
+  <h2>:: off-hours.timer</h2>
+  {{- range .C.Hobbies}}
+  {{- if contains . "coffee"}}
+  <div class="l"><span class="s bad">***</span><span>A start job is running (no limit): <b>{{.}}</b></span></div>
+  {{- else}}
+  <div class="l"><span class="s ok">OK</span><span>Reached target <b>{{.}}</b></span></div>
+  {{- end}}
+  {{- end}}
+
+  <h2>:: network-online.target</h2>
+  {{- range .C.Links}}
+  {{- if .Note}}
+  <div class="l"><span class="s bad">TIME</span><span>Timed out waiting for <a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a> {{.Label}}</span></div>
+  <div class="l"><span class="s warn">DEPEND</span><span>{{.Note}}</span></div>
+  {{- else}}
+  <div class="l"><span class="s ok">OK</span><span>Mounted <a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a> {{.Label}}</span></div>
+  {{- end}}
+  {{- end}}
+
+  <footer>
+    <div>{{.C.OS}} {{.C.Host}} (tty1)</div>
+    <div class="login">{{.C.Host}} login: <b>{{.C.Handle}}</b></div>
+    <div>Password: <span class="dim">try <a href="/{{.Next}}/" data-shuffle>another theme</a></span><span class="cursor" aria-hidden="true"></span></div>
+  </footer>
+</main>
+</body>
+</html>

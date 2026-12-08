@@ -1,0 +1,55 @@
+{{/* /themes/: every theme side by side, to pick one from. The previews are the real pages, shrunk,
+so they never go out of date. The sandbox keeps their scripts from running (allow-same-origin is
+for their fonts), which also stops them from each claiming to be the theme seen last. */}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All themes · zanders.cloud</title>
+  <meta name="description" content="Every theme of {{.C.Name}}'s website, side by side.">
+  <link rel="canonical" href="https://zanders.cloud/themes/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/onedark.css">
+  <link rel="stylesheet" href="/gallery.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Pick a theme</h1>
+    <p>The same page about {{.C.Handle}}, {{len .Themes}} ways.</p>
+  </div>
+  <a class="random" href="/">Pick one for me</a>
+</header>
+<main>
+  <section class="plain">
+    <h2>Or skip the browser</h2>
+    <p><code id="curl">curl -L zanders.cloud/index.txt</code></p>
+    <button id="copy" type="button" hidden>Copy</button>
+    <a href="/index.txt">Read it here</a>
+  </section>
+  <ul>
+    {{- range .Themes}}
+    <li>
+      <div class="preview" aria-hidden="true"><iframe src="/{{.}}/" loading="lazy" scrolling="no" tabindex="-1" sandbox="allow-same-origin" inert></iframe></div>
+      <a href="/{{.}}/">{{.}}</a>
+    </li>
+    {{- end}}
+  </ul>
+</main>
+<script>
+  // Copying needs JavaScript, and a browser that allows it.
+  (function () {
+    var button = document.getElementById("copy");
+    if (!navigator.clipboard) return;
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      navigator.clipboard.writeText(document.getElementById("curl").textContent).then(
+        function () { button.textContent = "Copied"; },
+        function () { button.textContent = "Couldn't copy"; });
+      setTimeout(function () { button.textContent = "Copy"; }, 2000);
+    });
+  })();
+</script>
+</body>
+</html>

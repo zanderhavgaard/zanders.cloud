@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="480" viewBox="0 0 1400 480">
+  <!-- An oak desktop: three planks, tiling in both directions. -->
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.003 0.11" numOctaves="4" seed="7" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 0.36  0 0 0 0 0.19  0 0 0 0 0.07  1.9 0 0 0 -0.72"/>
+  </filter>
+  <rect width="1400" height="160" fill="#cf9c63"/>
+  <rect y="160" width="1400" height="160" fill="#c89359"/>
+  <rect y="320" width="1400" height="160" fill="#d4a26a"/>
+  <rect width="1400" height="480" filter="url(#grain)"/>
+  <path d="M0 159 H1400 M0 319 H1400 M0 479 H1400" stroke="#6b4220" stroke-opacity="0.6" stroke-width="2"/>
+  <path d="M0 1 H1400 M0 161 H1400 M0 321 H1400" stroke="#ffe2b8" stroke-opacity="0.35" stroke-width="2"/>
+</svg>

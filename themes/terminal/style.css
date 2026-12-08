@@ -1,0 +1,89 @@
+/* Terminal: a shell session with a prompt that works. */
+
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(/fonts/jetbrains-mono-var.woff2) format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --bg: var(--od-bg);
+  --text: var(--od-text);
+  --dim: var(--od-dim);
+  --red: var(--od-red);
+  --green: var(--od-green);
+  --yellow: var(--od-yellow);
+  --blue: var(--od-blue);
+  --purple: var(--od-purple);
+  --cyan: var(--od-cyan);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.55 "JetBrains Mono", ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+a { color: var(--cyan); text-underline-offset: 4px; }
+a:hover { color: var(--od-bright); }
+:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+
+.screen, #log { display: flex; flex-direction: column; gap: 22px; }
+.screen { min-height: calc(100vh - var(--banner-h)); padding: 28px clamp(14px, 2.6vw, 36px) 44px; }
+#log:empty { display: none; }
+section { display: flex; flex-direction: column; gap: 4px; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.prompt, h1 { font-weight: 700; }
+.prompt i, label i { color: var(--cyan); font-style: normal; font-weight: 400; }
+.prompt b, label b, .info b, dt { color: var(--purple); font-weight: 700; }
+h1 { margin: 0; font-size: inherit; color: var(--od-bright); }
+.dim { color: var(--dim); }
+.todo { color: var(--yellow); }
+div:has(> .todo) { padding-left: 4ch; text-indent: -4ch; }
+
+.fetch { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 56px; padding: 14px 0; }
+.pixels { flex: 1 1 440px; max-width: 600px; min-width: 0; height: auto; }
+.r0, .r1 { fill: var(--purple); }
+.r2 { fill: var(--blue); }
+.r3 { fill: var(--cyan); }
+.r4 { fill: var(--green); }
+.info { flex: 1 1 260px; min-width: 0; }
+dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 20px; }
+dd { margin: 0; }
+.swatches { display: flex; margin-top: 12px; }
+.swatches i { width: 30px; height: 18px; background: var(--red); }
+.swatches i:nth-child(2) { background: var(--green); }
+.swatches i:nth-child(3) { background: var(--yellow); }
+.swatches i:nth-child(4) { background: var(--blue); }
+.swatches i:nth-child(5) { background: var(--purple); }
+.swatches i:nth-child(6) { background: var(--cyan); }
+.swatches i:nth-child(7) { background: var(--text); }
+
+.ls { display: flex; flex-wrap: wrap; gap: 0 3ch; }
+.dirs { color: var(--blue); }
+.bins { color: var(--green); }
+
+form { display: flex; align-items: center; gap: 1ch; }
+input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--purple);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  caret-color: var(--purple);
+  font: inherit;
+  font-weight: 700;
+}
+input:focus-visible { outline: none; border-bottom-width: 4px; }
+input::placeholder { color: var(--dim); }
+
+/* What curl prints: laid out with spaces already. */
+.raw { white-space: pre-wrap; overflow-wrap: anywhere; }

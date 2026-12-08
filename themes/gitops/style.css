@@ -1,0 +1,133 @@
+/* GitOps: the content as an application's resource tree in a continuous-delivery dashboard. */
+
+@font-face { font-family: "Heebo"; font-weight: 100 900; font-display: swap; src: url(/fonts/heebo-var.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --ink: #1c2b36;
+  --bg: #dfe8ee;
+  --muted: #51636f;
+  --edge: #8da2b0;
+  --rule: #c6d3dc;
+  --ok: #0f7a5a;
+  --bad: #a35200;
+  --orange: #d4572a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.4 Heebo, system-ui, sans-serif;
+}
+
+a { color: #0b5f8a; text-underline-offset: 3px; }
+a:hover { color: #a34700; }
+:focus-visible { outline: 3px solid #0b5f8a; outline-offset: 2px; }
+h1, h2, p, dl, dd { margin: 0; }
+
+.app { min-height: calc(100vh - var(--banner-h)); display: flex; flex-wrap: wrap; align-items: stretch; }
+
+aside {
+  flex: 1 1 230px;
+  padding: 28px 20px;
+  background: #12212c;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+aside > svg { width: 104px; }
+aside strong { font-size: 21px; }
+aside .dim, dt { color: #b4c6d2; }
+dl { font-size: 16px; }
+dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #3a4f5e; }
+dd { font-weight: 700; }
+
+.view { flex: 999 1 640px; min-width: 0; }
+header { background: #ffffff; border-bottom: 1px solid var(--rule); }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 28px; padding: 24px 28px 18px; }
+h1 { font-size: clamp(30px, 4vw, 48px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 4px;
+  background: #c44c21;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn:hover { background: #9c3a16; color: #ffffff; }
+
+.panels { display: flex; flex-wrap: wrap; border-top: 1px solid var(--rule); }
+.panels > div { flex: 1 1 200px; min-width: 0; padding: 16px 20px; border-left: 1px solid var(--rule); font-size: 15px; }
+.panels > div > span { font-size: 14px; color: var(--muted); }
+.panels strong { display: flex; align-items: center; gap: 8px; color: var(--ok); font-size: 25px; }
+.panels .health { font-size: inherit; }
+
+.health { display: flex; align-items: center; gap: 6px; color: var(--ok); font-size: 14px; }
+.health svg, .panels svg { flex: none; width: 16px; fill: currentColor; }
+.health.bad { color: var(--bad); }
+.health.wait { color: #0b5f8a; }
+
+.node {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #b8c7d1;
+  border-radius: 6px;
+  box-shadow: 0 2px 3px rgb(28 43 54 / 0.14);
+}
+.node > div { flex: 1; min-width: 0; padding: 9px 14px; display: flex; flex-direction: column; gap: 3px; }
+.node b, .node h2 { font-size: 17px; font-weight: 700; line-height: 1.2; }
+.node p { font-size: 16px; }
+.kind {
+  flex: none;
+  width: 54px;
+  display: grid;
+  place-items: center;
+  background: #eaf1f5;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+.big .kind { width: 64px; background: #c44c21; color: #ffffff; }
+.big > div { padding: 16px 18px; }
+.big b { font-size: 26px; }
+
+/* The tree: dashed lines from the root to each group, and from each group to its leaves. */
+.tree { display: flex; align-items: flex-start; padding: 32px 28px 48px; }
+.root { position: relative; flex: 0 1 270px; margin-top: 150px; padding-right: 30px; }
+.groups { flex: 1; min-width: 0; }
+section { position: relative; display: flex; align-items: center; padding: 12px 0 12px 30px; }
+section > .node { flex: none; width: 176px; }
+.leaves { position: relative; flex: 1; min-width: 0; margin-left: 30px; }
+.leaf { position: relative; padding: 5px 0 5px 30px; }
+.leaf .node > div { min-width: 0; overflow-wrap: anywhere; }
+
+.root::after, section::before, section::after, .leaves::before, .leaf::before, .leaf::after { content: ""; position: absolute; }
+.root::after, section::after, .leaves::before, .leaf::after { top: 50%; width: 30px; border-top: 2px dashed var(--edge); }
+.root::after { right: 0; }
+section::after, .leaf::after { left: 0; }
+.leaves::before { left: -30px; }
+section::before, .leaf::before { left: 0; top: 0; bottom: 0; border-left: 2px dashed var(--edge); }
+section:first-child::before, .leaf:first-child::before { top: 50%; }
+section:last-child::before, .leaf:last-child::before { bottom: 50%; }
+
+@media (max-width: 760px) {
+  .tree, section { display: block; }
+  .tree { padding: 24px 16px 40px; }
+  .root { margin: 0; padding: 0 0 12px; }
+  .root::after, section::before, section::after, .leaves::before { display: none; }
+  section { padding: 14px 0 0; }
+  section > .node { width: auto; }
+  .leaves { margin-left: 16px; }
+  .leaf { padding-left: 20px; }
+  .leaf::after { width: 20px; }
+  .leaf:first-child::before { top: 0; }
+}

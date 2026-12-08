@@ -1,0 +1,100 @@
+/* Pull request: the content as a code review. */
+
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-var.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(/fonts/jetbrains-mono-var.woff2) format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --ink: #f0f6fc;
+  --muted: #9198a1;
+  --rule: #3d444d;
+  --soft: #151b23;
+  --green: #3fb950;
+  --button: #238636;
+  --amber: #d29922;
+  --blue: #4493f8;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.5 Inter, system-ui, sans-serif;
+}
+
+a { color: var(--blue); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+b, li a { font-weight: 600; }
+.dim { color: var(--muted); }
+
+.repo { padding: 13px clamp(14px, 3vw, 40px); background: #010409; border-bottom: 1px solid var(--rule); font-weight: 600; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 30px clamp(14px, 3vw, 40px) 56px; }
+
+h1 { font-size: clamp(32px, 4.7vw, 58px); font-weight: 700; line-height: 1.05; letter-spacing: -0.04em; }
+h1 span { font-weight: 400; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 16px; }
+.open { padding: 6px 18px 7px; border-radius: 999px; background: var(--button); color: #ffffff; font-weight: 600; }
+code { font: 500 15px var(--mono); }
+.meta code { padding: 2px 8px; border-radius: 5px; background: rgb(56 139 253 / 0.15); color: var(--blue); }
+.tabs { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 20px; border-bottom: 1px solid var(--rule); }
+.tabs span { padding: 11px 4px; border-bottom: 3px solid transparent; }
+.tabs .on { border-color: #f78166; font-weight: 600; }
+.tabs i { padding: 1px 9px; border-radius: 999px; background: #2f3742; font-size: 14px; font-style: normal; }
+
+.cols { display: flex; flex-wrap: wrap; gap: 32px 40px; margin-top: 28px; }
+main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+aside { flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+
+article { display: flex; gap: 14px; }
+.avatar { flex: none; width: 44px; height: 44px; }
+.box { flex: 1; min-width: 0; overflow: hidden; border: 1px solid var(--rule); border-radius: 8px; }
+.by { padding: 9px 16px; background: var(--soft); border-bottom: 1px solid var(--rule); color: var(--muted); }
+.by b { color: var(--ink); }
+.file { font: 400 14px var(--mono); }
+.text { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; }
+.text + .text { border-top: 1px solid var(--rule); }
+
+.commits { margin-left: 58px; }
+.commits h2 { margin-bottom: 8px; font-size: 17px; font-weight: 600; }
+.commits li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 7px 0; border-top: 1px solid var(--rule); }
+.commits code { font: 400 14px var(--mono); color: var(--muted); }
+
+/* A diff of added lines, numbered: One Dark, like all code on the site. */
+.diff { background: linear-gradient(rgb(152 195 121 / 0.14), rgb(152 195 121 / 0.14)) var(--od-bg); color: var(--od-text); border-bottom: 1px solid var(--rule); font: 400 15px/1.75 var(--mono); counter-reset: line; }
+.diff div { position: relative; padding-left: 64px; counter-increment: line; }
+.diff div::before { content: counter(line); position: absolute; left: 0; width: 44px; padding-right: 10px; background: rgb(152 195 121 / 0.16); color: var(--od-text); text-align: right; }
+.diff div::after { content: "+"; position: absolute; left: 49px; color: var(--od-green); }
+
+.checks { overflow: hidden; border: 2px solid var(--green); border-radius: 8px; }
+.summary { padding: 16px; }
+.summary h2 { font-size: 21px; }
+.checks li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--rule); }
+.checks li > :nth-child(2) { flex: 1; min-width: 0; }
+.state { flex: none; width: 20px; height: 20px; margin-top: 3px; }
+.ok, .wait { font-size: 15px; }
+.ok { color: var(--green); }
+.wait { color: var(--amber); }
+.merge { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 16px; background: var(--soft); border-top: 1px solid var(--rule); }
+.merge a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 7px; background: var(--button); color: #ffffff; font-weight: 700; text-decoration: none; }
+.merge a:hover { background: #2c974b; }
+
+aside section { padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+aside h2 { margin-bottom: 8px; font-size: 16px; font-weight: 600; color: var(--muted); }
+.who { display: flex; align-items: center; gap: 10px; }
+.who .avatar { width: 28px; height: 28px; }
+.labels { display: flex; flex-wrap: wrap; gap: 8px; }
+.labels span { padding: 4px 14px 5px; border-radius: 999px; background: rgb(56 139 253 / 0.2); color: #79c0ff; font-weight: 600; }
+.labels span:nth-child(3n + 2) { background: rgb(57 197 207 / 0.2); color: #56d4dd; }
+.labels span:nth-child(3n) { background: rgb(219 109 40 / 0.22); color: #ffa657; }
+
+@media (max-width: 600px) {
+  article > .avatar { display: none; }
+  .commits { margin-left: 0; }
+}

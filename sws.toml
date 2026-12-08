@@ -1,0 +1,16 @@
+# static-web-server's settings, copied into the image by the Dockerfile.
+#
+# By default it tells browsers to keep CSS and JavaScript for a year and pages for a day. The files
+# here keep their names when they change, so visitors would be stuck with old ones. "no-cache"
+# still lets browsers store them, but has them ask first, which costs an empty 304 if nothing changed.
+
+[advanced]
+
+[[advanced.headers]]
+source = "**/*"
+headers = { Cache-Control = "no-cache" }
+
+# Fonts don't change, and are the bulk of every page.
+[[advanced.headers]]
+source = "**/*.woff2"
+headers = { Cache-Control = "public, max-age=31536000" }

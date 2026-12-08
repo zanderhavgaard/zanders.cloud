@@ -1,0 +1,145 @@
+{{template "open" .}}
+<body>
+{{template "top" .}}
+{{- /* The garden and the tree are two layers of the same 60x26 characters, over a drawing
+       of the raked gravel. bonsai.js grows the tree
+       again, or a new one, and shakes it; without it this one just stands there. */}}
+<div class="screen">
+  <header>
+    <div class="message">
+      <p class="dim"><span class="p">❯</span> cbonsai --live --message</p>
+      <div class="box">
+        <p>{{.C.Greeting}}</p>
+        <h1>{{.C.Name}}</h1>
+        <p>{{inline .C.Intro}}</p>
+        <p>{{inline .C.Work}}</p>
+      </div>
+      <div class="care" hidden>
+        <button type="button" id="grow">Grow a new one</button>
+        <button type="button" id="shake">Shake it</button>
+      </div>
+    </div>
+    <div class="art" role="img" aria-label="A bonsai tree drawn with text characters, in a raked gravel garden with a stone lantern under a full moon">
+<svg viewBox="0 0 360 312" aria-hidden="true"><mask id="clear" stroke="none"><path fill="#fff" d="M-4 180 H364 V312 H-4 Z"/><path fill="#000" d="M106 200 H254 V266 H106 Z M34 140 H88 V228 H34 Z M272 170 H346 V228 H272 Z"/></mask><g mask="url(#clear)"><ellipse cx="180" cy="250" rx="178" ry="46"/><ellipse cx="180" cy="250" rx="152" ry="36"/><ellipse cx="180" cy="250" rx="126" ry="26"/></g></svg>
+<pre aria-hidden="true">
+    ----
+   ======   ---
+  ====== --- ---
+  ======== --
+   ======
+    ----
+
+
+
+
+
+         ||
+       __/\__
+      /______\
+        |[]|                                     ___
+       [____]                                   /   \__
+        /  \                                   /    /  \
+       /_/\_\       .____/      \______.      /    /    \
+                  (______________________)
+                   \____________________/
+                    \__/            \__/
+
+
+
+</pre>
+<pre class="tree" id="tree" aria-hidden="true">                           &amp;    &amp;
+                         &amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;  &amp;&amp;
+                       &amp;&amp;  &amp;&amp;&amp;&amp;&amp;   &amp;
+                      &amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;     &amp; &amp;&amp;
+                    &amp;&amp;&amp;&amp;&amp;/&amp;&amp;&amp;&amp;  &amp;&amp;&amp;/&amp;&amp;&amp;
+                      &amp;&amp;\|/  &amp;&amp;&amp;&amp;&amp;&amp;
+                      &amp; /|\   &amp;&amp; &amp;|/&amp;&amp;
+                      &amp; &amp;|&amp;  &amp;&amp;&amp;/|\ &amp;    &amp;&amp;
+                        /~|    &amp; |/   / &amp;&amp; &amp;  &amp;
+                  &amp;&amp;&amp;     /~|\  /~~/&amp;_/ &amp;&amp;  &amp;&amp;&amp;
+               &amp;&amp;&amp;&amp;&amp; &amp;&amp;&amp;    |\  /~~  &amp;&amp;&amp;\\&amp;&amp;
+                 &amp;&amp;\&amp;__\&amp;&amp;  |_/ |/  &amp;&amp;&amp;|/&amp;&amp;
+                  &amp; &amp;&amp;&amp;&amp;&amp;| /|\  | &amp;&amp;__/ &amp;&amp;  &amp;
+                        \\_\// |/~
+                           __/~|/
+                            \|/~/
+                           //~ /
+                          //~~~\
+
+
+
+
+
+
+
+</pre>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Roots</h2>
+      <dl>
+        <div><dt>Handle</dt><dd>{{.C.Handle}}</dd></div>
+        <div><dt>Location</dt><dd>{{.C.Location}}</dd></div>
+        <div><dt>Host</dt><dd>{{.C.Host}}</dd></div>
+        <div><dt>OS</dt><dd>{{.C.OS}}</dd></div>
+        <div><dt>Editor</dt><dd>{{.C.Editor}}</dd></div>
+        <div><dt>WM</dt><dd>{{.C.WM}}</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h2>Branches</h2>
+      <ul class="branches">
+        {{- range .C.Interests}}
+        <li>{{.}}</li>
+        {{- end}}
+      </ul>
+    </section>
+    <section>
+      <h2>Leaves</h2>
+      <ul class="leaves">
+        {{- range .C.Hobbies}}
+        <li>{{.}}</li>
+        {{- end}}
+      </ul>
+    </section>
+    <section>
+      <h2>Seeds</h2>
+      <ul class="seeds">
+        {{- range .C.Languages}}
+        <li>{{.}}</li>
+        {{- end}}
+      </ul>
+    </section>
+    <section class="wide">
+      <h2>Under the tree</h2>
+      {{- range .C.About}}
+      <p>{{inline .}}</p>
+      {{- end}}
+    </section>
+    <section class="wide">
+      <h2>Said to the moon</h2>
+      {{- range .C.Facts}}
+      <p>{{inline .}}</p>
+      {{- end}}
+    </section>
+  </main>
+
+  <footer>
+    {{- range .C.Links}}
+    <div{{if .Note}} class="unlit"{{end}}>
+<pre aria-hidden="true">  __/\__
+ /______\
+   |<b>[]</b>|
+  [____]
+  /_/\_\</pre>
+      <div><p><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a> {{.Label}}</p>{{with .Note}}<p class="dim">{{.}}</p>{{end}}</div>
+    </div>
+    {{- end}}
+    <p class="next"><span class="p">❯</span> <a href="/{{.Next}}/" data-shuffle>plant another theme</a></p>
+  </footer>
+</div>
+<script src="/bonsai/bonsai.js" defer></script>
+</body>
+</html>

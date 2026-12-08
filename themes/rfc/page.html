@@ -1,0 +1,129 @@
+{{template "open" .}}
+<body>
+{{template "top" .}}
+<div class="paper">
+  <header>
+    <div class="meta">
+      <div class="pair"><span>Homelab Working Group</span><span>zanders.cloud</span></div>
+      <div class="pair"><span>Request for Coffee: 1</span><span>{{.C.Location}}</span></div>
+      <div class="pair"><span>Category: Experimental</span><span>{{.C.Handle}}</span></div>
+    </div>
+    <h1>{{.C.Name}}</h1>
+    <p class="subtitle">A Protocol for Development, Operations and Filter Coffee</p>
+  </header>
+
+  <section>
+    <h2>Status of This Memo</h2>
+    <p>This memo describes one person. It does not specify an Internet standard of any kind. Distribution of this memo is unlimited.</p>
+  </section>
+
+  <nav aria-label="Table of contents">
+    <h2>Table of Contents</h2>
+    <ol class="toc">
+      <li><a href="#s1"><span>1. Introduction</span><i></i><span>2</span></a></li>
+      <li><a href="#s2"><span>2. Requirements Language</span><i></i><span>2</span></a></li>
+      <li><a href="#s3"><span>3. Header Format</span><i></i><span>3</span></a></li>
+      <li><a href="#s4"><span>4. Supported Extensions</span><i></i><span>3</span></a></li>
+      <li><a href="#s5"><span>5. Peer Discovery</span><i></i><span>4</span></a></li>
+      <li><a href="#s6"><span>6. Operational Notes</span><i></i><span>4</span></a></li>
+      <li><a href="#s7"><span>7. Idle Behavior</span><i></i><span>5</span></a></li>
+      <li><a href="#s8"><span>8. Security Considerations</span><i></i><span>5</span></a></li>
+      <li><a href="#s9"><span>9. Author's Address</span><i></i><span>6</span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="s1">
+      <h2><b>1.</b> Introduction</h2>
+      <p>{{.C.Greeting}}</p>
+      <p>{{inline .C.Intro}}</p>
+      <p>{{inline .C.Work}}</p>
+    </section>
+
+    <section id="s2">
+      <h2><b>2.</b> Requirements Language</h2>
+      <p>The key words "<strong>MUST</strong>", "<strong>SHOULD</strong>", "<strong>SHOULD NOT</strong>" and "<strong>MAY</strong>" in this document are to be interpreted over a cup of coffee.</p>
+    </section>
+
+    <section id="s3">
+      <h2><b>3.</b> Header Format</h2>
+      <p>Every {{.C.Handle}} starts with the following header:</p>
+      <div class="diagram" tabindex="0" role="region" aria-label="Header diagram">
+<pre> 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|{{center 31 (printf "Handle: %s" .C.Handle)}}|{{center 31 (printf "Location: %s" .C.Location)}}|
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|{{center 31 (printf "Host: %s" .C.Host)}}|{{center 31 (printf "OS: %s" .C.OS)}}|
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|{{center 31 (printf "Editor: %s" .C.Editor)}}|{{center 31 (printf "WM: %s" .C.WM)}}|
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|{{center 63 "Coffee (variable length)"}}|
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+</pre>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2><b>4.</b> Supported Extensions</h2>
+      <p>A conforming implementation has an opinion on each of these:</p>
+      <ul>
+        {{- range .C.Interests}}
+        <li>{{.}}</li>
+        {{- end}}
+      </ul>
+      <p>Payloads <strong>MAY</strong> be encoded in {{join .C.Languages ", "}}. Other encodings <strong>SHOULD NOT</strong> be sent on Fridays.</p>
+    </section>
+
+    <section id="s5">
+      <h2><b>5.</b> Peer Discovery</h2>
+      <ul>
+        {{- range .C.About}}
+        <li>{{inline .}}</li>
+        {{- end}}
+      </ul>
+      <p>On discovery, a peer <strong>MUST</strong> say hi. No handshake timeout is defined.</p>
+    </section>
+
+    <section id="s6">
+      <h2><b>6.</b> Operational Notes</h2>
+      <ul>
+        {{- range .C.Facts}}
+        <li>{{inline .}}</li>
+        {{- end}}
+      </ul>
+    </section>
+
+    <section id="s7">
+      <h2><b>7.</b> Idle Behavior</h2>
+      <p>When no traffic is pending, the sender falls back to:</p>
+      <ul>
+        {{- range .C.Hobbies}}
+        <li>{{.}}</li>
+        {{- end}}
+      </ul>
+    </section>
+
+    <section id="s8">
+      <h2><b>8.</b> Security Considerations</h2>
+      <p>Physical access to the keyboard collection is out of scope. So is touching the dotfiles.</p>
+    </section>
+
+    <section id="s9">
+      <h2><b>9.</b> Author's Address</h2>
+      <p>{{.C.Name}}</p>
+      {{- range .C.Links}}
+      <p class="address"><span>{{.Name}}:</span> <a{{with .URL}} href="{{.}}"{{end}}>{{.Label}}</a></p>
+      {{- with .Note}}
+      <p>{{.}} Peers <strong>SHOULD NOT</strong> retransmit.</p>
+      {{- end}}
+      {{- end}}
+    </section>
+  </main>
+
+  <footer>
+    <div class="pair"><span>{{.C.Handle}}</span><span>Experimental</span></div>
+    <p>Obsoleted by: <a href="/{{.Next}}/" data-shuffle>another theme</a></p>
+  </footer>
+</div>
+</body>
+</html>

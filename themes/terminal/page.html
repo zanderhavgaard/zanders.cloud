@@ -1,0 +1,90 @@
+{{template "open" .}}
+<body>
+{{template "top" .}}
+{{- /* The scrollback holds all of the content, so the page is whole without JavaScript.
+       terminal.js adds a prompt; its cat, ls and friends reuse the sections' output, found by
+       data-cmd. */}}
+<main class="screen">
+  <section data-cmd="whoami">
+    <div class="prompt"><i>~</i> <b>❯</b> whoami</div>
+    <div class="out"><h1>{{.C.Name}}</h1><div>{{.C.Greeting}}</div></div>
+  </section>
+
+  <section data-cmd="fastfetch">
+    <div class="prompt"><i>~</i> <b>❯</b> fastfetch</div>
+    <div class="out fetch">
+      {{pixels .C.Name}}
+      <div class="info">
+        <div><b>{{.C.Handle}}</b>@<b>{{.C.Host}}</b></div>
+        <div class="dim" aria-hidden="true">---------------</div>
+        <dl>
+          <dt>Handle</dt><dd>{{.C.Handle}}</dd>
+          <dt>Location</dt><dd>{{.C.Location}}</dd>
+          <dt>Host</dt><dd>{{.C.Host}}</dd>
+          <dt>OS</dt><dd>{{.C.OS}}</dd>
+          <dt>Editor</dt><dd>{{.C.Editor}}</dd>
+          <dt>WM</dt><dd>{{.C.WM}}</dd>
+        </dl>
+        <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-cmd="cat about.txt">
+    <div class="prompt"><i>~</i> <b>❯</b> cat about.txt</div>
+    <div class="out">
+      <div>{{inline .C.Intro}}</div>
+      <div>{{inline .C.Work}}</div>
+      {{- range .C.About}}
+      <div>{{inline .}}</div>
+      {{- end}}
+    </div>
+  </section>
+
+  <section data-cmd="ls interests/">
+    <div class="prompt"><i>~</i> <b>❯</b> ls interests/</div>
+    <ul class="out ls dirs">{{range .C.Interests}}<li>{{.}}</li>{{end}}</ul>
+  </section>
+
+  <section data-cmd="ls languages/">
+    <div class="prompt"><i>~</i> <b>❯</b> ls languages/</div>
+    <ul class="out ls bins">{{range .C.Languages}}<li>{{.}}</li>{{end}}</ul>
+  </section>
+
+  <section data-cmd="cat facts.txt">
+    <div class="prompt"><i>~</i> <b>❯</b> cat facts.txt</div>
+    <div class="out">
+      {{- range .C.Facts}}
+      <div>{{inline .}}</div>
+      {{- end}}
+    </div>
+  </section>
+
+  <section data-cmd="cat off-hours.todo">
+    <div class="prompt"><i>~</i> <b>❯</b> cat off-hours.todo</div>
+    <div class="out">
+      {{- range .C.Hobbies}}
+      <div><span class="todo">[ ]</span> {{.}}</div>
+      {{- end}}
+    </div>
+  </section>
+
+  <section data-cmd="cat links">
+    <div class="prompt"><i>~</i> <b>❯</b> cat links</div>
+    <div class="out">
+      {{- range .C.Links}}
+      <div><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a> {{.Label}}{{with .Note}} <span class="dim"># {{.}}</span>{{end}}</div>
+      {{- end}}
+    </div>
+  </section>
+
+  <div id="log" role="log" aria-live="polite"></div>
+  <form id="shell" hidden>
+    <label for="cmd"><i>~</i> <b>❯</b></label>
+    <input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command" placeholder="help">
+  </form>
+  <p class="dim"><span id="hint" hidden>Type a command and press Enter. Tab completes, the up arrow recalls. Or just </span><a href="/{{.Next}}/" data-shuffle>switch theme</a></p>
+</main>
+<script src="/{{.Theme}}/terminal.js" defer></script>
+</body>
+</html>

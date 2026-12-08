@@ -1,0 +1,113 @@
+{{define "sleeve"}}<svg class="sleeve" viewBox="0 0 306 240" aria-hidden="true"><circle cx="190" cy="120" r="114" fill="#15110f"/><circle cx="190" cy="120" r="96" fill="none" stroke="#3a3532" stroke-width="2"/><circle cx="190" cy="120" r="78" fill="none" stroke="#3a3532" stroke-width="2"/>{{end}}
+{{- define "knob"}}<svg class="knob" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#8d8982"/><circle cx="30" cy="30" r="25" fill="#ece9e3"/><path d="M30 8 V24" stroke="#191513" stroke-width="4" stroke-linecap="round"/></svg>{{end}}
+{{- define "transformer"}}<div class="transformer" aria-hidden="true"><i></i><div>{{template "knob"}}</div></div>{{end}}
+{{- define "tube"}}<svg class="tube" viewBox="0 0 120 170" aria-hidden="true"><path d="M24 146 V50 C24 28 40 17 54 14 Q60 4 66 14 C80 17 96 28 96 50 V146 Z" fill="#071f1f" fill-opacity="0.75" stroke="#b9d9d4" stroke-opacity="0.75" stroke-width="2"/><g class="glow"><ellipse cx="60" cy="92" rx="58" ry="66" fill="url(#heat)"/></g><rect x="40" y="48" width="40" height="64" rx="3" fill="#55504c"/><path d="M48 48 V112 M72 48 V112" stroke="#2c2826" stroke-width="3"/><g class="glow"><path d="M54 110 V54 Q60 46 66 54 V110" fill="none" stroke="#ffcf70" stroke-width="4"/></g><path d="M32 44 H88 M34 116 H86" stroke="#a39d95" stroke-width="4" stroke-linecap="round"/><path d="M50 116 V146 M60 116 V146 M70 116 V146" stroke="#a39d95" stroke-width="2"/><path d="M36 34 Q44 20 60 19 Q76 20 84 34 Q60 26 36 34 Z" fill="#dfe6e6" fill-opacity="0.8"/><path d="M32 50 V122" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/><rect x="27" y="142" width="66" height="28" rx="3" fill="#191513"/><rect x="27" y="150" width="66" height="3" fill="#cda24a"/></svg>{{end -}}
+{{template "open" .}}
+<body>
+{{template "top" .}}
+{{- /* No script here: the needle is a checkbox and the records are radio buttons, and style.css
+       moves the arm, spins the platter and dims the tubes to match. */}}
+<div class="room">
+  <header>
+    <div><p>{{.C.Greeting}}</p><h1>{{.C.Name}}</h1></div>
+    <div class="intro"><p>{{inline .C.Intro}}</p><p>{{inline .C.Work}}</p></div>
+  </header>
+
+  <main>
+    <div class="stage"><svg class="scene" viewBox="0 0 1200 560" role="img" aria-label="A silver turntable between two big speakers with orange foam fronts">
+<defs><radialGradient id="heat"><stop offset="0" stop-color="#ffb347"/><stop offset="0.45" stop-color="#ff7a1f" stop-opacity="0.55"/><stop offset="1" stop-color="#ff7a1f" stop-opacity="0"/></radialGradient><linearGradient id="alu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3e5e6"/><stop offset="0.5" stop-color="#c3c6c8"/><stop offset="1" stop-color="#d6d8da"/></linearGradient><pattern id="foam" x="18" y="18" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 0 H44 L33 11 H11 Z" fill="#ffffff" fill-opacity="0.3"/><path d="M0 0 L11 11 V33 L0 44 Z" fill="#ffffff" fill-opacity="0.1"/><path d="M44 0 V44 L33 33 V11 Z" fill="#000000" fill-opacity="0.2"/><path d="M0 44 L11 33 H33 L44 44 Z" fill="#000000" fill-opacity="0.38"/><path d="M0 0 H44 V44 H0 Z" fill="none" stroke="#000000" stroke-opacity="0.45" stroke-width="2"/></pattern></defs>
+<ellipse cx="600" cy="540" rx="600" ry="14" fill="#0b302f"/><g transform="translate(0 30)"><rect width="300" height="500" rx="5" fill="#7a4726"/><path d="M2 10 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 29 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 48 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 67 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 87 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 106 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 125 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 144 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 163 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 183 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 202 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 221 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 240 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 260 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 279 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 298 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 317 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 337 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 356 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 375 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 394 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 413 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 433 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 452 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 471 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 490 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><rect x="12" y="12" width="276" height="476" fill="#14100e"/>
+<rect x="18" y="18" width="264" height="440" fill="#f26a1b"/><rect x="18" y="18" width="264" height="440" fill="url(#foam)"/>
+<rect x="222" y="464" width="60" height="19" fill="#f26a1b"/></g><g transform="translate(900 30)"><rect width="300" height="500" rx="5" fill="#7a4726"/><path d="M2 10 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 29 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 48 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 67 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 87 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 106 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 125 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 144 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 163 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 183 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 202 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 221 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 240 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 260 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 279 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 298 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 317 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 337 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 356 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 375 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 394 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 413 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 433 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><path d="M2 452 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="3"/><path d="M2 471 q74 6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="1"/><path d="M2 490 q74 -6 148 0 t148 0" fill="none" stroke="#3d2010" stroke-opacity="0.4" stroke-width="2"/><rect x="12" y="12" width="276" height="476" fill="#14100e"/>
+<rect x="18" y="18" width="264" height="440" fill="#f26a1b"/><rect x="18" y="18" width="264" height="440" fill="url(#foam)"/>
+<rect x="222" y="464" width="60" height="19" fill="#f26a1b"/></g>
+<rect x="345" y="98" width="510" height="432" rx="12" fill="#232425"/><rect x="345" y="90" width="510" height="430" rx="12" fill="url(#alu)"/><rect x="348" y="93" width="504" height="424" rx="10" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2"/>
+<circle cx="384" cy="126" r="18" fill="#9fa3a5"/><circle cx="384" cy="126" r="13" fill="#d9dbdc"/><circle cx="384" cy="126" r="4" fill="#232425"/>
+<circle cx="560" cy="310" r="203" fill="#6e7274"/><circle cx="560" cy="310" r="200" fill="#83888a"/><g class="disc"><circle cx="756.0" cy="310.0" r="3" fill="#f7f8f8"/><circle cx="754.9" cy="330.5" r="3" fill="#f7f8f8"/><circle cx="751.7" cy="350.8" r="3" fill="#f7f8f8"/><circle cx="746.4" cy="370.6" r="3" fill="#f7f8f8"/><circle cx="739.1" cy="389.7" r="3" fill="#f7f8f8"/><circle cx="729.7" cy="408.0" r="3" fill="#f7f8f8"/><circle cx="718.6" cy="425.2" r="3" fill="#f7f8f8"/><circle cx="705.7" cy="441.1" r="3" fill="#f7f8f8"/><circle cx="691.1" cy="455.7" r="3" fill="#f7f8f8"/><circle cx="675.2" cy="468.6" r="3" fill="#f7f8f8"/><circle cx="658.0" cy="479.7" r="3" fill="#f7f8f8"/><circle cx="639.7" cy="489.1" r="3" fill="#f7f8f8"/><circle cx="620.6" cy="496.4" r="3" fill="#f7f8f8"/><circle cx="600.8" cy="501.7" r="3" fill="#f7f8f8"/><circle cx="580.5" cy="504.9" r="3" fill="#f7f8f8"/><circle cx="560.0" cy="506.0" r="3" fill="#f7f8f8"/><circle cx="539.5" cy="504.9" r="3" fill="#f7f8f8"/><circle cx="519.2" cy="501.7" r="3" fill="#f7f8f8"/><circle cx="499.4" cy="496.4" r="3" fill="#f7f8f8"/><circle cx="480.3" cy="489.1" r="3" fill="#f7f8f8"/><circle cx="462.0" cy="479.7" r="3" fill="#f7f8f8"/><circle cx="444.8" cy="468.6" r="3" fill="#f7f8f8"/><circle cx="428.9" cy="455.7" r="3" fill="#f7f8f8"/><circle cx="414.3" cy="441.1" r="3" fill="#f7f8f8"/><circle cx="401.4" cy="425.2" r="3" fill="#f7f8f8"/><circle cx="390.3" cy="408.0" r="3" fill="#f7f8f8"/><circle cx="380.9" cy="389.7" r="3" fill="#f7f8f8"/><circle cx="373.6" cy="370.6" r="3" fill="#f7f8f8"/><circle cx="368.3" cy="350.8" r="3" fill="#f7f8f8"/><circle cx="365.1" cy="330.5" r="3" fill="#f7f8f8"/><circle cx="364.0" cy="310.0" r="3" fill="#f7f8f8"/><circle cx="365.1" cy="289.5" r="3" fill="#f7f8f8"/><circle cx="368.3" cy="269.2" r="3" fill="#f7f8f8"/><circle cx="373.6" cy="249.4" r="3" fill="#f7f8f8"/><circle cx="380.9" cy="230.3" r="3" fill="#f7f8f8"/><circle cx="390.3" cy="212.0" r="3" fill="#f7f8f8"/><circle cx="401.4" cy="194.8" r="3" fill="#f7f8f8"/><circle cx="414.3" cy="178.9" r="3" fill="#f7f8f8"/><circle cx="428.9" cy="164.3" r="3" fill="#f7f8f8"/><circle cx="444.8" cy="151.4" r="3" fill="#f7f8f8"/><circle cx="462.0" cy="140.3" r="3" fill="#f7f8f8"/><circle cx="480.3" cy="130.9" r="3" fill="#f7f8f8"/><circle cx="499.4" cy="123.6" r="3" fill="#f7f8f8"/><circle cx="519.2" cy="118.3" r="3" fill="#f7f8f8"/><circle cx="539.5" cy="115.1" r="3" fill="#f7f8f8"/><circle cx="560.0" cy="114.0" r="3" fill="#f7f8f8"/><circle cx="580.5" cy="115.1" r="3" fill="#f7f8f8"/><circle cx="600.8" cy="118.3" r="3" fill="#f7f8f8"/><circle cx="620.6" cy="123.6" r="3" fill="#f7f8f8"/><circle cx="639.7" cy="130.9" r="3" fill="#f7f8f8"/><circle cx="658.0" cy="140.3" r="3" fill="#f7f8f8"/><circle cx="675.2" cy="151.4" r="3" fill="#f7f8f8"/><circle cx="691.1" cy="164.3" r="3" fill="#f7f8f8"/><circle cx="705.7" cy="178.9" r="3" fill="#f7f8f8"/><circle cx="718.6" cy="194.8" r="3" fill="#f7f8f8"/><circle cx="729.7" cy="212.0" r="3" fill="#f7f8f8"/><circle cx="739.1" cy="230.3" r="3" fill="#f7f8f8"/><circle cx="746.4" cy="249.4" r="3" fill="#f7f8f8"/><circle cx="751.7" cy="269.2" r="3" fill="#f7f8f8"/><circle cx="754.9" cy="289.5" r="3" fill="#f7f8f8"/><circle cx="560" cy="310" r="186" fill="#15110f"/><circle cx="560" cy="310" r="76" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="82" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="88" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="94" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="100" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="106" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="112" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="118" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="124" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="130" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="136" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="142" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="148" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="154" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="160" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="166" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="172" fill="none" stroke="#3a3532" stroke-width="1"/><circle cx="560" cy="310" r="178" fill="none" stroke="#3a3532" stroke-width="1"/><g class="label label1"><circle cx="560" cy="310" r="66" fill="#f26a1b"/><text class="title" x="560" y="272">Liner</text><text class="title" x="560" y="292">notes</text><text x="560" y="350">33 1/3 rpm</text></g><g class="label label2"><circle cx="560" cy="310" r="66" fill="#f2b632"/><text class="title" x="560" y="272">Greatest</text><text class="title" x="560" y="292">interests</text><text x="560" y="350">33 1/3 rpm</text></g><g class="label label3"><circle cx="560" cy="310" r="66" fill="#8fd0c8"/><text class="title" x="560" y="272">Three</text><text class="title" x="560" y="292">languages</text><text x="560" y="350">33 1/3 rpm</text></g><g class="label label4"><circle cx="560" cy="310" r="66" fill="#f08fa8"/><text class="title" x="560" y="272">Off</text><text class="title" x="560" y="292">hours</text><text x="560" y="350">33 1/3 rpm</text></g></g>
+<path d="M560 310 L428 190 A178 178 0 0 1 476 153 Z M560 310 L692 430 A178 178 0 0 1 644 467 Z" fill="#ffffff" fill-opacity="0.09"/><circle cx="560" cy="310" r="6" fill="#d9d6d0"/>
+<circle cx="795" cy="165" r="44" fill="#8e9294"/><circle cx="795" cy="165" r="38" fill="#3a3c3d"/><circle cx="795" cy="165" r="28" fill="#c9cccd"/>
+<g fill="#232425"><rect x="832" y="348" width="10" height="140" rx="5"/><rect x="818" y="357" width="10" height="2"/><rect x="822" y="372" width="6" height="2"/><rect x="822" y="387" width="6" height="2"/><rect x="822" y="402" width="6" height="2"/><rect x="818" y="417" width="10" height="2"/><rect x="822" y="432" width="6" height="2"/><rect x="822" y="447" width="6" height="2"/><rect x="822" y="462" width="6" height="2"/><rect x="818" y="477" width="10" height="2"/></g><rect x="824" y="408" width="26" height="20" rx="3" fill="#f3f4f4" stroke="#232425" stroke-width="2"/><path d="M826 418 H848" stroke="#232425" stroke-width="2"/>
+<g class="arm"><rect x="781" y="92" width="28" height="42" rx="4" fill="#3a3c3d"/><path d="M781 102 H809 M781 110 H809" stroke="#8e9294" stroke-width="2"/><path d="M795 130 V232 C795 280 816 284 816 322 C816 354 802 360 798 388" fill="none" stroke="#5f6365" stroke-width="11" stroke-linecap="round"/><path d="M795 130 V232 C795 280 816 284 816 322 C816 354 802 360 798 388" fill="none" stroke="#f3f4f4" stroke-width="7" stroke-linecap="round"/><path d="M810 384 L787 380 L781 420 L801 424 Z" fill="#232425"/><path d="M801 406 L783 403 L781 420 L799 423 Z" fill="#f26a1b"/><path d="M806 398 L816 402" stroke="#232425" stroke-width="3" stroke-linecap="round"/></g><circle cx="795" cy="165" r="12" fill="#f3f4f4"/><circle cx="795" cy="165" r="5" fill="#5f6365"/>
+<circle cx="378" cy="444" r="17" fill="#3a3c3d"/><circle cx="378" cy="444" r="12" fill="#5f6365"/><circle cx="384" cy="438" r="4" fill="#ff5a3c"/>
+<rect x="358" y="472" width="38" height="38" rx="3" fill="#f3f4f4" stroke="#6e7274" stroke-width="2"/><g fill="#f3f4f4" stroke="#6e7274" stroke-width="1.5"><rect x="402" y="494" width="24" height="16" rx="2"/><rect x="430" y="494" width="24" height="16" rx="2"/></g><g class="print" font-size="12" text-anchor="middle"><text x="414" y="506">33</text><text x="442" y="506">45</text></g>
+<g class="print"><text x="695" y="511" font-size="13">Direct drive</text></g></svg></div>
+    <div class="cue"><label class="btn"><input type="checkbox" id="lift"><span class="down">Lift the needle</span><span class="up">Drop the needle</span></label></div>
+
+    <section class="amp" aria-label="Setup, on a tube amplifier">
+      {{template "transformer"}}
+      <dl>
+        <div>{{template "tube"}}<div><dt>Handle</dt><dd>{{.C.Handle}}</dd></div></div>
+        <div>{{template "tube"}}<div><dt>Location</dt><dd>{{.C.Location}}</dd></div></div>
+        <div>{{template "tube"}}<div><dt>Host</dt><dd>{{.C.Host}}</dd></div></div>
+        <div>{{template "tube"}}<div><dt>OS</dt><dd>{{.C.OS}}</dd></div></div>
+        <div>{{template "tube"}}<div><dt>Editor</dt><dd>{{.C.Editor}}</dd></div></div>
+        <div>{{template "tube"}}<div><dt>WM</dt><dd>{{.C.WM}}</dd></div></div>
+      </dl>
+      {{template "transformer"}}
+    </section>
+
+    <div class="records">
+      {{- $n := add (len .C.About) (len .C.Facts)}}
+      <article>
+        {{template "sleeve"}}<rect width="240" height="240" fill="#fff1d6"/><circle cx="0" cy="240" r="214" fill="#5a2340"/><circle cx="0" cy="240" r="176" fill="#f26a1b"/><circle cx="0" cy="240" r="138" fill="#f2b632"/><circle cx="0" cy="240" r="100" fill="#8fd0c8"/><circle cx="0" cy="240" r="62" fill="#fff1d6"/></svg>
+        <div>
+          <h2>Liner notes</h2>
+          <ol>
+            {{- range $i, $x := .C.About}}
+            <li><b>{{track $i $n}}</b><span>{{inline $x}}</span></li>
+            {{- end}}
+            {{- range $i, $x := .C.Facts}}
+            <li><b>{{track (add $i (len $.C.About)) $n}}</b><span>{{inline $x}}</span></li>
+            {{- end}}
+          </ol>
+          <label class="btn"><input type="radio" name="record" id="r1" checked><span class="off">Put it on</span><span class="on">On the platter</span></label>
+        </div>
+      </article>
+      <article>
+        {{template "sleeve"}}<rect width="240" height="240" fill="#f2b632"/><circle cx="120" cy="104" r="66" fill="#f26a1b"/><path d="M34 190 a34 34 0 0 1 14 -65 a50 50 0 0 1 92 -14 a40 40 0 0 1 58 34 a24 24 0 0 1 4 45 Z" fill="#fff1d6"/><path d="M0 206 H240 M0 222 H240" stroke="#5a2340" stroke-width="8"/></svg>
+        <div>
+          <h2>Greatest interests</h2>
+          <ol>
+            {{- range $i, $x := .C.Interests}}
+            <li><b>{{track $i (len $.C.Interests)}}</b><span>{{$x}}</span></li>
+            {{- end}}
+          </ol>
+          <label class="btn"><input type="radio" name="record" id="r2"><span class="off">Put it on</span><span class="on">On the platter</span></label>
+        </div>
+      </article>
+      <article>
+        {{template "sleeve"}}<rect width="240" height="240" fill="#5a2340"/><circle cx="120" cy="84" r="58" fill="#8fd0c8"/><circle cx="82" cy="150" r="58" fill="#f2b632" fill-opacity="0.92"/><circle cx="158" cy="150" r="58" fill="#f26a1b" fill-opacity="0.92"/></svg>
+        <div>
+          <h2>Three languages</h2>
+          <ol>
+            {{- range $i, $x := .C.Languages}}
+            <li><b>{{track $i (len $.C.Languages)}}</b><span>{{$x}}</span></li>
+            {{- end}}
+          </ol>
+          <label class="btn"><input type="radio" name="record" id="r3"><span class="off">Put it on</span><span class="on">On the platter</span></label>
+        </div>
+      </article>
+      <article>
+        {{template "sleeve"}}<rect width="240" height="240" fill="#f08fa8"/><circle cx="154" cy="82" r="48" fill="#fff1d6"/><circle cx="174" cy="70" r="42" fill="#f08fa8"/><path d="M0 150 q30 -20 60 0 t60 0 t60 0 t60 0 V240 H0 Z" fill="#5a2340"/><path d="M0 170 q30 -20 60 0 t60 0 t60 0 t60 0 V240 H0 Z" fill="#f26a1b"/><path d="M0 190 q30 -20 60 0 t60 0 t60 0 t60 0 V240 H0 Z" fill="#f2b632"/><path d="M0 210 q30 -20 60 0 t60 0 t60 0 t60 0 V240 H0 Z" fill="#fff1d6"/></svg>
+        <div>
+          <h2>Off hours</h2>
+          <ol>
+            {{- range $i, $x := .C.Hobbies}}
+            <li><b>{{track $i (len $.C.Hobbies)}}</b><span>{{$x}}</span></li>
+            {{- end}}
+          </ol>
+          <label class="btn"><input type="radio" name="record" id="r4"><span class="off">Put it on</span><span class="on">On the platter</span></label>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    {{- range .C.Links}}
+    <div><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a><p>{{.Label}}</p>{{with .Note}}<p>{{.}}</p>{{end}}</div>
+    {{- end}}
+    <div><a href="/{{.Next}}/" data-shuffle>Flip to another theme</a></div>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+/* Diner: a counter at night in a small mountain town, with the content on the menu. */
+
+@font-face { font-family: "Jost"; font-weight: 100 900; font-display: swap; src: url(/fonts/jost-var.woff2) format("woff2"); }
+@font-face { font-family: "Shrikhand"; font-weight: 400; font-display: swap; src: url(/fonts/shrikhand-400.woff2) format("woff2"); }
+@font-face { font-family: "Permanent Marker"; font-weight: 400; font-display: swap; src: url(/fonts/permanent-marker-400.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url(/fonts/barlow-semi-condensed-700.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --cherry: #b3141d;
+  --deep: #7a1016;
+  --ink: #2a120a;
+  --laminate: #fffaf0;
+  --script: Shrikhand, serif;
+  --chrome: linear-gradient(#ffffff, #8b979d 45%, #e9eff1 60%, #6b767b);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #2b1409; color: var(--ink); font: 400 20px/1.4 Jost, system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid currentcolor; outline-offset: 4px; }
+h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h2 { font: 400 34px/1.1 var(--script); }
+
+/* Wood panels under warm lamps. */
+header { position: relative; overflow: hidden; background: radial-gradient(75% 90% at 50% 20%, rgb(255 178 84 / 0.5), transparent), repeating-linear-gradient(90deg, #4a2412 0 3px, #6b371c 3px 78px, #633219 78px 80px); }
+.lamps { display: flex; justify-content: space-evenly; max-width: 1100px; margin: 0 auto; }
+.lamps i { position: relative; width: 104px; height: 78px; background: linear-gradient(#1a0d06, #1a0d06) center 0 / 4px 34px no-repeat, radial-gradient(100% 100% at 50% 100%, #d8202a 0 70%, transparent 71%) bottom / 100% 46px no-repeat; }
+.lamps i::after { content: ""; position: absolute; left: 50%; bottom: -13px; width: 38px; height: 26px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 34px 16px rgb(255 214 130 / 0.75), 0 40px 110px 60px rgb(255 190 100 / 0.35); transform: translateX(-50%); }
+.wall { position: relative; display: flex; align-items: center; justify-content: center; gap: 34px; padding: 40px 20px clamp(312px, 37vw, 594px); }
+.window { flex: 0 1 240px; min-width: 0; filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.5)); }
+/* A black felt board with push-in letters. */
+.board { flex: 0 1 720px; min-width: 0; padding: 26px 30px 30px; border: 13px solid; border-image: linear-gradient(120deg, #f2f6f7, #87939a 40%, #dfe6e8 60%, #77838a) 1; background: repeating-linear-gradient(#17181a 0 9px, #0d0e0f 9px 11px); color: #ffffff; text-align: center; font: 700 23px/1.36 "Barlow Semi Condensed", sans-serif; letter-spacing: 0.03em; box-shadow: 0 14px 30px rgb(0 0 0 / 0.55); }
+h1 { margin: 10px 0 14px; font-size: clamp(44px, 6.6vw, 88px); font-weight: 700; line-height: 0.96; letter-spacing: 0.01em; text-transform: uppercase; color: #fff7e0; }
+.counter { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(290px, 34.5vw, 560px); }
+@media (prefers-reduced-motion: no-preference) { .steam { animation: steam 4s ease-in-out infinite; } }
+@keyframes steam { 50% { transform: translateY(-9px); opacity: 0.4; } }
+
+/* The counter top, from above: cherry red, with a chrome edge. */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.55fr);
+  gap: 52px 40px;
+  align-items: start;
+  padding: 72px max(20px, calc((100vw - 1200px) / 2)) 84px;
+  background: var(--chrome) top / 100% 14px no-repeat, url(formica.svg), var(--cherry);
+}
+.menu { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 14px; background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.75) 34% 39%, transparent 43%), linear-gradient(90deg, transparent 49%, rgb(42 18 10 / 0.16) 50%, transparent 51%), var(--laminate); box-shadow: 0 18px 30px rgb(50 0 0 / 0.55), inset 0 0 0 9px var(--laminate), inset 0 0 0 12px var(--cherry); }
+.page { display: flex; flex-direction: column; gap: 32px; padding: 46px 50px 50px; }
+.menu h2 { color: var(--cherry); font-size: 42px; }
+.dishes { margin-top: 12px; }
+.dishes li { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; font-size: 21px; font-weight: 600; line-height: 1.22; }
+.dishes i { flex: 1; min-width: 20px; border-bottom: 4px dotted #b89a86; }
+.dishes b { flex: none; }
+.fine b { padding: 3px 13px 4px; border-radius: 999px; background: var(--cherry); color: #ffffff; font: 400 20px/1.2 var(--script); transform: rotate(-4deg); }
+.pies { display: flex; justify-content: space-between; gap: 14px; margin-top: 14px; }
+.pies li { flex: 1 1 0; min-width: 0; text-align: center; font-size: 24px; font-weight: 700; --fill: #b3141d; }
+.pies li:nth-child(3n + 2) { --fill: #3b4fa8; }
+.pies li:nth-child(3n) { --fill: #c1521d; }
+.pies svg { display: block; width: 100%; max-width: 170px; margin: 0 auto 2px; }
+.page p { margin-top: 12px; font-size: 21px; }
+
+/* The check, in the waitress's handwriting. */
+.check { padding: 24px 24px 20px; background: linear-gradient(#2d7a4d, #2d7a4d) 0 0 / 100% 8px no-repeat, #d9efd9; box-shadow: 0 12px 18px rgb(50 0 0 / 0.5); transform: rotate(-1.8deg); }
+.check h2 { color: #1f5c39; }
+dl { margin-top: 10px; }
+dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 5px 0 3px; border-bottom: 2px solid #8cc09a; }
+dt { color: #1f5c39; font-weight: 600; }
+dd { color: #22356e; font: 400 22px/1.25 "Permanent Marker", cursive; }
+.check > p { margin-top: 14px; color: #1f5c39; text-align: center; font-weight: 600; }
+
+/* A tabletop jukebox. */
+.jukebox { padding: 34px 22px 22px; border: 12px solid #cfd8db; border-radius: 130px 130px 14px 14px; background: linear-gradient(#ffcf5a, #ff9a3c 46%, #6b0d12 46%); box-shadow: inset 0 0 0 5px #6b767b, 0 14px 22px rgb(50 0 0 / 0.55); }
+.jukebox h2 { text-align: center; }
+.jukebox ol { display: flex; flex-direction: column; gap: 9px; margin-top: 18px; }
+.jukebox li { display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: #ffffff; border: solid var(--cherry); border-width: 5px 0; line-height: 1.24; font-size: 19px; font-weight: 500; }
+.jukebox b { color: var(--cherry); font-size: 23px; }
+.knobs { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+.knobs i { flex: 0 1 38px; padding: 5px 0 6px; border-radius: 6px; background: var(--laminate); box-shadow: 0 4px 0 #8b979d; text-align: center; font-style: normal; font-weight: 700; font-size: 18px; line-height: 1.2; }
+
+/* Matchbooks, opened. One has been used up. */
+.matches h2 { color: #ffffff; }
+.matches ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 16px; }
+.matches li { border-radius: 5px; background: #173f52; color: #ffffff; box-shadow: 0 10px 16px rgb(50 0 0 / 0.5); overflow: hidden; }
+.matches li > div:last-child { padding: 13px 16px 17px; border-top: 9px solid #6b4a3a; }
+.sticks { height: 50px; margin: 14px 18px 0; background: radial-gradient(ellipse 6px 9px at 9px 9px, #d8202a 98%, transparent) 0 0 / 18px 100%, linear-gradient(90deg, transparent 5px, #ecd9b4 5px 13px, transparent 13px) 0 8px / 18px 100%; }
+.used .sticks { background: linear-gradient(90deg, transparent 5px, #b9a684 5px 13px, transparent 13px) 0 100% / 18px 13px repeat-x; }
+.matches p { overflow-wrap: anywhere; }
+.matches a { font: 400 28px/1.25 var(--script); }
+
+/* The back room. */
+footer { display: grid; place-items: center; padding: 58px 20px 0; background: linear-gradient(rgb(0 0 0 / 0.6), transparent 34%), repeating-linear-gradient(90deg, #5c0508 0, #c3141c 26px, #e2323a 38px, #a80d14 56px, #5c0508 78px); }
+footer::after { content: ""; justify-self: stretch; height: 130px; margin: 58px -20px 0; background: url(zigzag.svg) center top / 130px 48px; }
+footer a { padding: 20px 34px 22px; border-radius: 12px; background: #2a0406; color: #ffffff; font-size: clamp(26px, 3.4vw, 40px); font-weight: 600; line-height: 1.15; text-align: center; text-decoration: none; box-shadow: 0 0 44px 18px #2a0406; }
+footer a:hover span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+footer small { display: block; margin-top: 4px; font-size: 22px; font-weight: 400; }
+
+@media (max-width: 1040px) {
+  .window { display: none; }
+  main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .matches { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 44px 14px 60px; gap: 44px; }
+  .menu { grid-template-columns: minmax(0, 1fr); background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.75) 34% 39%, transparent 43%), var(--laminate); }
+  .page { padding: 36px 28px 10px; }
+  .page + .page { padding: 22px 28px 40px; }
+  .menu h2 { font-size: 36px; }
+  .fine { flex-wrap: wrap; }
+  .fine span { flex-basis: 100%; }
+  .board { padding: 20px 14px 22px; border-width: 10px; font-size: 21px; }
+  .lamps i { width: 84px; }
+  .matches ul { grid-template-columns: minmax(0, 1fr); }
+  .jukebox { border-radius: 100px 100px 14px 14px; }
+}

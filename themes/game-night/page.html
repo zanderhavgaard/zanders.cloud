@@ -1,0 +1,149 @@
+{{template "open" .}}
+<body>
+{{template "top" .}}
+<main>
+  <article class="sheet">
+    <header class="frame">
+      <div class="name">
+        <p>{{.C.Greeting}}</p>
+        <h1>{{.C.Name}}</h1>
+        <p class="label">Character name</p>
+      </div>
+      <dl>
+        <div><dt>Handle</dt><dd>{{.C.Handle}}</dd></div>
+        <div><dt>Location</dt><dd>{{.C.Location}}</dd></div>
+        <div><dt>Host</dt><dd>{{.C.Host}}</dd></div>
+        <div><dt>OS</dt><dd>{{.C.OS}}</dd></div>
+        <div><dt>Editor</dt><dd>{{.C.Editor}}</dd></div>
+        <div><dt>WM</dt><dd>{{.C.WM}}</dd></div>
+      </dl>
+    </header>
+
+    <section class="abilities">
+      <h2 class="label">Ability scores</h2>
+      <ul>
+        <li><b>Strength</b><p><strong>-1</strong><i>8</i></p><span>can lift a 2U server, once</span></li>
+        <li><b>Dexterity</b><p><strong>+4</strong><i>18</i></p><span>never leaves the home row</span></li>
+        <li><b>Constitution</b><p><strong>+2</strong><i>14</i></p><span>mostly coffee</span></li>
+        <li><b>Intelligence</b><p><strong>+3</strong><i>17</i></p><span>reads the man page</span></li>
+        <li><b>Wisdom</b><p><strong>-1</strong><i>9</i></p><span>runs Kubernetes at home</span></li>
+        <li><b>Charisma</b><p><strong>+3</strong><i>16</i></p><span>advantage at meetups</span></li>
+      </ul>
+    </section>
+
+    <div class="middle">
+      <ul class="combat">
+        <li><strong>16</strong><b>Armour class</b><span>hoodie</span></li>
+        <li><strong>+4</strong><b>Initiative</b><span>when paged</span></li>
+        <li><strong>30</strong><b>Speed</b><span>10 before coffee</span></li>
+      </ul>
+      <section class="frame">
+        <p class="big">{{inline .C.Intro}}</p>
+        <p class="big">{{inline .C.Work}}</p>
+        <h2 class="label">Class and level</h2>
+      </section>
+      <section class="frame">
+        {{- range .C.About}}
+        <p>{{inline .}}</p>
+        {{- end}}
+        <h2 class="label">Backstory</h2>
+      </section>
+      <section class="frame skills">
+        <ul>
+          <li class="on"><strong>+9</strong> Arcana <span>(YAML)</span></li>
+          <li class="on"><strong>+7</strong> Investigation <span>(other people's logs)</span></li>
+          <li class="on"><strong>+6</strong> Persuasion <span>(come to our meetup)</span></li>
+          <li><strong>+3</strong> Animal handling <span>(pet clusters)</span></li>
+          <li><strong>-5</strong> Stealth <span>(mechanical keyboard)</span></li>
+        </ul>
+        <h2 class="label">Skills</h2>
+      </section>
+    </div>
+
+    <div class="right">
+      <section class="frame features">
+        <ul>
+          {{- range .C.Hobbies}}
+          <li>{{inline .}}{{if contains . "coffee"}} <em>DC 30!</em>{{else if contains . "DnD"}} <em>you are here</em>{{end}}</li>
+          {{- end}}
+        </ul>
+        <h2 class="label">Features and traits</h2>
+      </section>
+      <section class="frame tongues">
+        <ul>
+          {{- range .C.Languages}}
+          <li>{{.}}</li>
+          {{- end}}
+        </ul>
+        <h2 class="label">Languages</h2>
+      </section>
+      <section class="frame saves">
+        <p aria-label="Death saves: three successes, no failures"><span>Passed <i class="on"></i><i class="on"></i><i class="on"></i></span> <span>Failed <i></i><i></i><i></i></span></p>
+        <h2 class="label">Death saves, prod incidents</h2>
+      </section>
+      <section class="frame allies">
+        <ul>
+          {{- range .C.Links}}
+          <li><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a> <span>{{.Label}}</span>{{with .Note}} <em>{{.}}</em>{{end}}</li>
+          {{- end}}
+        </ul>
+        <h2 class="label">Sending stones</h2>
+      </section>
+    </div>
+  </article>
+
+  <section class="spells">
+    <h2>Spells prepared</h2>
+    <ul>
+      {{- range .C.Interests}}
+      <li>
+        <h3>{{inline .}}</h3>
+        {{- if contains . "Kubernetes"}}
+        <p class="school">9th-level conjuration</p><p><b>Casting time</b> one long rest</p><p><b>Duration</b> concentration, until the next upgrade</p>
+        {{- else if contains . "Cloud"}}
+        <p class="school">3rd-level transmutation</p><p><b>Range</b> eu-north-1</p><p><b>Duration</b> until the bill arrives</p>
+        {{- else if contains . "DevOps"}}
+        <p class="school">4th-level enchantment</p><p><b>Target</b> two teams who aren't speaking</p><p><b>Duration</b> one reorganisation</p>
+        {{- else if contains . "CI"}}
+        <p class="school">2nd-level evocation</p><p><b>Casting time</b> one push</p><p><b>Duration</b> nine minutes, longer on Fridays</p>
+        {{- else if contains . "omelab"}}
+        <p class="school">5th-level necromancy</p><p><b>Components</b> one dead laptop</p><p><b>Effect</b> it rises to serve you</p>
+        {{- else if contains . "Linux"}}
+        <p class="school">Abjuration cantrip</p><p><b>Casting time</b> at will</p><p><b>Side effect</b> you must tell everyone</p>
+        {{- else}}
+        <p class="school">1st-level divination</p><p><b>Casting time</b> one evening</p><p><b>Duration</b> until dawn</p>
+        {{- end}}
+      </li>
+      {{- end}}
+    </ul>
+  </section>
+
+  <div class="screen">
+    <section>
+      <h2>Rumours, all of them true</h2>
+      <ol class="rumours">
+        {{- range .C.Facts}}
+        <li>{{inline .}}</li>
+        {{- end}}
+      </ol>
+    </section>
+    <section class="roll">
+      <a id="die" href="/{{.Next}}/" data-shuffle>
+        <svg viewBox="0 0 200 220" aria-hidden="true"><path d="M100 6 L190 58 V162 L100 214 L10 162 V58 Z" fill="#c9302c"/><path d="M100 6 L46 142 H154 Z" fill="#e4524a"/><path d="M100 6 L10 58 L46 142 Z M100 6 L190 58 L154 142 Z" fill="#b52824"/><path d="M46 142 H154 L100 214 Z" fill="#a3201d"/><path d="M10 58 V162 L46 142 Z M190 58 V162 L154 142 Z" fill="#8c1815"/><path d="M10 162 L100 214 L46 142 Z M190 162 L100 214 L154 142 Z" fill="#761210"/><text id="pip" x="100" y="122" text-anchor="middle" font-size="50" font-weight="700" fill="#ffffff">20</text></svg>
+        <span>Roll for another theme</span>
+      </a>
+      <p id="result" role="status"></p>
+    </section>
+    <section>
+      <h2>Theme check, d20</h2>
+      <dl>
+        <div><dt>1</dt><dd>You fumble. Same theme</dd></div>
+        <div><dt>2 to 19</dt><dd>A random theme</dd></div>
+        <div><dt>20</dt><dd>Critical! Pick any theme</dd></div>
+      </dl>
+    </section>
+  </div>
+</main>
+<script src="/{{.Theme}}/game-night.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{{- /* A sticker. Its picture, and with it its colours, come from what the text is about; the rest
+       take turns by position in style.css. */ -}}
+{{define "sticker"}}
+{{- $t := lower .Text}}{{$is := ""}}
+{{- if contains $t "cloud"}}{{$is = "cloud"}}{{else if contains $t "devops"}}{{$is = "loop"}}
+{{- else if contains $t "kubernetes"}}{{$is = "wheel"}}{{else if contains $t "homelab"}}{{$is = "rack"}}
+{{- else if contains $t "linux"}}{{$is = "bird"}}{{else if contains $t "vinyl"}}{{$is = "disc"}}{{else if contains $t "cyberpunk"}}{{$is = "visor"}}
+{{- else if contains $t "dotfiles"}}{{$is = "eyes"}}{{else if contains $t "coffee"}}{{$is = "cup"}}
+{{- else if contains $t "keyboard"}}{{$is = "key"}}{{else if contains $t "dnd"}}{{$is = "d20"}}{{end}}
+        <li class="{{.Kind}}{{with $is}} pic {{.}}{{end}}{{if lt (len .Text) 8}} short{{end}}">
+{{- if eq $is "cloud"}}<svg viewBox="0 0 60 48" aria-hidden="true"><path d="M14 40 Q4 40 4 30 Q4 21 14 20 Q16 8 29 8 Q41 8 43 19 Q56 19 56 30 Q56 40 46 40 Z" fill="#ffffff" stroke="#1b1d23" stroke-width="4" stroke-linejoin="round"/></svg>
+{{- else if eq $is "loop"}}<svg viewBox="0 0 60 48" aria-hidden="true"><path d="M30 24 C22 8 4 8 4 24 C4 40 22 40 30 24 C38 8 56 8 56 24 C56 40 38 40 30 24 Z" fill="none" stroke="#1b1d23" stroke-width="7"/></svg>
+{{- else if eq $is "wheel"}}<svg viewBox="0 0 60 48" aria-hidden="true"><circle cx="30" cy="24" r="14" fill="none" stroke="#ffffff" stroke-width="5"/><path d="M30 2 V46 M8 24 H52 M14.5 8.5 L45.5 39.5 M45.5 8.5 L14.5 39.5" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="24" r="5" fill="#ffffff"/></svg>
+{{- else if eq $is "rack"}}<svg viewBox="0 0 60 48" aria-hidden="true"><path d="M8 4 H52 V16 H8 Z M8 18 H52 V30 H8 Z M8 32 H52 V44 H8 Z" fill="#33454b" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/><path d="M28 10 H45 M28 24 H45 M28 38 H45" stroke="#ffffff" stroke-width="3"/><g fill="#7dffb0"><circle cx="16" cy="10" r="3"/><circle cx="16" cy="24" r="3"/><circle cx="16" cy="38" r="3"/></g></svg>
+{{- else if eq $is "bird"}}<svg viewBox="0 0 60 48" aria-hidden="true"><path d="M30 2 Q41 2 41 14 Q50 26 46 42 H14 Q10 26 19 14 Q19 2 30 2 Z" fill="#1b1d23"/><path d="M30 18 Q41 22 39 41 H21 Q19 22 30 18 Z" fill="#ffffff"/><circle cx="26" cy="11" r="3.5" fill="#ffffff"/><circle cx="34" cy="11" r="3.5" fill="#ffffff"/><circle cx="27" cy="11.5" r="1.6" fill="#1b1d23"/><circle cx="33" cy="11.5" r="1.6" fill="#1b1d23"/><path d="M25 16 H35 L30 21 Z M12 40 Q20 36 27 44 Q18 49 10 45 Z M48 40 Q40 36 33 44 Q42 49 50 45 Z" fill="#ff9a1f"/></svg>
+{{- else if eq $is "visor"}}<svg viewBox="0 0 60 48" aria-hidden="true"><path d="M15 20 L20 2 L25 11 L31 1 L36 11 L43 4 L45 20 V32 L37 46 H23 L15 32 Z" fill="#6ff5ff"/><path d="M10 18 H50 L47 29 H34 L30 25 L26 29 H13 Z" fill="#ff3d8b"/><path d="M16 21 H27" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><path d="M26 38 H35" stroke="#1a1030" stroke-width="3" stroke-linecap="round"/></svg>
+{{- else if eq $is "disc"}}<svg viewBox="0 0 60 48" aria-hidden="true"><circle cx="30" cy="24" r="23" fill="#1b1d23"/><circle cx="30" cy="24" r="17" fill="none" stroke="#5a5e68" stroke-width="2"/><circle cx="30" cy="24" r="13" fill="none" stroke="#5a5e68" stroke-width="2"/><circle cx="30" cy="24" r="9" fill="#ffffff"/><circle cx="30" cy="24" r="2" fill="#1b1d23"/></svg>
+{{- else if eq $is "eyes"}}<svg viewBox="0 0 60 48" aria-hidden="true"><circle cx="17" cy="24" r="13" fill="#ffffff"/><circle cx="43" cy="24" r="13" fill="#ffffff"/><circle cx="21" cy="25" r="6" fill="#1b1d23"/><circle cx="47" cy="25" r="6" fill="#1b1d23"/></svg>
+{{- else if eq $is "cup"}}<svg viewBox="0 0 60 48" aria-hidden="true"><path d="M10 16 H42 V30 Q42 44 28 44 H24 Q10 44 10 30 Z" fill="#ffffff" stroke="#1b1d23" stroke-width="4"/><path d="M42 20 Q54 20 52 29 Q50 36 41 35 M20 10 Q16 6 20 1 M31 10 Q27 6 31 1" fill="none" stroke="#1b1d23" stroke-width="4" stroke-linecap="round"/></svg>
+{{- else if eq $is "key"}}<svg viewBox="0 0 60 48" aria-hidden="true"><path d="M8 40 L14 8 Q30 13 46 8 L52 40 Q52 45 47 45 H13 Q8 45 8 40 Z" fill="#ffffff" stroke="#1b1d23" stroke-width="4" stroke-linejoin="round"/><path d="M17 12 L19 32 H41 L43 12" fill="none" stroke="#1b1d23" stroke-width="3"/></svg>
+{{- else if eq $is "d20"}}<svg viewBox="0 0 60 48" aria-hidden="true"><path d="M30 2 L50 13 V35 L30 46 L10 35 V13 Z" fill="#ffffff" stroke="#1b1d23" stroke-width="4" stroke-linejoin="round"/><path d="M30 10 L18 31 H42 Z M10 13 L18 31 L30 46 L42 31 L50 13" fill="none" stroke="#1b1d23" stroke-width="3" stroke-linejoin="round"/></svg>
+{{- end}}<span>{{.Text}}</span></li>
+{{- end -}}
+{{template "open" .}}
+<body>
+{{template "top" .}}
+{{- $stickers := mix "interest" .C.Interests "hobby" .C.Hobbies "language" .C.Languages}}
+<div class="desk">
+  <main>
+    <div class="back" aria-hidden="true"><i></i><i></i></div>
+    <div class="lid">
+      <ul class="stickers">
+        {{- range $i, $s := $stickers}}{{if lt $i 5}}{{template "sticker" $s}}{{end}}{{end}}
+      </ul>
+      <div class="middle">
+        <div class="badge"><p>{{.C.Greeting}}</p><h1>{{.C.Name}}</h1></div>
+        <div class="tag">
+          <p>Property of</p>
+          <dl>
+            <div><dt>Handle</dt><dd>{{.C.Handle}}</dd></div>
+            <div><dt>Location</dt><dd>{{.C.Location}}</dd></div>
+            <div><dt>Host</dt><dd>{{.C.Host}}</dd></div>
+            <div><dt>OS</dt><dd>{{.C.OS}}</dd></div>
+            <div><dt>Editor</dt><dd>{{.C.Editor}}</dd></div>
+            <div><dt>WM</dt><dd>{{.C.WM}}</dd></div>
+          </dl>
+        </div>
+      </div>
+      <ul class="stickers more">
+        {{- range $i, $s := $stickers}}{{if ge $i 5}}{{template "sticker" $s}}{{end}}{{end}}
+      </ul>
+      <div class="mark" aria-hidden="true">{{.C.Host}}</div>
+    </div>
+    <div class="base" aria-hidden="true"></div>
+  </main>
+
+  <div class="middle">
+    <svg class="mug" viewBox="0 0 200 170" aria-hidden="true">
+      <path d="M138 62 Q188 46 188 84 Q188 122 138 106" fill="none" stroke="#e9edf0" stroke-width="17" stroke-linecap="round"/>
+      <circle cx="85" cy="84" r="74" fill="#f6f8f9"/>
+      <circle cx="85" cy="84" r="63" fill="#cfd6da"/>
+      <circle cx="85" cy="87" r="59" fill="#2a150b"/>
+      <circle cx="85" cy="87" r="55" fill="none" stroke="#6b3a1c" stroke-width="4"/>
+      <path d="M50 67 Q62 47 85 46" fill="none" stroke="#a9775a" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <div class="lede"><p>{{inline .C.Intro}}</p><p>{{inline .C.Work}}</p></div>
+    <svg class="pen" viewBox="0 0 40 250" aria-hidden="true">
+      <path d="M13 206 L20 240 L27 206 Z" fill="#c9ced4"/>
+      <rect x="10" y="20" width="20" height="188" rx="5" fill="#1b1d23"/>
+      <rect x="10" y="84" width="20" height="7" fill="#c9ced4"/>
+      <rect x="14" y="8" width="12" height="16" rx="4" fill="#ff6b57"/>
+      <rect x="25" y="24" width="6" height="56" rx="3" fill="#c9ced4"/>
+      <path d="M14 96 V202" stroke="#5a5e68" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <ul class="notes">
+    {{- range .C.About}}
+    <li{{if gt (len .) 90}} class="wide"{{end}}>{{inline .}}</li>
+    {{- end}}
+    {{- range .C.Facts}}
+    <li{{if gt (len .) 90}} class="wide"{{end}}>{{inline .}}</li>
+    {{- end}}
+  </ul>
+
+  <div class="cards">
+    {{- range .C.Links}}
+    <div><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a><p>{{.Label}}</p>{{with .Note}}<p class="note">{{.}}</p>{{end}}</div>
+    {{- end}}
+    <a class="peel" href="/{{.Next}}/" data-shuffle>Peel for another theme</a>
+  </div>
+</div>
+</body>
+</html>

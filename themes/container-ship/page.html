@@ -1,0 +1,72 @@
+{{template "open" .}}
+<body>
+{{template "top" .}}
+<div class="air">
+  <svg class="sky" viewBox="0 0 1280 700" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><circle cx="1070" cy="210" r="150" fill="#ffe0a3"/><g fill="none" stroke="#10212b" stroke-width="5" stroke-linecap="round"><path d="M850 120 q14 -16 28 0 q14 -16 28 0"/><path d="M940 190 q11 -13 22 0 q11 -13 22 0"/><path d="M800 210 q9 -10 18 0 q9 -10 18 0"/></g></svg>
+  <div class="wrap">
+    <header>
+      <p>{{.C.Greeting}}</p>
+      <h1>{{.C.Name}}</h1>
+    </header>
+
+    <main>
+      <div class="tower"><svg viewBox="0 0 220 400" role="img" aria-label="The ship's bridge and funnel"><g fill="#ffffff" opacity="0.85"><circle cx="66" cy="42" r="26"/><circle cx="100" cy="24" r="18"/><circle cx="38" cy="20" r="14"/></g>
+<rect x="34" y="78" width="62" height="100" fill="#cf3a22" stroke="#10212b" stroke-width="6"/><rect x="34" y="100" width="62" height="22" fill="#ffffff" stroke="#10212b" stroke-width="6"/>
+<path d="M162 170 V84 M142 104 H182" stroke="#10212b" stroke-width="6"/><circle cx="162" cy="80" r="7" fill="#cf3a22"/>
+<rect x="10" y="168" width="200" height="66" fill="#ffffff" stroke="#10212b" stroke-width="6"/><g fill="#7fd0e6" stroke="#10212b" stroke-width="5"><rect x="26" y="184" width="36" height="28"/><rect x="70" y="184" width="36" height="28"/><rect x="114" y="184" width="36" height="28"/><rect x="158" y="184" width="36" height="28"/></g>
+<rect x="28" y="234" width="164" height="166" fill="#ffffff" stroke="#10212b" stroke-width="6"/><path d="M150 237 H189 V400 H150 Z" fill="#e2e6e8"/><path d="M28 290 H192 M28 346 H192" stroke="#10212b" stroke-width="5"/><g fill="#7fd0e6" stroke="#10212b" stroke-width="5"><circle cx="60" cy="263" r="11"/><circle cx="110" cy="263" r="11"/><circle cx="160" cy="263" r="11"/><circle cx="60" cy="319" r="11"/><circle cx="110" cy="319" r="11"/><circle cx="160" cy="319" r="11"/></g><rect x="92" y="356" width="36" height="44" fill="#cf3a22" stroke="#10212b" stroke-width="5"/></svg></div>
+      <ul class="stack">
+        {{- range mix "Interest" .C.Interests "Off hours" .C.Hobbies "Language" .C.Languages}}
+        <li class="{{kebab .Kind}}"><span>{{.Kind}}</span><b>{{.Text}}</b></li>
+        {{- end}}
+      </ul>
+    </main>
+
+    <div class="hull">
+      <div><p>{{inline .C.Intro}}</p><p>{{inline .C.Work}}</p></div>
+      <span aria-hidden="true">{{upper .C.Host}}</span>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1280 44" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-80 24 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 q20 -26 40 0 t40 0 V60 H-160 Z" fill="#0f5f78"/></svg>
+</div>
+
+<section class="sea">
+  <div class="wrap">
+    <h2>Below the waterline</h2>
+    <ul>
+      {{- range .C.About}}
+      <li><svg viewBox="0 0 76 48" aria-hidden="true"><use href="#fish"/></svg><span>{{inline .}}</span></li>
+      {{- end}}
+      {{- range .C.Facts}}
+      <li><svg viewBox="0 0 76 48" aria-hidden="true"><use href="#fish"/></svg><span>{{inline .}}</span></li>
+      {{- end}}
+    </ul>
+  </div>
+</section>
+
+<section class="deep">
+  <div class="wrap papers">
+    <div class="setup">
+      <h2>Ship's papers</h2>
+      <dl>
+        <div><dt>Handle</dt><dd>{{.C.Handle}}</dd></div>
+        <div><dt>Location</dt><dd>{{.C.Location}}</dd></div>
+        <div><dt>Host</dt><dd>{{.C.Host}}</dd></div>
+        <div><dt>OS</dt><dd>{{.C.OS}}</dd></div>
+        <div><dt>Editor</dt><dd>{{.C.Editor}}</dd></div>
+        <div><dt>WM</dt><dd>{{.C.WM}}</dd></div>
+      </dl>
+    </div>
+    <div class="links">
+      <h2>Hail the crew</h2>
+      {{- range .C.Links}}
+      <div><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a> {{.Label}}{{with .Note}}<p>{{.}}</p>{{end}}</div>
+      {{- end}}
+      <div><a href="/{{.Next}}/" data-shuffle>Set course for another theme</a></div>
+    </div>
+  </div>
+</section>
+
+<svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="fish" viewBox="0 0 76 48"><path class="fin" d="M52 24 L74 6 Q68 24 74 42 Z"/><path fill="currentColor" d="M2 24 Q24 -4 56 24 Q24 52 2 24 Z"/><path class="gill" d="M28 14 Q38 24 28 34"/><circle cx="15" cy="21" r="4" fill="#10212b"/></symbol></svg>
+</body>
+</html>

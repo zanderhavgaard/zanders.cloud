@@ -1,0 +1,97 @@
+/* Buffer: the content as a Lua file, open in NeoVim. */
+
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(/fonts/jetbrains-mono-var.woff2) format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --bg: var(--od-bg);
+  --side: var(--od-dark);
+  --raised: var(--od-line);
+  --text: var(--od-text);
+  --dim: var(--od-dim);
+  --keyword: var(--od-purple);
+  --string: var(--od-green);
+  --name: var(--od-blue);
+  --comment: var(--od-dim);
+  --warn: var(--od-yellow);
+  --mode: var(--od-blue);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.6 "JetBrains Mono", ui-monospace, monospace;
+}
+
+a { color: var(--name); text-underline-offset: 4px; }
+a:hover { color: var(--od-bright); }
+:focus-visible { outline: 2px solid var(--mode); outline-offset: 2px; }
+i { font-style: normal; }
+.dim { color: var(--dim); }
+.warn { color: var(--warn); }
+
+.editor { min-height: calc(100vh - var(--banner-h)); display: flex; flex-direction: column; }
+
+h1 {
+  margin: 0;
+  padding: 28px clamp(16px, 2.4vw, 32px);
+  background: var(--side);
+  color: var(--mode);
+  font-size: clamp(30px, 5.4vw, 68px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+.tabs { display: flex; flex-wrap: wrap; background: var(--side); color: var(--dim); font-size: 15px; }
+.tabs span { padding: 7px 20px; }
+.tabs .on { background: var(--bg); color: var(--text); }
+.tabs i { color: var(--keyword); }
+
+.panes { flex-grow: 1; display: flex; align-items: stretch; }
+aside { flex: 0 0 250px; padding: 14px 0; background: var(--side); color: var(--dim); font-size: 15px; }
+aside div { padding: 1px 16px; }
+aside i { color: var(--name); }
+aside .d1 { padding-left: 34px; }
+aside .d2 { padding-left: 52px; }
+aside .d3 { padding-left: 70px; }
+aside .on { background: var(--raised); color: var(--text); }
+aside .lua { color: var(--keyword); }
+aside .md { color: var(--warn); }
+
+/* The code. Line numbers count down to the current line and up again after it. */
+main { flex: 1; min-width: 0; padding: 14px 0 28px; counter-reset: line 5; }
+main div {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 18px;
+  min-height: 1.6em;
+  padding-right: 14px;
+  counter-increment: line -1;
+}
+main div::before { content: counter(line); text-align: right; color: var(--od-gutter); }
+main .cur { background: var(--raised); }
+main .cur::before { content: "5"; color: var(--warn); }
+main .cur ~ div { counter-increment: line; }
+main .in > span { padding-left: 2ch; }
+main b { color: var(--keyword); font-weight: 400; }
+main i { color: var(--name); }
+main q { quotes: '"' '"'; color: var(--string); }
+main q a { color: inherit; }
+main .c { color: var(--comment); }
+
+footer { font-size: 15px; }
+.status { display: flex; flex-wrap: wrap; background: var(--raised); }
+.status span { padding: 3px 16px; }
+.status .fill { flex-grow: 1; padding: 0; }
+.status .mode, .status .pos { color: var(--side); font-weight: 700; }
+.status .mode { background: var(--mode); }
+.status .pos { background: var(--name); }
+.cmd { padding: 8px 16px 12px; background: var(--side); }
+.cmd i { display: inline-block; width: 10px; height: 19px; margin-left: 2px; vertical-align: -4px; background: var(--text); }
+
+@media (max-width: 860px) { aside { display: none; } }
+@media (max-width: 480px) { .status .dim, .status .warn { display: none; } }

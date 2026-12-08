@@ -1,0 +1,93 @@
+{{define "avatar"}}<svg class="avatar" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#24324a"/><path d="M12 15 L20 22 L12 29 M23 30 H33" fill="none" stroke="#7ee787" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>{{end}}
+{{- define "tick"}}<svg class="state" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#238636"/><path d="M5.5 10.3 L8.7 13.4 L14.6 7" fill="none" stroke="#ffffff" stroke-width="2.4"/></svg>{{end}}
+{{- define "waiting"}}<svg class="state" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#d29922" stroke-width="3" stroke-dasharray="5 3.9"/></svg>{{end -}}
+{{template "open" .}}
+<body>
+{{template "top" .}}
+{{- $passed := len .C.Interests}}{{$pending := 0}}
+{{- range .C.Links}}{{if .Note}}{{$pending = add $pending 1}}{{else}}{{$passed = add $passed 1}}{{end}}{{end}}
+<div class="repo">{{.C.Handle}} / zanders.cloud</div>
+<div class="wrap">
+  <header>
+    <h1><span>Add</span> {{.C.Name}} <span class="dim">#1</span></h1>
+    <div class="meta"><span class="open">Open</span><span><b>{{.C.Handle}}</b> wants to merge into <code>main</code> from <code>{{kebab .C.Location}}</code></span></div>
+    <div class="tabs" aria-hidden="true">
+      <span class="on">Conversation <i>{{add 2 (len .C.Facts)}}</i></span>
+      <span>Commits <i>{{len .C.Hobbies}}</i></span>
+      <span>Checks <i>{{add (len .C.Interests) (len .C.Links)}}</i></span>
+      <span>Files changed <i>1</i></span>
+    </div>
+  </header>
+
+  <div class="cols">
+    <main>
+      <article>
+        {{template "avatar"}}
+        <div class="box">
+          <div class="by"><b>{{.C.Handle}}</b> opened this</div>
+          <div class="text"><p>{{.C.Greeting}}</p><p>{{inline .C.Intro}}</p><p>{{inline .C.Work}}</p></div>
+        </div>
+      </article>
+
+      <section class="commits">
+        <h2>{{.C.Handle}} pushed {{len .C.Hobbies}} commits, all outside working hours</h2>
+        <ul>
+          {{- range .C.Hobbies}}
+          <li><span>{{.}}</span><code>{{hash .}}</code></li>
+          {{- end}}
+        </ul>
+      </section>
+
+      <article>
+        {{template "avatar"}}
+        <div class="box">
+          <div class="by"><b>{{.C.Handle}}</b> left a review on <span class="file">{{.C.Handle}}.yaml</span></div>
+          <div class="diff">
+            <div>handle: {{.C.Handle}}</div>
+            <div>location: {{.C.Location}}</div>
+            <div>host: {{.C.Host}}</div>
+            <div>os: {{.C.OS}}</div>
+            <div>editor: {{.C.Editor}}</div>
+            <div>wm: {{.C.WM}}</div>
+          </div>
+          {{- range .C.About}}
+          <div class="text"><p>{{inline .}}</p></div>
+          {{- end}}
+        </div>
+      </article>
+      {{- range $i, $f := .C.Facts}}
+
+      <article>
+        {{template "avatar"}}
+        <div class="box">
+          <div class="by"><b>{{$.C.Handle}}</b> {{pick $i "added context" "felt this was important" "commented on the deployment"}}</div>
+          <div class="text"><p>{{inline $f}}</p></div>
+        </div>
+      </article>
+      {{- end}}
+
+      <section class="checks">
+        <div class="summary"><h2>{{if $pending}}Most{{else}}All{{end}} checks have passed</h2><p class="dim">{{$passed}} passed{{if $pending}}, {{$pending}} pending for quite a while{{end}}</p></div>
+        <ul>
+          {{- range .C.Interests}}
+          <li>{{template "tick"}}<span><b>{{.}}</b></span><span class="ok">Passed</span></li>
+          {{- end}}
+          {{- range .C.Links}}
+          <li>{{if .Note}}{{template "waiting"}}{{else}}{{template "tick"}}{{end}}<span><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a> {{.Label}}{{with .Note}}<br><span class="dim">{{.}}</span>{{end}}</span>{{if .Note}}<span class="wait">Pending</span>{{else}}<span class="ok">Passed</span>{{end}}</li>
+          {{- end}}
+        </ul>
+        <div class="merge"><a href="/{{.Next}}/" data-shuffle>Merge another theme</a><span class="dim">No conflicts with the base personality.</span></div>
+      </section>
+    </main>
+
+    <aside>
+      <section><h2>Assignee</h2><div class="who">{{template "avatar"}}<b>{{.C.Handle}}</b></div></section>
+      <section><h2>Languages</h2><div class="labels">{{range .C.Languages}}<span>{{.}}</span>{{end}}</div></section>
+      <section><h2>Reviewers</h2>You, apparently</section>
+      <section><h2>Milestone</h2>The perfect cup</section>
+      <section><h2>Deployed from</h2>{{.C.Host}}, {{.C.Location}}</section>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

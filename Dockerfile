@@ -19,6 +19,8 @@ USER 10001:10001
 ENV SERVER_PORT=8080
 # Absolute, so it doesn't depend on the working directory.
 ENV SERVER_ERROR_PAGE_404=/public/404.html
+ENV SERVER_CONFIG_FILE=/sws.toml
 EXPOSE 8080
 WORKDIR /
+COPY sws.toml /sws.toml
 COPY --from=build /public /public

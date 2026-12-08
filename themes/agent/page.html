@@ -1,0 +1,90 @@
+{{define "star"}}<svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 V19 M2.2 5.5 L17.8 14.5 M2.2 14.5 L17.8 5.5"/></svg>{{end -}}
+{{template "open" .}}
+<body>
+{{template "top" .}}
+<main class="session">
+  <header>
+    <div class="who">
+      <div class="welcome">{{template "star"}} Welcome to <b>Zander Code</b></div>
+      <h1>{{.C.Name}}</h1>
+      <div class="dim">cwd: ~/zanders.cloud</div>
+    </div>
+    <dl>
+      <dt>Handle</dt><dd>{{.C.Handle}}</dd>
+      <dt>Location</dt><dd>{{.C.Location}}</dd>
+      <dt>Host</dt><dd>{{.C.Host}}</dd>
+      <dt>OS</dt><dd>{{.C.OS}}</dd>
+      <dt>Editor</dt><dd>{{.C.Editor}}</dd>
+      <dt>WM</dt><dd>{{.C.WM}}</dd>
+    </dl>
+  </header>
+
+  <h2>who are you?</h2>
+  <div class="turn">
+    <p>{{.C.Greeting}}</p>
+    <p>{{inline .C.Intro}}</p>
+    <p>{{inline .C.Work}}</p>
+  </div>
+
+  <h2>what do you actually know?</h2>
+  <div class="turn ok">
+    <div><b>Read</b>(content.yaml)</div>
+    <div class="result dim">Found {{len .C.Texts}} things to say</div>
+  </div>
+  <div class="turn">
+    <p>I have opinions about all of these:</p>
+    <ul>
+      {{- range .C.Interests}}
+      <li><b>{{.}}</b></li>
+      {{- end}}
+    </ul>
+  </div>
+  <div class="turn"><p>And I write {{range $i, $l := .C.Languages}}{{if $i}}, {{end}}<b class="lang">{{$l}}</b>{{end}}.</p></div>
+
+  <h2>anything else I should know?</h2>
+  <div class="turn">
+    <ul>
+      {{- range .C.About}}
+      <li>{{inline .}}</li>
+      {{- end}}
+      {{- range .C.Facts}}
+      <li>{{inline .}}</li>
+      {{- end}}
+    </ul>
+  </div>
+
+  <h2>and when you are not working?</h2>
+  <div class="turn ok">
+    <div><b>Update Todos</b></div>
+    <ul class="result todos">
+      {{- range .C.Hobbies}}
+      <li{{if contains . "coffee"}} class="doing"{{end}}>{{.}}</li>
+      {{- end}}
+    </ul>
+  </div>
+
+  <h2>how do I reach you?</h2>
+  {{- range .C.Links}}
+  <div class="turn {{if .Note}}bad{{else}}ok{{end}}">
+    <div><b>Fetch</b>(<a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a>)</div>
+    <div class="result">{{.Label}}{{if .Note}}<br>Timed out. {{.Note}}{{else}} (200 OK){{end}}</div>
+  </div>
+  {{- end}}
+
+  <div class="spinner">{{template "star"}} Brewing… <span class="dim">(filter, not espresso)</span></div>
+
+  <section class="ask">
+    <h3>Edit theme</h3>
+    <p>Do you want to make this edit to <b>zanders.cloud</b>?</p>
+    <ol>
+      <li><a href="/{{.Next}}/" data-shuffle>1. Yes, show me another theme</a></li>
+      <li><a href="/man/">2. Yes, and make it less meta</a></li>
+      {{- range $i, $l := .C.Links}}{{if not $i}}
+      <li><a{{with $l.URL}} href="{{.}}"{{end}}>3. No, and tell {{$.C.Handle}} what to do differently</a></li>
+      {{- end}}{{end}}
+    </ol>
+  </section>
+  <footer class="dim"><span>accept compliments on</span><span>Dotfiles left until auto-compact: 3%</span></footer>
+</main>
+</body>
+</html>

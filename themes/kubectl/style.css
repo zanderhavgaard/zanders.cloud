@@ -1,0 +1,100 @@
+/* kubectl: the content as a Kubernetes resource. */
+
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(/fonts/jetbrains-mono-var.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-var.woff2) format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --bg: var(--od-dark);
+  --term: var(--od-bg);
+  --border: var(--od-select);
+  --text: var(--od-text);
+  --dim: var(--od-text);
+  --key: var(--od-red);
+  --string: var(--od-green);
+  --comment: var(--od-dim);
+  --ok: var(--od-green);
+  --accent: var(--od-blue);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.55 Inter, system-ui, sans-serif;
+}
+
+a { color: var(--string); text-underline-offset: 3px; }
+a:hover { color: var(--od-bright); }
+:focus-visible { outline: 2px solid var(--string); outline-offset: 2px; }
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 20px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+header { display: flex; flex-direction: column; gap: 14px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; font: 600 13px "JetBrains Mono", monospace; }
+.pill { padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); color: var(--dim); }
+.pill.kind { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.pill.ok { border-color: var(--ok); color: var(--ok); }
+h1 {
+  margin: 0;
+  font-size: clamp(36px, 6.4vw, 80px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--od-bright);
+}
+.lede { margin: 0; font-size: 20px; color: var(--dim); }
+
+.term {
+  background: var(--term);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font: 13px "JetBrains Mono", monospace;
+  color: var(--comment);
+}
+.chrome i { width: 11px; height: 11px; border-radius: 50%; background: var(--border); }
+.chrome span { margin-left: 8px; }
+
+pre {
+  margin: 0;
+  padding: 22px 26px 28px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 15px/1.65 "JetBrains Mono", ui-monospace, monospace;
+}
+/* A YAML value: when it wraps, it wraps under itself rather than back at the margin. */
+.v { display: inline-block; vertical-align: top; max-width: calc(100% - 18ch); }
+.k { color: var(--key); }
+.c { color: var(--comment); }
+.p { color: var(--ok); }
+.cursor {
+  display: inline-block;
+  width: 9px;
+  height: 18px;
+  vertical-align: -3px;
+  background: var(--text);
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+@media (max-width: 600px) {
+  pre { font-size: 13px; padding: 16px 12px; }
+}

@@ -1,0 +1,66 @@
+{{- $lost := 0}}{{range .C.Links}}{{if .Note}}{{$lost = add $lost 1}}{{end}}{{end -}}
+{{template "open" .}}
+<body>
+{{template "top" .}}
+{{- $n := 0}}
+<div class="app">
+  <header>
+    <div><p>Capturing from {{.C.Host}}</p><h1>{{.C.Name}}</h1></div>
+    <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14 76 Q34 16 98 4 Q76 34 88 76 Z" fill="#ffffff"/><path d="M98 4 Q76 34 88 76 H70 Q60 36 98 4 Z" fill="#000000" opacity="0.18"/><path d="M0 80 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/></svg>
+  </header>
+  <div class="filter"><div>person.handle == "{{.C.Handle}}"</div><a href="/{{.Next}}/" data-shuffle>Apply another theme</a></div>
+
+  <main>
+    <div class="row head" aria-hidden="true"><span>No.</span><span class="x">Time</span><span class="x">Source</span><span class="x">Destination</span><span>Protocol</span><span>Info</span></div>
+    {{- /* capture.js fills the panes below from the row that's picked, reading it by these classes. */}}
+    <ol id="packets">
+      <li class="row tls"><span class="no">1</span><span class="x">0.0000</span><span class="x src">{{.C.Host}}</span><span class="x dst">you</span><span class="proto">TLS</span><span class="info">{{.C.Greeting}}</span></li>
+      <li class="row http"><span class="no">2</span><span class="x">0.0427</span><span class="x src">{{.C.Host}}</span><span class="x dst">you</span><span class="proto">HTTP</span><span class="info">{{inline .C.Intro}}</span></li>
+      <li class="row http"><span class="no">3</span><span class="x">0.0854</span><span class="x src">{{.C.Host}}</span><span class="x dst">you</span><span class="proto">HTTP</span><span class="info">{{inline .C.Work}}</span></li>
+      {{- $n = 3}}
+      {{- range .C.About}}
+      <li class="row mdns"><span class="no">{{add $n 1}}</span><span class="x">{{printf "%.4f" (times $n 0.0427)}}</span><span class="x src">{{$.C.Host}}</span><span class="x dst">everyone</span><span class="proto">MDNS</span><span class="info">{{inline .}}</span></li>
+      {{- $n = add $n 1}}{{end}}
+      {{- range .C.Interests}}
+      <li class="row k8s"><span class="no">{{add $n 1}}</span><span class="x">{{printf "%.4f" (times $n 0.0427)}}</span><span class="x src">{{$.C.Host}}</span><span class="x dst">cluster</span><span class="proto">K8S</span><span class="info">{{.}}</span></li>
+      {{- $n = add $n 1}}{{end}}
+      {{- range .C.Languages}}
+      <li class="row grpc"><span class="no">{{add $n 1}}</span><span class="x">{{printf "%.4f" (times $n 0.0427)}}</span><span class="x src">{{$.C.Host}}</span><span class="x dst">compiler</span><span class="proto">GRPC</span><span class="info">{{.}}</span></li>
+      {{- $n = add $n 1}}{{end}}
+      {{- range .C.Facts}}
+      <li class="row arp"><span class="no">{{add $n 1}}</span><span class="x">{{printf "%.4f" (times $n 0.0427)}}</span><span class="x src">{{$.C.Host}}</span><span class="x dst">everyone</span><span class="proto">ARP</span><span class="info">{{inline .}}</span></li>
+      {{- $n = add $n 1}}{{end}}
+      {{- range .C.Hobbies}}
+      <li class="row udp"><span class="no">{{add $n 1}}</span><span class="x">{{printf "%.4f" (times $n 0.0427)}}</span><span class="x src">{{$.C.Host}}</span><span class="x dst">weekend</span><span class="proto">UDP</span><span class="info">{{.}}</span></li>
+      {{- $n = add $n 1}}{{end}}
+      {{- range .C.Links}}
+      <li class="row tcp{{if .Note}} lost{{end}}"><span class="no">{{add $n 1}}</span><span class="x">{{printf "%.4f" (times $n 0.0427)}}</span><span class="x src">you</span><span class="x dst">{{lower .Name}}</span><span class="proto">TCP</span><span class="info"><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a> {{.Label}}{{with .Note}}<br>[Retransmission] {{.}}{{end}}</span></li>
+      {{- $n = add $n 1}}{{end}}
+    </ol>
+
+    <div class="panes">
+      <section class="details" id="details" aria-live="polite" hidden>
+        <h2>Packet <span data-show="no"></span></h2>
+        <div><b>▾ Frame</b><p><span data-show="length"></span> bytes on wire, <span data-show="length"></span> bytes captured</p></div>
+        <div><b>▾ Ethernet</b><p>Src: <span data-show="src"></span>, Dst: <span data-show="dst"></span></p></div>
+        <div><b>▾ <span data-show="proto"></span></b><p data-show="info"></p></div>
+      </section>
+      <section class="bytes" id="bytes" hidden><h2>Bytes</h2><pre data-show="hex"></pre></section>
+      <section class="props">
+        <h2>Capture properties</h2>
+        <dl>
+          <div><dt>Handle</dt><dd>{{.C.Handle}}</dd></div>
+          <div><dt>Location</dt><dd>{{.C.Location}}</dd></div>
+          <div><dt>Host</dt><dd>{{.C.Host}}</dd></div>
+          <div><dt>OS</dt><dd>{{.C.OS}}</dd></div>
+          <div><dt>Editor</dt><dd>{{.C.Editor}}</dd></div>
+          <div><dt>WM</dt><dd>{{.C.WM}}</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+  <footer><span id="hint" hidden>Select a packet to look inside</span><span>Packets: {{$n}}, dropped: {{$lost}}</span></footer>
+</div>
+<script src="/{{.Theme}}/capture.js" defer></script>
+</body>
+</html>

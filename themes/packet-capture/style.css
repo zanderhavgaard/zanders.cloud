@@ -1,0 +1,113 @@
+/* Packet capture: everything the site says, as seen on the wire. */
+
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-var.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(/fonts/jetbrains-mono-var.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --ink: #14181f;
+  --muted: #525c69;
+  --rule: #b9c1cc;
+  --chrome: #dadfe5;
+  --blue: #1f5fbf;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: #e9ecf0;
+  color: var(--ink);
+  font: 400 16px/1.45 Inter, system-ui, sans-serif;
+}
+
+a { color: #0b4fa8; text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+h1, h2, p, ol, dl, dd { margin: 0; padding: 0; }
+
+.app { min-height: calc(100vh - var(--banner-h)); display: flex; flex-direction: column; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px clamp(14px, 2.4vw, 32px); background: var(--blue); color: #ffffff; }
+header div { min-width: 0; }
+header p { margin-bottom: 6px; font-size: 18px; }
+header svg { flex: none; width: clamp(80px, 12vw, 150px); }
+h1 { font-size: clamp(34px, 6vw, 76px); font-weight: 700; line-height: 0.98; letter-spacing: -0.045em; }
+
+.filter { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px clamp(8px, 1.4vw, 18px); background: var(--chrome); border-bottom: 1px solid var(--rule); }
+.filter div {
+  flex: 999 1 260px;
+  min-width: 0;
+  padding: 9px 14px;
+  background: #c9f2c4;
+  border: 1px solid #7fae79;
+  border-radius: 4px;
+  font: 400 16px/1.5 var(--mono);
+  font-variant-ligatures: none;
+  overflow-wrap: anywhere;
+}
+.filter a { flex: 1 0 auto; display: grid; place-items: center; min-height: 44px; padding: 0 20px; border-radius: 4px; background: var(--ink); color: #ffffff; font-weight: 600; text-decoration: none; }
+.filter a:hover { background: var(--blue); }
+
+main { flex-grow: 1; display: flex; flex-direction: column; }
+ol { list-style: none; font: 400 15px/1.5 var(--mono); }
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 78px 96px 112px 82px minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 4px clamp(8px, 1.4vw, 18px);
+  border-bottom: 1px solid rgb(20 24 31 / 0.1);
+}
+.head { background: #f7f8fa; border-color: var(--rule); font-weight: 600; }
+.tls { background: #e4dcfa; }
+.http { background: #d8f3c9; }
+.mdns { background: #d3e9fb; }
+.k8s { background: #cfe0ff; }
+.grpc { background: #fbe9b7; }
+.arp { background: #fbdcc8; }
+.udp { background: #d5f1f0; }
+.tcp { background: #e6e8ec; }
+.lost { background: #1b1013; color: #ff9088; }
+.on { background: var(--blue); color: #ffffff; }
+.row a { position: relative; z-index: 1; color: inherit; font-weight: 600; }
+
+/* The packet's number is a button that covers its whole row. */
+.row button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.row button::after { content: ""; position: absolute; inset: 0; }
+.row button:focus-visible { outline: none; }
+.row button:focus-visible::after { outline: 3px solid var(--ink); outline-offset: -3px; }
+.on button:focus-visible::after, .lost button:focus-visible::after { outline-color: #ffd23f; }
+
+.panes { flex-grow: 1; display: flex; flex-wrap: wrap; border-top: 6px solid #c5ccd5; background: #ffffff; }
+section { min-width: 0; border-left: 1px solid var(--rule); }
+.details { flex: 1.3 1 340px; }
+.bytes { flex: 1.5 1 380px; background: var(--od-bg); color: var(--od-text); }
+.props { flex: 1 1 240px; }
+h2 { padding: 9px 14px; background: #f0f2f5; color: var(--ink); font-size: 16px; font-weight: 600; }
+.details div { padding: 7px 14px; border-bottom: 1px solid #dde2e8; }
+.details b { font-weight: 600; }
+.details p { padding-left: 22px; overflow-wrap: anywhere; }
+pre { margin: 0; padding: 10px 14px; overflow-x: auto; font: 400 15px/1.6 var(--mono); font-variant-ligatures: none; }
+dl { padding: 6px 14px 14px; }
+dl div { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; border-bottom: 1px solid var(--rule); }
+dl div:last-child { border: 0; }
+dt { color: var(--muted); }
+dd { font-weight: 600; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 7px 14px; background: var(--chrome); border-top: 1px solid var(--rule); font-size: 15px; }
+
+/* With room for it, the panes stay in view under the list, so that picking a packet shows. */
+@media (min-width: 1000px) and (min-height: 780px) {
+  html { scroll-padding-bottom: calc(var(--banner-h) + 280px); }
+  .panes { position: sticky; bottom: var(--banner-h); z-index: 2; flex: none; height: 276px; }
+  .panes section { max-height: 270px; overflow-y: auto; }
+}
+
+@media (max-width: 760px) {
+  .x { display: none; }
+  .row { grid-template-columns: 30px 66px minmax(0, 1fr); gap: 0 8px; padding-block: 8px; font-size: 14px; }
+  pre { font-size: 13px; }
+}

@@ -1,0 +1,43 @@
+{{template "open" .}}
+<body>
+{{template "top" .}}
+<main class="page">
+  <header>
+    <span class="logo" aria-hidden="true">{{slice (upper .C.Handle) 0 1}}</span>
+    <h1>{{.C.Name}}</h1>
+    <nav><a href="#top">new</a> | <a href="#user">user</a> | <a href="/{{.Next}}/" data-shuffle>another theme</a></nav>
+  </header>
+
+  <p class="hello">{{.C.Greeting}}</p>
+  <ol id="top">
+    <li><div class="title">Show ZN: {{inline .C.Intro}} <small>(zanders.cloud)</small></div><div class="sub">by {{.C.Handle}} | discuss</div></li>
+    <li><div class="title">{{inline .C.Work}}</div><div class="sub">by {{.C.Handle}} | weekend shifts also available</div></li>
+    {{- /* The small print goes with any text of its kind, not with one particular line. */}}
+    {{- range mix "about" .C.About "interest" .C.Interests "fact" .C.Facts "hobby" .C.Hobbies "language" .C.Languages}}
+    <li><div class="title">{{inline .Text}}</div><div class="sub">by {{$.C.Handle}} |
+      {{- if eq .Kind "about"}} {{pick .N "discuss" "say hi" "all comments agree"}}
+      {{- else if eq .Kind "interest"}} {{pick .N "all comments say it is overkill" "discuss" "passing" "have you read the man page" "works on my cluster" "what is that humming noise"}}
+      {{- else if eq .Kind "fact"}} {{pick .N "names still available" "it did come up" "you are here"}}
+      {{- else if eq .Kind "hobby"}} {{pick .N "last edited just now" "grind finer" "neighbours have commented" "roll for initiative" "needs one more player" "running out of shelf"}}
+      {{- else}} {{pick .N "indentation matters" "err != nil" "rewritten in rust"}}
+      {{- end}}</div></li>
+    {{- end}}
+    {{- range .C.Links}}
+    <li><div class="title"><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a> {{.Label}}{{if .Note}} <span class="flag">[flagged]</span>{{end}}</div><div class="sub">by {{$.C.Handle}} | {{$n := lower .Name}}{{if .Note}}{{.Note}}{{else if contains $n "git"}}the source is in here somewhere{{else if contains $n "linkedin"}}congratulate them on something{{else if contains $n "matrix"}}follow the white rabbit{{else if contains $n "mail"}}assembly required{{else}}discuss{{end}}</div></li>
+    {{- end}}
+  </ol>
+
+  <section id="user">
+    <h2>Profile</h2>
+    <dl>
+      <dt>handle:</dt><dd>{{.C.Handle}}</dd>
+      <dt>location:</dt><dd>{{.C.Location}}</dd>
+      <dt>host:</dt><dd>{{.C.Host}}</dd>
+      <dt>os:</dt><dd>{{.C.OS}}</dd>
+      <dt>editor:</dt><dd>{{.C.Editor}}</dd>
+      <dt>wm:</dt><dd>{{.C.WM}}</dd>
+    </dl>
+  </section>
+</main>
+</body>
+</html>

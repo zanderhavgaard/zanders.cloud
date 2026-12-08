@@ -1,0 +1,65 @@
+/* Enhance: a photograph of a dark apartment, and a machine that looks closer and closer at it. */
+
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 400; font-display: swap; src: url(/fonts/barlow-semi-condensed-400.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url(/fonts/barlow-semi-condensed-700.woff2) format("woff2"); }
+@font-face { font-family: "VT323"; font-weight: 400; font-display: swap; src: url(/fonts/vt323-400.woff2) format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --night: #070b0e;
+  --text: #d9e6e8;
+  --cyan: #7fdce8;
+  --amber: #ffb454;
+  --readout: VT323, ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: radial-gradient(90vw 60vh at 25% 45vh, #12262d, transparent) fixed, var(--night); color: var(--text); font: 400 22px/1.4 "Barlow Semi Condensed", system-ui, sans-serif; }
+a { color: var(--cyan); text-underline-offset: 4px; }
+a:hover { color: #ffffff; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+.machine { max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 2.5vw, 36px); display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 60px); }
+
+/* The viewer: a heavy frame with the photograph lit up in it. */
+.viewer { position: sticky; top: max(16px, calc((100vh - var(--banner-h) - 34vw - 60px) / 2)); align-self: start; padding: 18px 18px 0; border-radius: 14px; background: linear-gradient(#2a3338, #12181b); box-shadow: inset 0 2px 0 #4a585e, 0 24px 60px #000000; }
+.screen { position: relative; overflow: hidden; border-radius: 8px; background: #000000; }
+#photo { display: block; width: 100%; aspect-ratio: 1.6; }
+.grid { position: absolute; inset: 0; pointer-events: none; background:
+  repeating-linear-gradient(rgb(0 0 0 / 0.22) 0 1px, transparent 1px 3px),
+  linear-gradient(90deg, rgb(127 220 232 / 0.28) 1px, transparent 1px) 0 0 / 12.5% 100%,
+  linear-gradient(rgb(127 220 232 / 0.28) 1px, transparent 1px) 0 0 / 100% 20%;
+  box-shadow: inset 0 0 90px #000000; }
+.readout { display: flex; align-items: center; gap: 28px; padding: 9px 6px 11px; color: var(--cyan); font: 400 26px/1 var(--readout); }
+.readout b { color: var(--amber); font-weight: 400; }
+.readout i { width: 14px; height: 14px; margin-left: auto; border-radius: 50%; background: #ff5a4a; box-shadow: 0 0 12px #ff5a4a; }
+
+main { padding-bottom: 22vh; }
+section { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; padding: 40px 0; }
+.cmd { color: var(--amber); font: 400 27px/1.1 var(--readout); }
+.cmd::before { content: "> "; }
+.on .cmd::after { content: "_"; }
+h1 { margin-top: 4px; font-size: clamp(44px, 5vw, 74px); font-weight: 700; line-height: 0.98; }
+h2 { margin: 6px 0 14px; font-size: clamp(30px, 2.9vw, 42px); font-weight: 700; line-height: 1.05; color: #ffffff; }
+.hi { margin-top: 12px; font-size: 26px; }
+.hint { margin-top: 20px; color: var(--cyan); }
+section p + p, li + li { margin-top: 10px; }
+.big { font-size: 34px; font-weight: 700; line-height: 1.1; }
+dl div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid #2b4048; }
+dt { color: var(--cyan); }
+dd { font-weight: 700; }
+.calls a { font-size: 30px; font-weight: 700; }
+.out { font-size: 28px; font-weight: 700; }
+
+@media (max-width: 860px) {
+  .machine { display: block; padding: 0; }
+  .viewer { top: 0; z-index: 1; padding: 8px 8px 0; border-radius: 0 0 10px 10px; }
+  .readout { gap: 20px; padding: 6px 6px 8px; font-size: 22px; }
+  main { padding: 0 20px 12vh; }
+  section { min-height: 56vh; justify-content: flex-start; padding: 44px 0; scroll-margin-top: calc(62.5vw + 20px); }
+}
+@media (max-width: 860px) and (min-width: 560px) { .viewer { margin: 0 auto; max-width: 620px; } section { scroll-margin-top: 420px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -1,0 +1,80 @@
+{{template "open" .}}
+<body>
+{{template "top" .}}
+<div class="editor">
+  <h1>{{.C.Name}}</h1>
+  <div class="tabs" aria-hidden="true"><span class="on"><i>●</i> {{.C.Handle}}.lua</span><span>init.lua</span><span>README.md</span></div>
+
+  <div class="panes">
+    <aside aria-hidden="true">
+      <div><i>▾</i> dotfiles</div>
+      <div class="d1"><i>▾</i> nvim</div>
+      <div class="d2"><i>▾</i> lua</div>
+      <div class="d3 on"><i class="lua">●</i> {{.C.Handle}}.lua</div>
+      <div class="d2"><i class="lua">●</i> init.lua</div>
+      <div class="d1"><i>▸</i> kubernetes</div>
+      <div class="d1"><i>▸</i> keyboards</div>
+      <div class="d1"><i>▸</i> coffee</div>
+      <div class="d1"><i class="md">●</i> README.md</div>
+    </aside>
+
+    {{- /* One <div> per line; style.css numbers them relative to the .cur one, which is line 5. */}}
+    <main>
+      <div><span class="c">-- {{.C.Greeting}}</span></div>
+      <div><span><b>local</b> {{.C.Handle}} = {}</span></div>
+      <div></div>
+      <div><span>{{.C.Handle}}.<i>setup</i>({</span></div>
+      <div class="in cur"><span><i>name</i> = <q>{{.C.Name}}</q>,</span></div>
+      <div class="in"><span><i>handle</i> = <q>{{.C.Handle}}</q>,</span></div>
+      <div class="in"><span><i>location</i> = <q>{{.C.Location}}</q>,</span></div>
+      <div class="in"><span><i>host</i> = <q>{{.C.Host}}</q>,</span></div>
+      <div class="in"><span><i>os</i> = <q>{{.C.OS}}</q>,</span></div>
+      <div class="in"><span><i>editor</i> = <q>{{.C.Editor}}</q>,</span></div>
+      <div class="in"><span><i>wm</i> = <q>{{.C.WM}}</q>,</span></div>
+      <div><span>})</span></div>
+      <div></div>
+      <div><span><b>function</b> {{.C.Handle}}.<i>describe</i>()</span></div>
+      <div class="in"><span><i>print</i>(<q>{{inline .C.Intro}}</q>)</span></div>
+      <div class="in"><span><i>print</i>(<q>{{inline .C.Work}}</q>)</span></div>
+      {{- range .C.About}}
+      <div class="in"><span><i>print</i>(<q>{{inline .}}</q>)</span></div>
+      {{- end}}
+      <div><span><b>end</b></span></div>
+      <div></div>
+      <div><span>{{.C.Handle}}.<i>interests</i> = {</span></div>
+      {{- range .C.Interests}}
+      <div class="in"><span><q>{{.}}</q>,</span></div>
+      {{- end}}
+      <div><span>}</span></div>
+      <div><span>{{.C.Handle}}.<i>languages</i> = { {{range $i, $l := .C.Languages}}{{if $i}}, {{end}}<q>{{$l}}</q>{{end}} }</span></div>
+      <div></div>
+      <div><span>{{.C.Handle}}.<i>facts</i> = {</span></div>
+      {{- range .C.Facts}}
+      <div class="in"><span><q>{{inline .}}</q>,</span></div>
+      {{- end}}
+      <div><span>}</span></div>
+      <div></div>
+      <div><span>{{.C.Handle}}.<i>off_hours</i> = {</span></div>
+      {{- range .C.Hobbies}}
+      <div class="in"><span><q>{{.}}</q>,</span></div>
+      {{- end}}
+      <div><span>}</span></div>
+      <div></div>
+      {{- range .C.Links}}
+      <div><span>{{$.C.Handle}}.<i>open</i>(<q><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a></q>, <q>{{.Label}}</q>)</span></div>
+      {{- with .Note}}
+      <div class="in"><span class="warn">▲ {{.}}</span></div>
+      {{- end}}
+      {{- end}}
+      <div></div>
+      <div><span><b>return</b> {{.C.Handle}}</span></div>
+    </main>
+  </div>
+
+  <footer>
+    <div class="status" aria-hidden="true"><span class="mode">INSERT</span><span>main</span><span class="warn">▲ 1</span><span class="fill"></span><span class="dim">utf-8</span><span>lua</span><span class="pos">5:12</span></div>
+    <div class="cmd">:<a href="/{{.Next}}/" data-shuffle>colorscheme another-theme</a><i aria-hidden="true"></i></div>
+  </footer>
+</div>
+</body>
+</html>
