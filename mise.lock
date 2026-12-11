@@ -12,9 +12,9 @@ checksum = "sha256:7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24
 url = "https://dl.google.com/go/go1.27.4.linux-amd64.tar.gz"
 
 [[tools."go:golang.org/x/tools/gopls"]]
-version = "0.24.0"
+version = "0.25.0"
 backend = "go:golang.org/x/tools/gopls"
-specifiers = ["0.24.0"]
+specifiers = ["v0.25.0"]
 
 [[tools.golangci-lint]]
 version = "2.15.0"
