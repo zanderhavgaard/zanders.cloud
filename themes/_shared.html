@@ -35,14 +35,14 @@
 </head>
 {{- end}}
 
-{{/* The theme banner, the same in every theme: first in the page, but shown at the bottom of the
+{{/* The theme banner, the top bar of the gallery's cloud console but at the other end, and the same in every theme: first in the page, but shown at the bottom of the
 window. It links to the gallery, and to the front page,
 which picks a random theme other than this one. The noscript part is for when there's no JavaScript to do that. */}}
 {{define "top" -}}
 <nav id="theme-banner" aria-label="Themes">
-  <span>This theme is {{.Theme}}</span>
-  <a class="curl" href="/index.txt">curl -L zanders.cloud/index.txt</a>
   <a class="all" href="/themes/">See all {{len .Themes}} themes</a>
+  <span><b>{{.Service.Name}}</b> <i>{{.Theme}}</i> <small>{{.Service.About}}</small></span>
+  <a class="curl" href="/index.txt">curl -L zanders.cloud/index.txt</a>
   <a class="another" href="/">Show me another</a>
 </nav>
 {{- if .IsIndex}}

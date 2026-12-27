@@ -1,6 +1,7 @@
-{{/* /themes/: every theme side by side, to pick one from. The previews are the real pages, shrunk,
-so they never go out of date. The sandbox keeps their scripts from running (allow-same-origin is
-for their fonts), which also stops them from each claiming to be the theme seen last. */}}
+{{/* /themes/: every theme, to pick one from, as the console of a cloud provider with too many services. Their
+names are in _gallery.yaml. The previews are the real pages, shrunk, so they never go out of date. The sandbox
+keeps their scripts from running (allow-same-origin is for their fonts), which also stops them from each claiming
+to be the theme seen last. With a mouse and room for it, gallery.js adds a big one of whatever it points at. */}}
 <!doctype html>
 <html lang="en">
 <head>
@@ -10,46 +11,123 @@ for their fonts), which also stops them from each claiming to be the theme seen 
   <meta name="description" content="Every theme of {{.C.Name}}'s website, side by side.">
   <link rel="canonical" href="https://zanders.cloud/themes/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/onedark.css">
   <link rel="stylesheet" href="/gallery.css">
+  <script>
+    // Before anything is drawn, so that a dark console doesn't start with a white flash.
+    (function (root) {
+      root.className = "js";
+      var mode;
+      try { mode = localStorage.getItem("zc-mode"); } catch (e) {}
+      root.dataset.mode = mode || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })(document.documentElement);
+  </script>
+  <script src="/gallery.js" defer></script>
 </head>
 <body>
 <header>
-  <div>
-    <h1>Pick a theme</h1>
-    <p>The same page about {{.C.Handle}}, {{len .Themes}} ways.</p>
-  </div>
-  <a class="random" href="/">Pick one for me</a>
+  <a class="brand" href="/themes/"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M11 26 A9 9 0 0 1 10 8 A11 11 0 0 1 31 10 A8 8 0 0 1 31 26 Z" fill="#ff9900"/></svg>zanders.cloud</a>
+  <form id="find" role="search" hidden>
+    <input id="search" type="search" aria-label="Search services" placeholder="Search services, features and regrets" autocomplete="off" spellcheck="false">
+    <kbd aria-hidden="true">/</kbd>
+  </form>
+  <details class="menu">
+    <summary aria-label="Alerts, 1 open issue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 a6 6 0 0 0 -6 6 v5 l-2 3 h16 l-2 -3 V9 a6 6 0 0 0 -6 -6 Z M10 19 h4 a2 2 0 0 1 -4 0 Z" fill="currentColor"/></svg><b aria-hidden="true">1</b></summary>
+    <div>
+      <p class="menu-title">Service health</p>
+      <p><b class="bad">Open issue</b> us-beast-1 is degraded. It has been since 2011.</p>
+      <p><b class="good">All clear</b> The status page says everything is fine. It's hosted in us-beast-1.</p>
+    </div>
+  </details>
+  <details class="menu">
+    <summary>cph-homelab-1</summary>
+    <div>
+      <p class="menu-title">Regions</p>
+      <ul>
+        <li><b>cph-homelab-1</b> The cupboard <em>You are here</em></li>
+        <li><b>cph-homelab-2</b> Under the desk <em>The cat is on it</em></li>
+        <li><b>us-beast-1</b> Somewhere in Virginia <em>Down</em></li>
+        <li><b>moon-south-1</b> High latency, great view <em>Talk to sales</em></li>
+      </ul>
+    </div>
+  </details>
+  <button id="mode" type="button" aria-label="Dark mode" title="Dark mode" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5 A8.5 8.5 0 0 1 9.5 4 A8.5 8.5 0 1 0 20 14.5 Z" fill="currentColor"/><g class="sun"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2 v3 M12 19 v3 M2 12 h3 M19 12 h3 M4.9 4.9 l2.1 2.1 M17 17 l2.1 2.1 M4.9 19.1 l2.1 -2.1 M17 7 l2.1 -2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g></svg></button>
+  <p class="account">{{.C.Handle}} @ {{.C.Host}}</p>
 </header>
+<nav id="pins" aria-label="Favourites" hidden><p>Favourites</p><ul></ul></nav>
+
 <main>
-  <section class="plain">
-    <h2>Or skip the browser</h2>
-    <p><code id="curl">curl -L zanders.cloud/index.txt</code></p>
-    <button id="copy" type="button" hidden>Copy</button>
-    <a href="/index.txt">Read it here</a>
-  </section>
-  <ul>
-    {{- range .Themes}}
-    <li>
-      <div class="preview" aria-hidden="true"><iframe src="/{{.}}/" loading="lazy" scrolling="no" tabindex="-1" sandbox="allow-same-origin" inert></iframe></div>
-      <a href="/{{.}}/">{{.}}</a>
-    </li>
-    {{- end}}
-  </ul>
+  <div class="title">
+    <div>
+      <h1>Pick a theme</h1>
+      <p>{{len .Themes}} fully managed services, all of them the same page about {{.C.Handle}}.</p>
+    </div>
+    <a class="random" href="/">Launch one at random</a>
+  </div>
+  <section id="recent" hidden><h2>Recently visited</h2><ul></ul></section>
+
+  <div class="console">
+    <nav class="categories" aria-label="Categories">
+      <h2>Categories</h2>
+      <ul>
+        {{- range .Catalog}}
+        <li><a href="#{{kebab .Name}}">{{.Name}}</a></li>
+        {{- end}}
+      </ul>
+    </nav>
+
+    <div class="services">
+      <p id="found" role="status"></p>
+      {{- range .Catalog}}
+      <section id="{{kebab .Name}}">
+        <h2>{{.Name}}</h2>
+        <ul>
+          {{- range .Services}}
+          <li data-theme="{{.Theme}}" data-words="{{.Words}}">
+            <div class="preview" aria-hidden="true"><iframe src="/{{.Theme}}/" loading="lazy" scrolling="no" tabindex="-1" sandbox="allow-same-origin" inert></iframe></div>
+            <div class="what">
+              <h3><a href="/{{.Theme}}/">{{.Name}}</a>{{with .Tag}} <span class="tag">{{.}}</span>{{end}}</h3>
+              <p class="theme">{{.Theme}}</p>
+              <p class="about">{{.About}}</p>
+            </div>
+          </li>
+          {{- end}}
+        </ul>
+      </section>
+      {{- end}}
+    </div>
+
+    <aside>
+      <section id="look" aria-hidden="true">
+        <div class="preview"></div>
+        <h2></h2>
+        <dl>
+          <div><dt>Theme</dt><dd class="theme"></dd></div>
+          <div><dt>Resource name</dt><dd class="zrn"></dd></div>
+          <div><dt>Status</dt><dd class="good">Available, probably</dd></div>
+        </dl>
+      </section>
+      <section class="cost">
+        <h2>Cost and usage</h2>
+        <dl>
+          <div><dt>Current month</dt><dd>$0.00</dd></div>
+          <div><dt>Forecast</dt><dd class="bad">$48,211.07</dd></div>
+        </dl>
+        <table>
+          <tr><th scope="row">NAT gateway you don't remember creating</th><td>$46,980.12</td></tr>
+          <tr class="night"><th scope="row">Dark mode, billed per dark pixel after the free trial</th><td>$0.00</td></tr>
+          <tr><th scope="row">Extra noodles</th><td>$1,230.95</td></tr>
+        </table>
+        <button id="nat" type="button" hidden>Delete the gateway</button>
+        <p id="nope" role="status"></p>
+      </section>
+      <section class="plain">
+        <h2>Or skip the console</h2>
+        <p><code id="curl">curl -L zanders.cloud/index.txt</code></p>
+        <button id="copy" type="button" hidden>Copy</button>
+        <a href="/index.txt">Read it here</a>
+      </section>
+    </aside>
+  </div>
 </main>
-<script>
-  // Copying needs JavaScript, and a browser that allows it.
-  (function () {
-    var button = document.getElementById("copy");
-    if (!navigator.clipboard) return;
-    button.hidden = false;
-    button.addEventListener("click", function () {
-      navigator.clipboard.writeText(document.getElementById("curl").textContent).then(
-        function () { button.textContent = "Copied"; },
-        function () { button.textContent = "Couldn't copy"; });
-      setTimeout(function () { button.textContent = "Copy"; }, 2000);
-    });
-  })();
-</script>
 </body>
 </html>

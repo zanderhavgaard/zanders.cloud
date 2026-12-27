@@ -1,0 +1,108 @@
+/* Tofu: a planet that is a cube of tofu, and the plan to terraform it. The code panels are One Dark (static/onedark.css).
+   Without JavaScript, as in the gallery's previews, the planet is shown finished. */
+
+@font-face { font-family: "Rubik"; font-weight: 300 900; font-display: swap; src: url(/fonts/rubik-var.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(/fonts/jetbrains-mono-var.woff2) format("woff2"); }
+
+:root { --bean: #cfe3bd; --yellow: #ffd91a; --ink: #1d1a12; --tofu: #fffdf4; --space: #1c1440; --side: max(24px, calc(50% - 620px)); }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bean); color: var(--ink); font: 400 19px/1.5 Rubik, system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h2 { font-size: clamp(32px, 4vw, 50px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+section { padding: 72px var(--side); }
+
+/* You, and the planet. */
+.hero { display: grid; background: var(--space); color: #ffffff; }
+.hero :focus-visible { outline-color: #ffffff; }
+.who { padding: clamp(32px, 5vw, 72px) 24px 48px; }
+.hail { font-size: 24px; font-weight: 500; }
+h1 { margin: 8px 0 24px; font-size: clamp(50px, 6.6vw, 92px); font-weight: 900; line-height: 0.92; letter-spacing: -0.035em; }
+.who p + p { margin-top: 14px; }
+.lead { font-size: 23px; font-weight: 500; line-height: 1.35; }
+.space { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 20px 28px; }
+#planet { display: block; width: min(100%, 640px); height: auto; }
+.run { width: min(100%, 560px); padding: 16px 20px; border-radius: 8px; background: var(--od-bg); color: var(--od-text); font: 400 16px/1.5 "JetBrains Mono", ui-monospace, monospace; }
+#log { min-height: 3em; }
+#ask { display: flex; gap: 12px; margin-top: 10px; }
+#ask[hidden] { display: none; }
+#ask button { min-height: 44px; padding: 0 24px; border: 2px solid var(--yellow); border-radius: 6px; background: var(--yellow); color: var(--ink); font: 700 17px/1 "JetBrains Mono", ui-monospace, monospace; cursor: pointer; }
+#ask button:hover { background: #ffe975; }
+#ask #no { background: none; color: var(--yellow); }
+#ask #no:hover { background: #3a3f4b; }
+
+.asleep { display: none; }
+.cube { animation: float 6s ease-in-out infinite alternate; }
+@keyframes float { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
+.flow { animation: flow 1.2s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -38; } }
+.bare .asleep { display: inline; }
+.bare .awake { display: none; }
+.grass, .grown { transform-box: fill-box; transform-origin: 50% 80%; }
+.grass { transform-origin: 50% 0; }
+.born { transition: transform 0.6s cubic-bezier(0.3, 1.7, 0.5, 1), opacity 0.25s; }
+.bare .grass:not(.born), .bare .grown:not(.born) { transform: scale(0.1); opacity: 0; }
+
+/* The plan and the variables. */
+.plan { display: grid; gap: 28px; align-items: start; }
+.code { padding: clamp(22px, 3vw, 38px); border-radius: 12px; background: var(--od-bg); color: var(--od-text); font: 400 17px/1.5 "JetBrains Mono", ui-monospace, monospace; }
+.code h2 { font-family: Rubik, system-ui, sans-serif; color: #ffffff; }
+.code i, .hint { color: var(--od-dim); font-style: normal; overflow-wrap: anywhere; }
+.plan ol { margin-top: 24px; display: grid; gap: 22px; }
+.plan li { position: relative; padding-left: 34px; }
+.plan h3::before { content: "+"; position: absolute; left: 0; }
+.plan li.done h3::before { content: "✓"; }
+.plan h3 { color: var(--od-green); font-size: 21px; font-weight: 700; line-height: 1.5; }
+.vars h2 { font-size: clamp(26px, 2.6vw, 34px); }
+.vars dl { margin: 16px 0; }
+.vars dl div { display: grid; grid-template-columns: 9ch 2ch minmax(0, 1fr); padding: 3px 0; }
+.vars dl div::before { content: "="; order: 1; color: var(--od-text); }
+.vars dt { color: var(--od-red); }
+.vars dd { order: 2; color: var(--od-green); overflow-wrap: anywhere; }
+.vars dd::before, .vars dd::after { content: '"'; }
+
+/* Languages, by firmness. */
+.shelf { padding-top: 0; }
+.shelf ul { margin-top: 28px; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+.shelf li { padding: 0 26px 26px; border: 4px solid var(--ink); border-radius: 18px; background: linear-gradient(#2f7d3a 0 62px, var(--tofu) 62px); }
+.grade { height: 62px; color: #ffffff; font-size: 22px; font-weight: 700; line-height: 62px; }
+.shelf h3 { margin: 18px 0 6px; font-size: 42px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+
+/* The marinade. */
+.soy { display: grid; gap: 56px 72px; background: #4c220e; color: #fff1d6; }
+.soy h2 + p { margin-top: 14px; }
+.soy ul { margin-top: 20px; }
+.soy li { padding: 11px 0; border-top: 2px solid #8a5230; font-size: 21px; line-height: 1.4; }
+.soy em, .fork { color: var(--yellow); font-style: normal; font-weight: 500; }
+.soy em { white-space: nowrap; }
+.fork { margin-top: 18px; padding-top: 18px; border-top: 2px solid #8a5230; }
+.soy .known { display: grid; gap: 18px; }
+.soy .known li { padding: 20px 24px; border: 0; border-radius: 12px; background: var(--tofu); color: var(--ink); }
+
+/* Contacts, and the end of the planet. */
+.remote h2 + p { margin-top: 14px; }
+.remote ul { margin-top: 26px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.remote li { padding: 20px 22px; border-radius: 12px; background: var(--tofu); overflow-wrap: anywhere; }
+.remote li a { display: block; font-size: 25px; font-weight: 800; }
+.end { padding-top: 0; text-align: center; }
+#destroy { display: inline-block; font-size: clamp(32px, 4vw, 46px); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
+#destroy svg { display: block; width: min(420px, 84vw); margin: 0 auto 12px; overflow: visible; }
+.bite { transition: transform 0.8s cubic-bezier(0.6, -0.3, 0.9, 0.6); }
+.eaten .bite { transform: translate(60vw, -900px) rotate(20deg); }
+.end p { max-width: 34em; margin: 16px auto 0; }
+
+@media (min-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); min-height: min(880px, calc(100vh - var(--banner-h))); }
+  .who { align-self: center; padding-left: var(--side); padding-right: 48px; }
+  .plan { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  .soy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 600px) { section { padding-top: 52px; padding-bottom: 52px; } .shelf, .end { padding-top: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .cube, .flow { animation: none; }
+  .born, .bite { transition: none; }
+}

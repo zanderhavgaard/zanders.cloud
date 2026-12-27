@@ -125,6 +125,8 @@ func TestEveryThemeShowsAllContent(t *testing.T) {
 	})
 }
 
+var bannerName = regexp.MustCompile(`<span><b>([^<]+)</b> <i>`)
+
 func TestIndexAndShuffle(t *testing.T) {
 	s, _ := buildReal(t)
 	themes, _ := s.themes()
@@ -152,6 +154,9 @@ func TestIndexAndShuffle(t *testing.T) {
 		if !strings.Contains(page, `<nav id="theme-banner"`) || !strings.Contains(page, `href="/">Show me another</a>`) || !strings.Contains(page, `href="/themes/"`) {
 			t.Errorf("%s: should start with the theme banner, linking to the gallery and the front page", theme)
 		}
+		if m := bannerName.FindStringSubmatch(page); m == nil || !strings.Contains(gallery, `<a href="/`+theme+`/">`+m[1]+`</a>`) {
+			t.Errorf("%s: the banner should call it what the gallery does", theme)
+		}
 		if !strings.Contains(gallery, `<iframe src="/`+theme+`/"`) || !strings.Contains(gallery, `<a href="/`+theme+`/">`) {
 			t.Errorf("%s: should have a preview and a link in the gallery", theme)
 		}
@@ -163,7 +168,7 @@ func TestIndexAndShuffle(t *testing.T) {
 			t.Errorf("%s: %v", theme, err)
 		}
 	}
-	for _, name := range []string{"404.html", "banner.css", "gallery.css", "onedark.css"} {
+	for _, name := range []string{"404.html", "banner.css", "gallery.css", "gallery.js", "onedark.css"} {
 		if _, err := os.Stat(filepath.Join(s.outDir, name)); err != nil {
 			t.Error(err)
 		}
@@ -188,6 +193,33 @@ func TestServeFile(t *testing.T) {
 		}
 		if is404 := strings.Contains(w.Body.String(), "no one can hear you 404"); is404 != (want == http.StatusNotFound) {
 			t.Errorf("%s: has the 404 page: %v", path, is404)
+		}
+	}
+}
+
+func TestLoadCatalog(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "catalog.yaml")
+	load := func(src string) ([]category, error) {
+		if err := os.WriteFile(file, []byte(src), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return loadCatalog(file, []string{"man", "new-one"})
+	}
+	got, err := load("- category: Docs\n  services:\n    - { theme: man, name: Docs, about: Read them. }\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 2 || got[0].Name != "Recently launched" || len(got[0].Services) != 1 || got[0].Services[0].Theme != "new-one" {
+		t.Errorf("a theme that isn't listed should be under Recently launched, got %+v", got)
+	}
+	for name, src := range map[string]string{
+		"no such theme": "- category: Docs\n  services:\n    - { theme: gone, name: Gone, about: Gone. }\n",
+		"listed twice":  "- category: Docs\n  services:\n    - { theme: man, name: A, about: A. }\n    - { theme: man, name: B, about: B. }\n",
+		"no about":      "- category: Docs\n  services:\n    - { theme: man, name: A }\n",
+		"unknown key":   "- category: Docs\n  services:\n    - { theme: man, name: A, about: A., nmae: A }\n",
+	} {
+		if _, err := load(src); err == nil {
+			t.Errorf("%s: want an error", name)
 		}
 	}
 }

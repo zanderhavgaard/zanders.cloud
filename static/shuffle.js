@@ -1,12 +1,15 @@
 // The "change theme" link on every page. Without JavaScript it goes to the next theme in turn
 // (its href); with it, to a random one other than this. Also remembers this theme, so the
-// front page's random pick can avoid showing it again straight away.
+// front page's random pick can avoid showing it again straight away, and the last few themes, for
+// "Recently visited" in the gallery. None of it leaves the browser.
 (function () {
   var root = document.documentElement;
   var themes = (root.dataset.themes || "").split(" ").filter(Boolean);
   var current = root.dataset.theme;
   try {
     localStorage.setItem("zc-theme", current);
+    var visits = (localStorage.getItem("zc-visits") || "").split(" ").filter(function (t) { return t && t !== current; });
+    localStorage.setItem("zc-visits", [current].concat(visits).slice(0, 5).join(" "));
   } catch (e) {}
 
   document.addEventListener("click", function (e) {

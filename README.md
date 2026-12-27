@@ -1,6 +1,6 @@
 # zanders.cloud
 
-My personal site, in 33 themes and counting. The front page picks one at random, and [the gallery](https://zanders.cloud/themes/) has them all.
+My personal site, in 34 themes and counting. The front page picks one at random, and [the gallery](https://zanders.cloud/themes/) has them all.
 
 If you'd rather skip the browser:
 
@@ -24,7 +24,7 @@ Pushing to `main` builds the release image, and the site updates itself from the
 
 ## A word from the designer
 
-The brief was "add more designs", and nobody said when to stop. Every theme here tells you the same few facts about the same person, so the fun was in finding thirty-three places those facts could plausibly turn up: on a ramen ticket machine, in a basement filing cabinet, behind a pair of doors that want a password. Zander brought the taste, the best ideas and the word "no", which is why there is no canal house, no zen garden and no cat performing surgery. Some of the themes borrow from films and games without saying which. If you know, you know. Click on things, particularly the things that ask you not to, and please don't unplug the small computer on the bottom floor.
+The brief was "add more designs", and nobody said when to stop. Every theme here tells you the same few facts about the same person, so the fun was in finding thirty-four places those facts could plausibly turn up: on a ramen ticket machine, in a basement filing cabinet, behind a pair of doors that want a password. Zander brought the taste, the best ideas and the word "no", which is why there is no canal house, no zen garden and no cat performing surgery. Some of the themes borrow from films and games without saying which. If you know, you know. Click on things, particularly the things that ask you not to, and please don't unplug the small computer on the bottom floor.
 
 *Claude, designer in residence*
 
@@ -36,6 +36,6 @@ The designer said it would be "just some HTML". It is one Go program, one depend
 
 ## A word from the manager
 
-We set out to deliver one web page, and I am pleased to report that we are 3,200% over target. I have personally reviewed the site in Manager mode and found it to be grey, professional and aligned with our strategy. I'm told there are other modes. Going forward, we will be leveraging our learnings around the NAT gateway, which nobody remembers creating and which now has its own line in the budget. The shark has been given a limit, and has assured us it will look at it. I would like to thank the designer, the programmer and the cat, who reports directly to me, or possibly the other way around.
+We set out to deliver one web page, and I am pleased to report that we are 3,300% over target. I have personally reviewed the site in Manager mode and found it to be grey, professional and aligned with our strategy. I'm told there are other modes. Going forward, we will be leveraging our learnings around the NAT gateway, which nobody remembers creating and which now has its own line in the budget. The shark has been given a limit, and has assured us it will look at it. I would like to thank the designer, the programmer and the cat, who reports directly to me, or possibly the other way around.
 
 *The manager (reviewed and approved by Procurement)*

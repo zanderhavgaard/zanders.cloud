@@ -1,0 +1,68 @@
+# What the gallery at /themes/ calls each theme. It's dressed up as a cloud provider's console, so every
+# theme is a service with a grand name. One that isn't listed here still shows up, under "Recently launched".
+#
+# words are extra things the search finds it by; tag is an optional badge.
+
+- category: Compute
+  services:
+    - { theme: terminal, name: Elastic Command Line, about: A fully managed prompt. You manage the typing., words: shell bash zsh prompt cli }
+    - { theme: tiling, name: Auto Tiling Groups, about: Adds windows until you can't read any of them., words: window manager i3 sway hyprland desktop }
+    - { theme: bootlog, name: Cold Start, about: "Serverless, apart from the server you're watching boot.", words: systemd linux arch login }
+    - { theme: bios, name: Bare Metal Settings, about: "Press F10 to save, then wonder what you changed.", words: setup firmware blue, tag: End of life }
+    - { theme: cheap-clouds, name: Reserved Instances, about: "CHEAP!!! Sign here. No credit check.", words: lease car dealer comic sans nineties geocities loud cat music, tag: New }
+    - { theme: exhaust-port, name: Moon-Sized Compute, about: "That's no moon. That's the monthly bill.", words: space station film sci-fi incident post-mortem port firewall droid hologram, tag: New }
+
+- category: Containers
+  services:
+    - { theme: kubectl, name: Unmanaged Kubernetes, about: You get the command. The rest is up to you., words: k8s pods yaml cli }
+    - { theme: cluster, name: Pod Herding Service, about: Watch things restart in real time., words: k8s kubernetes k9s pods }
+    - { theme: gitops, name: Continuous Reconciliation, about: "Puts it back the way it was. Yes, even that.", words: k8s kubernetes argo cd sync deploy }
+    - { theme: container-ship, name: Literal Container Service, about: Allow four to six weeks for deployment., words: docker sea boat harbour kubernetes }
+    - { theme: bigger-cluster, name: Predatory Autoscaler, about: "Adds a node, and the shark grows. Repeat.", words: shark film boat sea kubernetes limits memory, tag: New }
+
+- category: Developer tools
+  services:
+    - { theme: buffer, name: Modal Editor Enterprise, about: Exit sold separately., words: vim neovim nvim lua editor }
+    - { theme: gitlog, name: Commit Regret Explorer, about: "Every fix, followed by the fix for the fix.", words: git history }
+    - { theme: pull-request, name: Approval Workflows, about: "Two reviewers, forty comments, one line changed.", words: git review pr diff }
+    - { theme: man, name: Documentation, about: "It's all in here. You could have looked.", words: manual page rtfm help }
+    - { theme: news, name: Opinion Streams, about: Real-time ingestion of people who'd have built it differently., words: hacker orange comments }
+
+- category: Networking and monitoring
+  services:
+    - { theme: packet-capture, name: Blame Discovery, about: Proves that it was DNS., words: dns wireshark network hex }
+    - { theme: rfc, name: Standards on Demand, about: "Interoperability, in theory.", words: dns protocol spec paper coffee }
+    - { theme: dashboard, name: Forty Panels, about: One of them matters. It's the red one., words: dns grafana graphs metrics alerts }
+
+- category: Machine learning
+  services:
+    - { theme: agent, name: Managed Intern, about: Reads one file and is very confident about it., words: ai llm coding cli, tag: Preview }
+    - { theme: enhance, name: Infinite Zoom, about: Adds detail that was never in the photo., words: film noir unicorn rain photo sci-fi }
+    - { theme: pod-bay, name: Conversational Door Control, about: Understands you perfectly. Declines., words: film space red eye ai sci-fi }
+
+- category: Storage
+  services:
+    - { theme: bonsai, name: Simple Tree Storage, about: "Small objects, pruned by hand.", words: ascii garden japan plant }
+    - { theme: stickers, name: Lid Object Store, about: "Write once, peel never.", words: laptop desk }
+    - { theme: basement, name: Basement Deep Archive, about: Retrieval requires a flashlight and an open mind., words: ufo alien kubernetes office film tv }
+
+- category: Security and identity
+  services:
+    - { theme: cyberdeck, name: "Access Management, Eventually", about: The password was admin. It's always admin., words: hacking netrun red cyberpunk sci-fi }
+    - { theme: there-and-back, name: Ring Lifecycle Manager, about: "Provision, carry and delete exactly one ring.", words: map quest journey fantasy film }
+
+- category: Food and beverage
+  services:
+    - { theme: ramen, name: Elastic Noodle Service, about: Fully managed broth. Scales with your appetite., words: japan food ticket machine }
+    - { theme: tofu, name: Planet as Code, about: Terraforms a cube of tofu. Comes with a fork., words: terraform opentofu hcl iac infrastructure plan apply space, tag: New }
+    - { theme: diner, name: Pie Pipeline, about: Eleven nines of cherry. Coffee included., words: coffee food tv curtain }
+
+- category: Entertainment
+  services:
+    - { theme: game-night, name: Elastic Dice, about: "Highly available randomness, mostly ones.", words: dnd d20 dungeon character sheet cat }
+    - { theme: listening-room, name: Cold Vinyl Archive, about: "Retrieval takes 22 minutes, then you flip it.", words: music records hifi turntable speakers }
+
+- category: Deep space
+  services:
+    - { theme: bridge, name: Ground Station Without the Ground, about: Low latency. Long distances., words: spaceship console amber sci-fi }
+    - { theme: mother, name: Crew Management, about: Some answers require a higher clearance., words: spaceship cat nostromo film sci-fi }

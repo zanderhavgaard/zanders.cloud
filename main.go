@@ -143,6 +143,7 @@ type page struct {
 	Theme   string   // this theme's name, which is also its folder and URL
 	Themes  []string // every theme, sorted
 	Next    string   // the theme after this one, for the shuffle link without JavaScript
+	Service service  // what the gallery calls this theme
 	IsIndex bool     // rendering / rather than /<theme>/
 }
 
@@ -153,6 +154,7 @@ const (
 	sharedFile  = "_shared.html"
 	plainFile   = "_plain.txt"
 	galleryFile = "_gallery.html"
+	catalogFile = "_gallery.yaml"
 )
 
 func (s site) build() error {
@@ -172,6 +174,17 @@ func (s site) build() error {
 		return fmt.Errorf("default theme %q is not one of %v", s.defaultTheme, themes)
 	}
 
+	catalog, err := loadCatalog(filepath.Join(s.themesDir, catalogFile), themes)
+	if err != nil {
+		return err
+	}
+	services := map[string]service{}
+	for _, c := range catalog {
+		for _, v := range c.Services {
+			services[v.Theme] = v
+		}
+	}
+
 	if err := os.RemoveAll(s.outDir); err != nil {
 		return err
 	}
@@ -186,7 +199,7 @@ func (s site) build() error {
 		if err != nil {
 			return err
 		}
-		p := page{C: c, Theme: theme, Themes: themes, Next: themes[(i+1)%len(themes)]}
+		p := page{C: c, Theme: theme, Themes: themes, Next: themes[(i+1)%len(themes)], Service: services[theme]}
 		if err := render(tmpl, "page.html", p, filepath.Join(s.outDir, theme, "index.html")); err != nil {
 			return fmt.Errorf("theme %s: %w", theme, err)
 		}
@@ -212,7 +225,7 @@ func (s site) build() error {
 	if err != nil {
 		return err
 	}
-	if err := render(gallery, galleryFile, page{C: c, Themes: themes}, filepath.Join(s.outDir, "themes", "index.html")); err != nil {
+	if err := render(gallery, galleryFile, galleryPage{page{C: c, Themes: themes}, catalog}, filepath.Join(s.outDir, "themes", "index.html")); err != nil {
 		return fmt.Errorf("gallery: %w", err)
 	}
 
@@ -248,7 +261,7 @@ func (s site) themes() ([]string, error) {
 	return themes, nil // ReadDir sorts by name
 }
 
-func render(tmpl *template.Template, name string, p page, dst string) error {
+func render(tmpl *template.Template, name string, p any, dst string) error {
 	var out bytes.Buffer
 	if err := tmpl.ExecuteTemplate(&out, name, p); err != nil {
 		return err
@@ -304,6 +317,65 @@ func writeNew(dst string, b []byte) error {
 	}
 	_, err = f.Write(b)
 	return errors.Join(err, f.Close())
+}
+
+// The gallery's catalogue, _gallery.yaml: a service name and a category for each theme.
+
+type galleryPage struct {
+	page
+	Catalog []category
+}
+
+type category struct {
+	Name     string    `yaml:"category"`
+	Services []service `yaml:"services"`
+}
+
+type service struct {
+	Theme string `yaml:"theme"`
+	Name  string `yaml:"name"`
+	About string `yaml:"about"`
+	Words string `yaml:"words"` // for the search, not shown
+	Tag   string `yaml:"tag"`   // optional
+}
+
+// loadCatalog reads the catalogue and puts any theme it doesn't mention first, in a category of its
+// own, so that a new theme is in the gallery from the start.
+func loadCatalog(file string, themes []string) ([]category, error) {
+	src, err := os.ReadFile(file)
+	if err != nil {
+		return nil, err
+	}
+	var catalog []category
+	dec := yaml.NewDecoder(bytes.NewReader(src))
+	dec.KnownFields(true)
+	if err := dec.Decode(&catalog); err != nil {
+		return nil, fmt.Errorf("%s: %w", file, err)
+	}
+	listed := map[string]bool{}
+	for _, c := range catalog {
+		for _, v := range c.Services {
+			switch {
+			case !slices.Contains(themes, v.Theme):
+				return nil, fmt.Errorf("%s: there is no theme %q", file, v.Theme)
+			case listed[v.Theme]:
+				return nil, fmt.Errorf("%s: %s is listed twice", file, v.Theme)
+			case v.Name == "" || v.About == "":
+				return nil, fmt.Errorf("%s: %s needs a name and an about", file, v.Theme)
+			}
+			listed[v.Theme] = true
+		}
+	}
+	launched := category{Name: "Recently launched"}
+	for _, t := range themes {
+		if !listed[t] {
+			launched.Services = append(launched.Services, service{Theme: t, Name: t, About: "So new that marketing hasn't named it yet.", Tag: "New"})
+		}
+	}
+	if len(launched.Services) > 0 {
+		catalog = append([]category{launched}, catalog...)
+	}
+	return catalog, nil
 }
 
 // serve rebuilds the whole site before answering each request, so an edit shows on the next

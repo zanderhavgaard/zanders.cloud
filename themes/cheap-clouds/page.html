@@ -1,0 +1,162 @@
+{{/* A leasing site for clouds, in the grand tradition of websites that never met a designer and are better for it.
+Nothing here flashes fast, and "Manager mode" (cheap-clouds.js) turns all of it off. */}}
+{{define "deal"}}
+{{- if contains . "Kubernetes"}}<svg viewBox="0 0 214 116" aria-hidden="true"><path d="M8 92 H148 V40 a6 6 0 0 0 -6 -6 H14 a6 6 0 0 0 -6 6 Z" fill="#326ce5"/><path d="M152 92 V46 h30 l22 24 v22 Z" fill="#e00000"/><path d="M160 54 h20 l12 15 h-32 Z" fill="#bff3ff"/><path d="M64 60 h30 v20 H64 Z" fill="#fff" stroke="#111" stroke-width="2"/><path d="M64 60 l15 11 15 -11" fill="none" stroke="#111" stroke-width="2"/><circle cx="34" cy="98" r="14" fill="#111"/><path d="M34 98 L34.0 79.0 M34 98 L48.9 86.2 M34 98 L52.5 102.2 M34 98 L42.2 115.1 M34 98 L25.8 115.1 M34 98 L15.5 102.2 M34 98 L19.1 86.2 " stroke="#326ce5" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="98" r="10" fill="none" stroke="#326ce5" stroke-width="4"/><circle cx="72" cy="98" r="14" fill="#111"/><path d="M72 98 L72.0 79.0 M72 98 L86.9 86.2 M72 98 L90.5 102.2 M72 98 L80.2 115.1 M72 98 L63.8 115.1 M72 98 L53.5 102.2 M72 98 L57.1 86.2 " stroke="#326ce5" stroke-width="4" stroke-linecap="round"/><circle cx="72" cy="98" r="10" fill="none" stroke="#326ce5" stroke-width="4"/><circle cx="118" cy="98" r="14" fill="#111"/><path d="M118 98 L118.0 79.0 M118 98 L132.9 86.2 M118 98 L136.5 102.2 M118 98 L126.2 115.1 M118 98 L109.8 115.1 M118 98 L99.5 102.2 M118 98 L103.1 86.2 " stroke="#326ce5" stroke-width="4" stroke-linecap="round"/><circle cx="118" cy="98" r="10" fill="none" stroke="#326ce5" stroke-width="4"/><circle cx="178" cy="98" r="14" fill="#111"/><path d="M178 98 L178.0 79.0 M178 98 L192.9 86.2 M178 98 L196.5 102.2 M178 98 L186.2 115.1 M178 98 L169.8 115.1 M178 98 L159.5 102.2 M178 98 L163.1 86.2 " stroke="#326ce5" stroke-width="4" stroke-linecap="round"/><circle cx="178" cy="98" r="10" fill="none" stroke="#326ce5" stroke-width="4"/></svg><p class="price">3 nodes <small>minimum!!</small></p><p>18 wheels! Moves <b>one small website</b>. Driver sold separately.</p>
+{{- else if contains . "Cloud"}}<svg viewBox="0 0 214 116" aria-hidden="true"><path d="M40 88 a26 26 0 0 1 2 -52 a38 38 0 0 1 72 -6 a30 30 0 0 1 48 26 a18 18 0 0 1 4 32 Z" fill="#fff" stroke="#111" stroke-width="4"/><path d="M70 56 h26 v-18 q-22 0 -26 18 Z M102 56 h30 q-6 -16 -30 -18 Z" fill="#38c6ff" stroke="#111" stroke-width="3"/><path d="M156 66 h12" stroke="#ff0" stroke-width="8"/><circle cx="66" cy="92" r="15" fill="#111"/><circle cx="66" cy="92" r="7" fill="#ddd"/><circle cx="138" cy="92" r="15" fill="#111"/><circle cx="138" cy="92" r="7" fill="#ddd"/></svg><p class="price">0 kr. <small>a month*</small></p><p>Unlimited mileage! *Leaving the car park costs extra.</p>
+{{- else if contains . "DevOps"}}<svg viewBox="0 0 214 116" aria-hidden="true"><path d="M6 90 V68 q4 -8 26 -10 L52 34 H98 V90 Z" fill="#e00000"/><path d="M204 90 V68 q-4 -8 -26 -10 L158 34 H98 V90 Z" fill="#00a000"/><path d="M58 42 h34 v18 H42 Z M152 42 h-48 v18 h64 Z" fill="#bff3ff"/><path d="M98 30 v62" stroke="#111" stroke-width="4" stroke-dasharray="6 5"/><path d="M4 72 h10 M206 72 h-10" stroke="#ff0" stroke-width="9"/><circle cx="44" cy="92" r="15" fill="#111"/><circle cx="44" cy="92" r="7" fill="#ddd"/><circle cx="98" cy="92" r="15" fill="#111"/><circle cx="98" cy="92" r="7" fill="#ddd"/><circle cx="164" cy="92" r="15" fill="#111"/><circle cx="164" cy="92" r="7" fill="#ddd"/></svg><p class="price">2 for 1!</p><p>Two steering wheels! Both drivers think they are in charge.</p>
+{{- else if contains . "CI"}}<svg viewBox="0 0 214 116" aria-hidden="true"><path d="M14 84 V56 q0 -14 14 -14 h40 q14 0 14 14 q0 14 14 14 h30 q14 0 14 -14 V44 q0 -14 14 -14 h38" fill="none" stroke="#111" stroke-width="30"/><path d="M14 84 V56 q0 -14 14 -14 h40 q14 0 14 14 q0 14 14 14 h30 q14 0 14 -14 V44 q0 -14 14 -14 h38" fill="none" stroke="#00c020" stroke-width="22"/><circle cx="184" cy="30" r="20" fill="#fff" stroke="#111" stroke-width="3"/><path d="M174 30 l8 8 14 -16" fill="none" stroke="#00a000" stroke-width="6"/><circle cx="30" cy="96" r="13" fill="#111"/><circle cx="30" cy="96" r="6" fill="#ddd"/><circle cx="78" cy="96" r="13" fill="#111"/><circle cx="78" cy="96" r="6" fill="#ddd"/><circle cx="130" cy="96" r="13" fill="#111"/><circle cx="130" cy="96" r="6" fill="#ddd"/></svg><p class="price">500 goes <small>FREE</small></p><p>Fails the MOT four times, then passes. We changed nothing!</p>
+{{- else if contains . "omelab"}}<svg viewBox="0 0 214 116" aria-hidden="true"><path d="M10 14 h20 l26 66 h118" fill="none" stroke="#777" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 36 H188 L172 74 H54 Z" fill="none" stroke="#777" stroke-width="5"/><path d="M60 4 h50 v62 H60 Z" fill="#222"/><path d="M116 22 h50 v44 h-50 Z" fill="#444"/><path d="M66 12 h38 v8 H66 Z M66 26 h38 v8 H66 Z M66 40 h38 v8 H66 Z M122 30 h38 v8 h-38 Z M122 44 h38 v8 h-38 Z" fill="#888"/><g fill="#3f3"><circle cx="98" cy="16" r="3"/><circle cx="98" cy="30" r="3"/><circle cx="154" cy="34" r="3"/></g><g fill="#f33"><circle cx="98" cy="44" r="3"/><circle cx="154" cy="48" r="3"/></g><path d="M64 36 v36 M92 36 v36 M122 36 v36 M150 36 v36 M48 55 h132" stroke="#999" stroke-width="3"/><circle cx="72" cy="98" r="10" fill="#111"/><circle cx="72" cy="98" r="4" fill="#ddd"/><circle cx="156" cy="98" r="10" fill="#111"/><circle cx="156" cy="98" r="4" fill="#ddd"/></svg><p class="price">1 owner <small>(careful)</small></p><p>Kept in a cupboard. Runs hot. Heating bill <b>included!</b></p>
+{{- else if contains . "Linux"}}<svg viewBox="0 0 214 116" aria-hidden="true"><ellipse cx="104" cy="34" rx="22" ry="30" fill="#111"/><ellipse cx="104" cy="44" rx="13" ry="20" fill="#fff"/><circle cx="97" cy="20" r="6" fill="#fff"/><circle cx="111" cy="20" r="6" fill="#fff"/><circle cx="98" cy="21" r="2.5" fill="#111"/><circle cx="110" cy="21" r="2.5" fill="#111"/><path d="M95 27 h18 l-9 9 Z" fill="#ffb000"/><path d="M22 90 L30 60 H186 L196 90 Z" fill="#c98a4a" stroke="#111" stroke-width="3"/><path d="M34 68 h40 M130 68 h46 M40 80 h30" stroke="#8a5520" stroke-width="3"/><path d="M128 60 l14 -20" stroke="#111" stroke-width="5"/><circle cx="144" cy="38" r="10" fill="none" stroke="#111" stroke-width="4"/><circle cx="54" cy="94" r="15" fill="#111"/><circle cx="54" cy="94" r="7" fill="#ddd"/><path d="M146 104 h34 v-14 h-34 Z" fill="#c33"/><path d="M146 97 h34" stroke="#fff" stroke-width="2"/></svg><p class="price">FREE!!!</p><p>Comes in a box. You build it. You will <b>tell everybody</b>.</p>
+{{- else}}<svg viewBox="0 0 214 116" aria-hidden="true"><path d="M40 88 a26 26 0 0 1 2 -52 a38 38 0 0 1 72 -6 a30 30 0 0 1 48 26 a18 18 0 0 1 4 32 Z" fill="#fff" stroke="#111" stroke-width="4"/><path d="M70 56 h26 v-18 q-22 0 -26 18 Z M102 56 h30 q-6 -16 -30 -18 Z" fill="#38c6ff" stroke="#111" stroke-width="3"/><path d="M156 66 h12" stroke="#ff0" stroke-width="8"/><circle cx="66" cy="92" r="15" fill="#111"/><circle cx="66" cy="92" r="7" fill="#ddd"/><circle cx="138" cy="92" r="15" fill="#111"/><circle cx="138" cy="92" r="7" fill="#ddd"/></svg><p class="price">CHEAP!</p><p>Nobody knows what it does. Selling fast!</p>
+{{- end}}{{end -}}
+{{define "drive"}}
+{{- if contains . "python"}}<b>AUTOMATIC!</b> No keys, no types, no brakes.
+{{- else if contains . "go"}}<b>MANUAL!</b> Stop and check for errors at every junction.
+{{- else if contains . "rust"}}<b>100% RUST!!</b> Won't start until your papers are in order.
+{{- else}}<b>RARE!</b> Parts hard to find.
+{{- end}}{{end -}}
+{{define "excuse"}}
+{{- if contains . "coffee"}}Do NOT disturb!!
+{{- else if contains . "dotfiles"}}Back in 5 minutes (since 2016)
+{{- else if contains . "keyboard"}}Can't hear phone. CLACK CLACK
+{{- else if contains . "DnD"}}Rolled a 2 on "answer phone"
+{{- else if contains . "yberpunk"}}The phone is now in the arm
+{{- else if contains . "inyl"}}Must flip record first
+{{- else}}Try again later!
+{{- end}}{{end -}}
+{{template "open" .}}
+<body>
+{{template "top" .}}
+<main>
+  <div class="ticker"><p>★ WELCOME ★ CHEAP CLOUDS ★ NO CREDIT CHECK ★ FREE CAT HAIR WITH EVERY POD ★ OPEN SUNDAYS (THE WEBSITE, NOT ZANDER) ★</p><p aria-hidden="true">★ WELCOME ★ CHEAP CLOUDS ★ NO CREDIT CHECK ★ FREE CAT HAIR WITH EVERY POD ★ OPEN SUNDAYS (THE WEBSITE, NOT ZANDER) ★</p></div>
+
+  <header>
+    <p class="hail">{{.C.Greeting}}</p>
+    <h1>{{.C.Name}}</h1>
+    <p class="strap">CHEAP CLOUDS! <span>LEASE A POD TODAY!!</span></p>
+    <svg class="truck" viewBox="0 0 520 170" aria-hidden="true"><g class="shake"><path d="M36 52 H330 q44 0 78 26 q-34 26 -78 26 H36 Z" fill="#f4f4f4" stroke="#111" stroke-width="4"/><path d="M330 52 q44 0 78 26 q-34 26 -78 26 Z" fill="#e00000" stroke="#111" stroke-width="4"/><path d="M36 52 L10 26 H62 L84 52 Z M36 104 L10 126 H62 L84 104 Z" fill="#e00000" stroke="#111" stroke-width="4"/><text x="196" y="88" text-anchor="middle">kubectl apply</text><path d="M20 118 H390 V134 H20 Z" fill="#3a5a20" stroke="#111" stroke-width="4"/><path d="M396 134 V72 h52 l44 34 v28 Z" fill="#4f7a2b" stroke="#111" stroke-width="4"/><path d="M412 82 h30 l26 22 h-56 Z" fill="#bff3ff" stroke="#111" stroke-width="3"/><g transform="translate(410 58) scale(.36)"><path d="M24 100 C14 60 22 44 34 40 L30 14 L52 28 H76 L98 14 L94 40 C106 46 114 62 104 100 Z" fill="#f08a24"/><path d="M30 14 L52 28 L36 36 Z M98 14 L76 28 L92 36 Z" fill="#c8620c"/><g class="lids"><ellipse cx="50" cy="50" rx="8" ry="9" fill="#d8ff3c"/><ellipse cx="78" cy="50" rx="8" ry="9" fill="#d8ff3c"/><path d="M50 42 v16 M78 42 v16" stroke="#111" stroke-width="4"/></g><path d="M59 62 h10 l-5 6 Z" fill="#ff5c8a"/><path d="M64 68 q-6 8 -13 3 M64 68 q6 8 13 3 M40 62 L16 58 M40 67 L18 70 M88 62 L112 58 M88 67 L110 70" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></g><g class="roll"><circle cx="62" cy="142" r="20" fill="#111"/><circle cx="62" cy="142" r="9" fill="#ddd"/><circle cx="112" cy="142" r="20" fill="#111"/><circle cx="112" cy="142" r="9" fill="#ddd"/><circle cx="162" cy="142" r="20" fill="#111"/><circle cx="162" cy="142" r="9" fill="#ddd"/><circle cx="316" cy="142" r="20" fill="#111"/><circle cx="316" cy="142" r="9" fill="#ddd"/><circle cx="366" cy="142" r="20" fill="#111"/><circle cx="366" cy="142" r="9" fill="#ddd"/><circle cx="452" cy="142" r="20" fill="#111"/><circle cx="452" cy="142" r="9" fill="#ddd"/></g></svg>
+  </header>
+
+  <div class="yard">
+    <div class="left">
+    <nav aria-label="Everything, all at once">
+      <a href="#who">WHO??</a>
+      <a href="#deals">HOT DEALS!</a>
+      <a href="#drive">Test drives</a>
+      <a href="#history">Service history</a>
+      <a href="#busy">Where is {{.C.Handle}}?</a>
+      <a href="#facts">TRUE FACTS</a>
+      <a href="#call">CALL NOW!!</a>
+      <button id="music" type="button" hidden>♫ Play the music ♫</button>
+      <button id="party" type="button" hidden>DO NOT PRESS!</button>
+      <button id="boring" type="button" aria-pressed="false" hidden>Manager mode</button>
+      <a href="/{{.Next}}/" data-shuffle>GET ME OUT!</a>
+    </nav>
+    <div class="extras">
+      <section class="poll">
+        <h2>BIG POLL</h2>
+        <p>Is it DNS?</p>
+        <p class="votes" hidden><button type="button">Yes</button> <button type="button">Also yes</button></p>
+        <p id="poll" role="status">Last week: 100% yes.</p>
+      </section>
+      <section class="count">
+        <h2>You are visitor</h2>
+        <p class="digits">0000042</p>
+        <p>41 of them were {{.C.Handle}}, checking the counter</p>
+      </section>
+      <ul class="badges" aria-hidden="true"><li>Made with VIM</li><li>800 × 600</li><li>UNDER CONSTRUCTION</li><li>YAML 1.1 (no)</li></ul>
+    </div>
+    </div>
+
+    <div class="goods">
+      <section id="who" class="who">
+        <h2>Who is this??</h2>
+        <p class="big">{{inline .C.Intro}}</p>
+        <p class="big">{{inline .C.Work}}</p>
+        {{- range .C.About}}
+        <p>{{inline .}}</p>
+        {{- end}}
+      </section>
+
+      <section id="deals" class="deals">
+        <h2>HOT POD DEALS!!!</h2>
+        <ul>
+          {{- range .C.Interests}}
+          <li><h3>{{inline .}}</h3>{{template "deal" .}}<button class="lease" type="button" hidden>LEASE IT!</button></li>
+          {{- end}}
+        </ul>
+        <p id="deal" role="status"></p>
+      </section>
+
+    </div>
+
+    <aside>
+      <section class="cam">
+        <h2>CAT CAM</h2>
+        <svg viewBox="0 0 128 100" role="img" aria-label="An orange cat, looking straight at you"><path d="M24 100 C14 60 22 44 34 40 L30 14 L52 28 H76 L98 14 L94 40 C106 46 114 62 104 100 Z" fill="#f08a24"/><path d="M30 14 L52 28 L36 36 Z M98 14 L76 28 L92 36 Z" fill="#c8620c"/><g class="lids"><ellipse cx="50" cy="50" rx="8" ry="9" fill="#d8ff3c"/><ellipse cx="78" cy="50" rx="8" ry="9" fill="#d8ff3c"/><path d="M50 42 v16 M78 42 v16" stroke="#111" stroke-width="4"/></g><path d="M59 62 h10 l-5 6 Z" fill="#ff5c8a"/><path d="M64 68 q-6 8 -13 3 M64 68 q6 8 13 3 M40 62 L16 58 M40 67 L18 70 M88 62 L112 58 M88 67 L110 70" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <p><b>LIVE</b> from the server cupboard</p>
+      </section>
+      <section id="history" class="history">
+        <h2>Full service history</h2>
+        <dl>
+          <div><dt>Keeper</dt><dd>{{.C.Handle}}</dd></div>
+          <div><dt>Garage</dt><dd>{{.C.Location}}</dd></div>
+          <div><dt>Plate</dt><dd>{{.C.Host}}</dd></div>
+          <div><dt>Engine</dt><dd>{{.C.OS}}</dd></div>
+          <div><dt>Gearbox</dt><dd>{{.C.Editor}}</dd></div>
+          <div><dt>Seats</dt><dd>{{.C.WM}}</dd></div>
+        </dl>
+      </section>
+      <section id="facts" class="facts">
+        <h2>100% true facts</h2>
+        <ul>
+          {{- range .C.Facts}}
+          <li>{{inline .}}</li>
+          {{- end}}
+        </ul>
+      </section>
+      <section class="ad">
+        <h2>CAT FINANCE</h2>
+        <svg viewBox="0 0 128 100" aria-hidden="true"><path d="M24 100 C14 60 22 44 34 40 L30 14 L52 28 H76 L98 14 L94 40 C106 46 114 62 104 100 Z" fill="#f08a24"/><path d="M30 14 L52 28 L36 36 Z M98 14 L76 28 L92 36 Z" fill="#c8620c"/><g class="lids"><ellipse cx="50" cy="50" rx="8" ry="9" fill="#d8ff3c"/><ellipse cx="78" cy="50" rx="8" ry="9" fill="#d8ff3c"/><path d="M50 42 v16 M78 42 v16" stroke="#111" stroke-width="4"/></g><path d="M59 62 h10 l-5 6 Z" fill="#ff5c8a"/><path d="M64 68 q-6 8 -13 3 M64 68 q6 8 13 3 M40 62 L16 58 M40 67 L18 70 M88 62 L112 58 M88 67 L110 70" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M58 84 h12 l5 16 H53 Z" fill="#0a2bd6"/></svg>
+        <p><b>0% APR</b> 100% purr</p>
+        <p>Your pods are at risk if you do not keep up the treats.</p>
+      </section>
+    </aside>
+  </div>
+
+  <div class="floor">
+    <section id="drive" class="drive">
+      <h2>Test drive a language!</h2>
+      <ul>
+        {{- range .C.Languages}}
+        <li><h3>{{.}}</h3><p>{{template "drive" .}}</p></li>
+        {{- end}}
+      </ul>
+    </section>
+
+    <section id="busy" class="busy">
+      <h2>Why is {{.C.Handle}} not picking up?</h2>
+      <p>Because {{.C.Handle}} is busy with:</p>
+      <ul>
+        {{- range .C.Hobbies}}
+        <li>{{inline .}} <i>{{template "excuse" .}}</i></li>
+        {{- end}}
+      </ul>
+    </section>
+
+    <section id="call" class="call">
+      <h2>CALL NOW!!!</h2>
+      <p>Operators are standing by. One of them is a cat.</p>
+      <ul>
+        {{- range .C.Links}}
+        <li><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a> <span>{{.Label}}</span>{{with .Note}} <em>{{.}}</em>{{end}}</li>
+        {{- end}}
+      </ul>
+    </section>
+  </div>
+
+  <p class="exit"><a href="/{{.Next}}/" data-shuffle>PART EXCHANGE! Swap this theme for another one</a></p>
+</main>
+<script src="/{{.Theme}}/cheap-clouds.js" defer></script>
+</body>
+</html>

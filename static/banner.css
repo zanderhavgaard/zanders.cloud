@@ -1,13 +1,13 @@
-/* The theme banner, pinned to the bottom of the window (see "top" in themes/_shared.html). It looks the same in
-   every theme, so it starts by undoing whatever the theme's own rules do to its elements.
-   Themes that fill the window subtract --banner-h from 100vh. */
+/* The theme banner, pinned to the bottom of the window (see "top" in themes/_shared.html): the top bar of the cloud
+   console at /themes/, at the other end. It looks the same in every theme, so it starts by undoing whatever the
+   theme's own rules do to its elements. Themes that fill the window subtract --banner-h from 100vh. */
 
 :root { --banner-h: 48px; }
 
 /* Room for it after the end of the page, and when something is scrolled into view. */
 html { padding-bottom: var(--banner-h); scroll-padding-bottom: var(--banner-h); }
 
-#theme-banner, #theme-banner * { all: initial; font: inherit; color: inherit; }
+#theme-banner, #theme-banner * { all: initial; font: inherit; color: inherit; white-space: inherit; }
 
 #theme-banner {
   position: fixed;
@@ -15,33 +15,35 @@ html { padding-bottom: var(--banner-h); scroll-padding-bottom: var(--banner-h); 
   z-index: 1000;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   box-sizing: border-box;
   height: var(--banner-h);
   padding: 0 16px;
-  border-top: 3px solid var(--od-blue);
-  background: #0a0c0b;
+  border-top: 3px solid #ff9900;
+  background: #1b2533;
   color: #ffffff;
-  font: 500 16px/1.2 system-ui, sans-serif;
+  font: 500 16px/1.2 Inter, system-ui, sans-serif;
   white-space: nowrap;
 }
 
-#theme-banner span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 #theme-banner a { cursor: pointer; }
-/* The plain-text version, where there is room to mention it; the gallery always does. */
-#theme-banner .curl { padding: 8px 0; color: #abb2bf; font: 14px/1.2 ui-monospace, Menlo, Consolas, monospace; }
-#theme-banner .curl::before { content: "$ "; color: var(--od-green); }
-#theme-banner .curl:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
-#theme-banner .all { padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
-#theme-banner .all:hover { text-decoration-thickness: 3px; }
-#theme-banner .another {
-  padding: 7px 18px;
-  border-radius: 999px;
-  background: var(--od-blue);
-  color: #0a0c0b;
+/* The cloud is a background because the reset above would undo the shape of an inline one. */
+#theme-banner .all {
+  padding: 9px 0 9px 44px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Cpath d='M11 26A9 9 0 0 1 10 8A11 11 0 0 1 31 10A8 8 0 0 1 31 26Z' fill='%23f90'/%3E%3C/svg%3E") 0 50% / 34px auto no-repeat;
   font-weight: 700;
 }
-#theme-banner .another:hover { background: #a0cff5; }
+#theme-banner .all:hover, #theme-banner .curl:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* What the gallery calls this theme, what it's really called, and with room to spare, what it claims to do. */
+#theme-banner span { flex: 1; min-width: 0; overflow: hidden; padding: 6px 0 6px 18px; border-left: 1px solid #566477; text-overflow: ellipsis; }
+#theme-banner i { margin-left: 8px; color: #c3ccd5; font: 14px/1.2 ui-monospace, Menlo, Consolas, monospace; }
+#theme-banner small { display: none; margin-left: 14px; color: #c3ccd5; }
+/* The plain-text version, where there is room to mention it; the gallery always does. */
+#theme-banner .curl { padding: 8px 0; color: #c3ccd5; font: 14px/1.2 ui-monospace, Menlo, Consolas, monospace; }
+#theme-banner .curl::before { content: "$ "; color: #ff9900; }
+#theme-banner .curl:hover { color: #ffffff; }
+#theme-banner .another { padding: 7px 16px; border-radius: 4px; background: #ff9900; color: #16191f; font-weight: 700; }
+#theme-banner .another:hover { background: #ffb13d; }
 #theme-banner a:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
 
 /* Links that fill a line of small text are easier to hit on a phone with some room around them. */
@@ -51,10 +53,22 @@ html { padding-bottom: var(--banner-h); scroll-padding-bottom: var(--banner-h); 
    then its <a> has no href and should look like the text it is. */
 :root a:not([href]) { background: none; color: inherit; cursor: auto; text-decoration: none; }
 
-@media (max-width: 899px) { #theme-banner .curl { display: none; } }
-@media (max-width: 560px) {
+@media (min-width: 1500px) { #theme-banner small { display: inline; } }
+@media (max-width: 1119px) { #theme-banner .curl { display: none; } }
+@media (max-width: 859px) { #theme-banner i { display: none; } }
+@media (max-width: 739px) {
   #theme-banner { justify-content: space-between; }
   #theme-banner span { display: none; }
+}
+@media (max-width: 430px) {
+  #theme-banner { gap: 10px; padding: 0 12px; }
+  #theme-banner .all { padding-left: 40px; }
+  #theme-banner .another { padding: 7px 12px; }
+}
+/* No room for the cloud. */
+@media (max-width: 380px) {
+  #theme-banner { font-size: 15px; }
+  #theme-banner .all { padding-left: 0; background: none; }
 }
 @media print {
   html { padding-bottom: 0; }
