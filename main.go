@@ -23,6 +23,7 @@ import (
 	"maps"
 	"net/http"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -309,7 +310,6 @@ func writeNew(dst string, b []byte) error {
 // reload. The site is small enough that this is instant, and there's no watcher to go stale.
 func (s site) serve(addr string) error {
 	var mu sync.Mutex
-	files := http.FileServer(http.Dir(s.outDir))
 	log.Printf("serving on http://%s", addr)
 	return http.ListenAndServe(addr, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// Held while serving too, so one request's rebuild can't delete files another is reading.
@@ -320,8 +320,32 @@ func (s site) serve(addr string) error {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		files.ServeHTTP(w, r)
+		s.serveFile(w, r)
 	}))
+}
+
+// serveFile answers one request from the built site. What isn't there gets the site's own 404 page,
+// as it does from static-web-server; http.FileServer would send a bare line of text.
+func (s site) serveFile(w http.ResponseWriter, r *http.Request) {
+	name := filepath.Join(s.outDir, filepath.FromSlash(path.Clean("/"+r.URL.Path)))
+	info, err := os.Stat(name)
+	if err == nil && info.IsDir() {
+		_, err = os.Stat(filepath.Join(name, "index.html"))
+	}
+	if err == nil {
+		http.FileServer(http.Dir(s.outDir)).ServeHTTP(w, r)
+		return
+	}
+	page, err := os.ReadFile(filepath.Join(s.outDir, "404.html"))
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.WriteHeader(http.StatusNotFound)
+	if _, err := w.Write(page); err != nil {
+		log.Print(err)
+	}
 }
 
 // Template functions.

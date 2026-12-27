@@ -3,6 +3,8 @@ package main
 import (
 	"html"
 	"io/fs"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -164,6 +166,28 @@ func TestIndexAndShuffle(t *testing.T) {
 	for _, name := range []string{"404.html", "banner.css", "gallery.css", "onedark.css"} {
 		if _, err := os.Stat(filepath.Join(s.outDir, name)); err != nil {
 			t.Error(err)
+		}
+	}
+}
+
+// The preview server should answer like the real one, 404 page included.
+func TestServeFile(t *testing.T) {
+	s, _ := buildReal(t)
+	for path, want := range map[string]int{
+		"/":           http.StatusOK,
+		"/man/":       http.StatusOK,
+		"/banner.css": http.StatusOK,
+		"/nope":       http.StatusNotFound,
+		"/man/nope/":  http.StatusNotFound,
+		"/fonts/":     http.StatusNotFound, // a folder without a page in it
+	} {
+		w := httptest.NewRecorder()
+		s.serveFile(w, httptest.NewRequest(http.MethodGet, path, nil))
+		if w.Code != want {
+			t.Errorf("%s: got status %d, want %d", path, w.Code, want)
+		}
+		if is404 := strings.Contains(w.Body.String(), "no one can hear you 404"); is404 != (want == http.StatusNotFound) {
+			t.Errorf("%s: has the 404 page: %v", path, is404)
 		}
 	}
 }
