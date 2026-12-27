@@ -1,0 +1,168 @@
+/* There and back: a long walk down an illustrated map. Each .zone is one stretch of country with its own colours, and
+   there-and-back.js draws the road through the .way markers, so they are where the road can go without crossing text. */
+
+@font-face { font-family: "IM Fell English"; font-weight: 400; font-display: swap; src: url(/fonts/im-fell-english-400.woff2) format("woff2"); }
+@font-face { font-family: "IM Fell English"; font-weight: 400; font-style: italic; font-display: swap; src: url(/fonts/im-fell-english-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Uncial Antiqua"; font-weight: 400; font-display: swap; src: url(/fonts/uncial-antiqua-400.woff2) format("woff2"); }
+
+:root {
+  --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 90' preserveAspectRatio='none'%3E%3Cpath d='M0 90 V46 C140 4 260 10 400 44 S660 84 800 40 S1080 6 1200 40 V90 Z'/%3E%3C/svg%3E");
+  --crags: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 90' preserveAspectRatio='none'%3E%3Cpath d='M0 90 V52 L70 18 L130 50 L220 6 L320 58 L390 30 L470 62 L590 10 L680 54 L760 26 L850 64 L960 8 L1050 48 L1120 24 L1200 56 V90 Z'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #17100f; color: #1f3a1d; font: 400 21px/1.45 "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3 { font-family: "Uncial Antiqua", "IM Fell English", Georgia, serif; font-weight: 400; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4vw, 50px); line-height: 1.1; }
+h2 + p { margin-top: 14px; }
+b { font-weight: 400; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid #d3222a; outline-offset: 4px; }
+.nb { white-space: nowrap; }
+.aside { font-style: italic; }
+
+main { position: relative; overflow-x: clip; }
+.zone { position: relative; padding: 130px max(24px, calc(50% - 580px)); background: var(--land); color: var(--ink); }
+.zone + .zone::before { content: ""; position: absolute; inset: -89px 0 auto; height: 96px; background: var(--land); -webkit-mask: var(--edge) 0 0 / 100% 100% no-repeat; mask: var(--edge) 0 0 / 100% 100% no-repeat; }
+.home { --land: #ffd36b; --ink: #1f3a1d; padding-top: clamp(40px, 7vw, 90px); }
+.inn { --land: #17424f; --ink: #fff1cf; --edge: var(--hills); }
+.council { --land: #963b14; --ink: #fff1cf; --edge: var(--hills); }
+.doors { --land: #0f1728; --ink: #d8ecff; --edge: var(--crags); }
+.wood { --land: #eab13c; --ink: #33200a; --edge: var(--hills); }
+.beacons { --land: #cfe3ea; --ink: #12293a; --edge: var(--crags); }
+.fire { --land: #17100f; --ink: #ffe3c4; --edge: var(--crags); }
+
+.art { position: relative; align-self: center; }
+.art img { display: block; width: 100%; height: auto; }
+.text { position: relative; z-index: 2; min-width: 0; }
+.way, #crater { position: absolute; width: 0; height: 0; }
+
+/* Home. */
+.hail { font-size: 27px; font-style: italic; }
+h1 { margin: 4px 0 24px; font-size: clamp(46px, 7vw, 88px); line-height: 1; }
+.lead { font-size: 25px; line-height: 1.35; }
+.lead + .lead { margin-top: 10px; }
+.gate { margin-top: 34px; padding: 22px 26px 24px; border: 5px solid #6b3a1c; border-radius: 6px; background: #fff1cf; }
+.gate p + p { margin-top: 12px; }
+.notice { font: 400 22px/1.2 "Uncial Antiqua", Georgia, serif; color: #a3201d; }
+
+/* The inn. */
+.inn .aside { margin-bottom: 22px; }
+.meals { margin-top: 24px; }
+.meals div { padding: 12px 0; border-top: 2px solid #4d7f8c; }
+.meals dt { font: 400 23px/1.2 "Uncial Antiqua", Georgia, serif; color: #ffc94a; }
+.meals em { color: #ffc94a; }
+
+/* The company. */
+.shields { margin-top: 28px; display: grid; gap: 24px 26px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+.shields li { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 16px; align-items: start; }
+.shields svg { display: block; width: 100%; }
+.shields h3 { font-size: 23px; line-height: 1.15; }
+.shields p { margin-top: 4px; font-size: 19px; line-height: 1.35; }
+.oaths { margin-top: 34px; padding-top: 20px; border-top: 2px solid #dc8a50; }
+.oaths li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 20px; padding: 3px 0; }
+.oaths q { font-size: 28px; font-style: italic; line-height: 1.3; }
+.oaths b { font: 400 21px/1.2 "Uncial Antiqua", Georgia, serif; color: #ffd36b; }
+
+/* The doors, which only show up in moonlight. */
+.gateway { position: relative; display: grid; margin-top: 28px; overflow: hidden; border: 6px solid #bfe3ff; border-bottom-width: 10px; border-radius: 280px 280px 0 0 / 200px 200px 0 0; background: #05080f; box-shadow: 0 0 34px rgb(143 198 232 / 0.5); }
+.leaf { position: absolute; inset: 0 50% 0 0; border-right: 2px solid #bfe3ff; background: #1c2740; transition: transform 1.6s cubic-bezier(0.5, 0, 0.3, 1); }
+.leaf + .leaf { inset: 0 0 0 50%; border: 0; border-left: 2px solid #bfe3ff; }
+.runes, .inside { grid-area: 1 / 1; position: relative; }
+.runes { align-self: end; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 12px; padding: 118px 16px 30px; text-align: center; text-shadow: 0 0 14px #5fb4ea; transition: opacity 0.5s; }
+.runes dt { font-style: italic; }
+.runes dd { font: 400 clamp(20px, 2.4vw, 27px)/1.15 "Uncial Antiqua", Georgia, serif; color: #ffffff; overflow-wrap: anywhere; }
+.inside { align-self: center; padding: 84px clamp(24px, 5vw, 56px) 30px; color: #ffe3c4; text-align: center; }
+.inside p + p { margin-top: 14px; }
+.ajar .leaf { transform: translateX(-101%); }
+.ajar .leaf + .leaf { transform: translateX(101%); }
+.ajar .runes { opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0s 0.5s; }
+#speak { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+#speak[hidden] { display: none; }
+#speak input { flex: 1 1 140px; min-width: 0; height: 48px; padding: 0 14px; border: 2px solid #bfe3ff; border-radius: 4px; background: #05080f; color: #ffffff; font: inherit; }
+#speak button { height: 48px; padding: 0 22px; border: 0; border-radius: 4px; background: #bfe3ff; color: #0f1728; font: 400 20px/1 "Uncial Antiqua", Georgia, serif; cursor: pointer; }
+#speak button:hover { background: #ffffff; }
+#reply { min-height: 2.9em; margin-top: 12px; font-style: italic; }
+.doors :focus-visible { outline-color: #ffd36b; }
+
+/* The mirror. */
+.visions { margin-top: 28px; display: grid; gap: 32px; }
+.visions li { padding: 20px 30px; border-radius: 999px; background: #1d3a66; color: #eef5fa; font-size: 23px; line-height: 1.3; text-align: center; box-shadow: 0 0 0 7px #eef5fa; }
+
+/* The beacons. The road passes behind these mountains. */
+.beacons ul { margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; }
+.beacons li { display: flex; flex-direction: column; align-items: center; margin: 0 -14px; }
+.beacons li:nth-child(even) { padding-top: 56px; }
+.flame { width: 58px; margin-bottom: -20px; transform-origin: 50% 100%; animation: flicker 1.1s ease-in-out infinite alternate; }
+.beacons li:nth-child(even) .flame { animation-duration: 0.8s; }
+.beacons::after { content: ""; position: absolute; inset: auto 0 0; height: 176px; background: #1d4257; }
+.slope { flex: 1; width: 100%; padding: 160px 30px 34px; background: url(peak.svg) 0 0 / 100% 161px no-repeat, linear-gradient(#1d4257, #1d4257) 0 160px / 100% 100% no-repeat; color: #f4fbff; text-align: center; }
+.slope h3 { font-size: 27px; line-height: 1.2; }
+.slope p { overflow-wrap: anywhere; }
+@keyframes flicker { from { transform: scale(1, 0.92) skewX(-3deg); } to { transform: scale(0.95, 1.06) skewX(4deg); } }
+
+/* The fire. */
+#ring { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; margin: 34px 0 28px; font: 400 30px/1.15 "Uncial Antiqua", Georgia, serif; color: #ffd34d; }
+#ring svg { width: 230px; filter: drop-shadow(0 0 16px rgb(255 122 31 / 0.7)); }
+#ring text { font: italic 400 16px/1 "IM Fell English", Georgia, serif; }
+#ring.falling svg { transition: transform 1s cubic-bezier(0.5, -0.3, 0.8, 0.6), opacity 0.15s 0.95s; opacity: 0; }
+
+/* The road and whoever is on it, both made by there-and-back.js. */
+#road { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+#road path { fill: none; stroke-linecap: round; }
+#road .edge { stroke: rgb(40 20 8 / 0.55); stroke-width: 22; }
+#road .bed { stroke: #fff1cf; stroke-width: 17; }
+#road .trod { stroke: #d3222a; stroke-width: 6; stroke-linecap: butt; }
+#walker { position: absolute; top: 0; left: 0; z-index: 1; width: 64px; height: 76px; margin: -72px 0 0 -32px; padding: 0; border: 0; background: none; color: #1f3a1d; font: italic 400 19px/1.2 "IM Fell English", Georgia, serif; cursor: pointer; }
+#walker svg { display: block; width: 100%; height: 100%; }
+#walker.left svg { transform: scaleX(-1); }
+#walker span { position: absolute; bottom: 68px; left: 44px; width: 150px; padding: 8px 12px; border-radius: 14px 14px 14px 2px; background: #ffffff; text-align: left; transition: opacity 0.3s; }
+#walker.off span { opacity: 0; }
+
+/* With the ring on. */
+main { transition: filter 0.5s; }
+.worn main { filter: grayscale(1) contrast(1.25) brightness(0.62); }
+#eye { position: fixed; z-index: 900; inset: 9vh 0 auto; display: grid; justify-items: center; gap: 14px; padding: 0 20px; color: #ffe3c4; text-align: center; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0s 0.4s; }
+#eye svg { width: min(560px, 88vw); filter: drop-shadow(0 0 40px #ff4a0a); transform: scaleY(0.05); transition: transform 0.5s 0.2s; }
+#eye p { padding: 6px 18px; background: #17100f; font: 400 26px/1.2 "Uncial Antiqua", Georgia, serif; }
+.worn #walker svg { opacity: 0.4; }
+.worn #eye { opacity: 1; visibility: visible; transition: opacity 0.4s; }
+.worn #eye svg { transform: none; }
+
+@media (min-width: 900px) {
+  .zone { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 70px; align-items: center; }
+  .council { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .council .art, .wood .art { order: 2; }
+  .beacons { grid-template-columns: minmax(0, 1fr); }
+  .lane { display: none; }
+}
+/* One column: the road keeps to the left of the text. */
+@media (max-width: 899px) {
+  body { font-size: 20px; }
+  .zone { padding: 110px 20px; }
+  .home { padding-top: 34px; }
+  .art { max-width: 520px; margin: 0 auto; }
+  .home .art { margin-top: 30px; }
+  .zone:not(.home, .fire) .text { padding-left: 44px; }
+  .art + .text { margin-top: 84px; }
+  .lane { left: 10px; }
+  .open { display: none; }
+  .lead { font-size: 23px; }
+  .beacons ul { gap: 34px; }
+  .beacons li, .beacons li:nth-child(even) { margin: 0; padding: 0; }
+  .beacons::after { content: none; }
+  .slope { border-radius: 0 0 50% 50% / 0 0 30px 30px; }
+  .visions li { padding: 18px 22px; border-radius: 40px; font-size: 21px; }
+  .oaths q { font-size: 25px; }
+  .fire .text { text-align: center; }
+  .fire .art + .text { margin-top: 34px; }
+  .runes { padding-top: 96px; }
+}
+@media (max-width: 520px) { .oaths li { flex-direction: column; padding: 7px 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .flame { animation: none; }
+  .leaf, main, #eye svg { transition: none; }
+}
