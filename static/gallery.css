@@ -126,6 +126,7 @@ aside button { border-color: var(--edge); background: var(--panel); color: var(-
 aside button:hover { background: var(--hover); }
 .plain p { margin: 6px 0 12px; }
 .plain code::before { content: "$ "; color: var(--dim); }
+.shared p { margin-top: 6px; }
 .plain a { margin-left: 8px; font-weight: 600; }
 
 @media (min-width: 900px) {

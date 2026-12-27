@@ -146,12 +146,15 @@ func TestIndexAndShuffle(t *testing.T) {
 	if !strings.Contains(gallery, `href="/index.txt"`) {
 		t.Error("the gallery should link to the plain-text version")
 	}
+	if !strings.Contains(gallery, `href="https://github.com/zanderhavgaard/zanders.cloud"`) {
+		t.Error("the gallery should link to the source: on phones the banner has no room for it")
+	}
 	for i, theme := range themes {
 		page := read(t, filepath.Join(s.outDir, theme, "index.html"))
 		if strings.Contains(page, "location.replace") || strings.Contains(page, "<noscript>") {
 			t.Errorf("%s: only the index should redirect", theme)
 		}
-		if !strings.Contains(page, `<nav id="theme-banner"`) || !strings.Contains(page, `href="/">Show me another</a>`) || !strings.Contains(page, `href="/themes/"`) {
+		if !strings.Contains(page, `<nav id="theme-banner"`) || !strings.Contains(page, `href="/">Show me another</a>`) || !strings.Contains(page, `href="/themes/"`) || !strings.Contains(page, `<a class="source" href="https://github.com/`) {
 			t.Errorf("%s: should start with the theme banner, linking to the gallery and the front page", theme)
 		}
 		if m := bannerName.FindStringSubmatch(page); m == nil || !strings.Contains(gallery, `<a href="/`+theme+`/">`+m[1]+`</a>`) {

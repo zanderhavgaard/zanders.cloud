@@ -33,11 +33,12 @@ html { padding-bottom: var(--banner-h); scroll-padding-bottom: var(--banner-h); 
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Cpath d='M11 26A9 9 0 0 1 10 8A11 11 0 0 1 31 10A8 8 0 0 1 31 26Z' fill='%23f90'/%3E%3C/svg%3E") 0 50% / 34px auto no-repeat;
   font-weight: 700;
 }
-#theme-banner .all:hover, #theme-banner .curl:hover { text-decoration: underline; text-underline-offset: 4px; }
+#theme-banner .all:hover, #theme-banner .curl:hover, #theme-banner .source:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* What the gallery calls this theme, what it's really called, and with room to spare, what it claims to do. */
 #theme-banner span { flex: 1; min-width: 0; overflow: hidden; padding: 6px 0 6px 18px; border-left: 1px solid #566477; text-overflow: ellipsis; }
 #theme-banner i { margin-left: 8px; color: #c3ccd5; font: 14px/1.2 ui-monospace, Menlo, Consolas, monospace; }
 #theme-banner small { display: none; margin-left: 14px; color: #c3ccd5; }
+#theme-banner .source { padding: 9px 0; }
 /* The plain-text version, where there is room to mention it; the gallery always does. */
 #theme-banner .curl { padding: 8px 0; color: #c3ccd5; font: 14px/1.2 ui-monospace, Menlo, Consolas, monospace; }
 #theme-banner .curl::before { content: "$ "; color: #ff9900; }
@@ -53,13 +54,15 @@ html { padding-bottom: var(--banner-h); scroll-padding-bottom: var(--banner-h); 
    then its <a> has no href and should look like the text it is. */
 :root a:not([href]) { background: none; color: inherit; cursor: auto; text-decoration: none; }
 
-@media (min-width: 1500px) { #theme-banner small { display: inline; } }
-@media (max-width: 1119px) { #theme-banner .curl { display: none; } }
-@media (max-width: 859px) { #theme-banner i { display: none; } }
-@media (max-width: 739px) {
+@media (min-width: 1570px) { #theme-banner small { display: inline; } }
+@media (max-width: 1189px) { #theme-banner .curl { display: none; } }
+@media (max-width: 929px) { #theme-banner i { display: none; } }
+@media (max-width: 809px) {
   #theme-banner { justify-content: space-between; }
   #theme-banner span { display: none; }
 }
+/* The gallery links to the source as well. */
+@media (max-width: 499px) { #theme-banner .source { display: none; } }
 @media (max-width: 430px) {
   #theme-banner { gap: 10px; padding: 0 12px; }
   #theme-banner .all { padding-left: 40px; }

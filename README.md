@@ -22,6 +22,10 @@ To add a theme, make a folder in `themes/` with a `page.html` and a `style.css`.
 
 Pushing to `main` builds the release image, and the site updates itself from there.
 
+## Licence
+
+[MIT](LICENSE), apart from the fonts in [`static/fonts/`](static/fonts), which come with their own licences.
+
 ## A word from the designer
 
 The brief was "add more designs", and nobody said when to stop. Every theme here tells you the same few facts about the same person, so the fun was in finding thirty-four places those facts could plausibly turn up: on a ramen ticket machine, in a basement filing cabinet, behind a pair of doors that want a password. Zander brought the taste, the best ideas and the word "no", which is why there is no canal house, no zen garden and no cat performing surgery. Some of the themes borrow from films and games without saying which. If you know, you know. Click on things, particularly the things that ask you not to, and please don't unplug the small computer on the bottom floor.

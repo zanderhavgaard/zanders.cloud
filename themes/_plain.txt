@@ -55,4 +55,6 @@ Links
 --
 Prefer pictures? https://zanders.cloud/ picks a random theme, or choose one:
 {{range .Themes}}  https://zanders.cloud/{{.}}/
-{{end -}}
+{{end}}
+Prefer source code? https://github.com/zanderhavgaard/zanders.cloud
+
