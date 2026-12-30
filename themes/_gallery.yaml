@@ -53,9 +53,10 @@
 
 - category: Food and beverage
   services:
-    - { theme: ramen, name: Elastic Noodle Service, about: Fully managed broth. Scales with your appetite., words: japan food ticket machine }
+    - { theme: ticket-machine, name: Noodle Queue Service, about: Orders are printed in order. Noodles are eventually consistent., words: cloud queue ordering noodles japan food ticket machine }
     - { theme: tofu, name: Planet as Code, about: Terraforms a cube of tofu. Comes with a fork., words: terraform opentofu hcl iac infrastructure plan apply space, tag: New }
     - { theme: diner, name: Pie Pipeline, about: Eleven nines of cherry. Coffee included., words: coffee food tv curtain }
+    - { theme: ramen, name: Elastic Noodle Gateway, about: One gateway for every order. Noodles stretch to meet demand., words: cloud api gateway elastic scaling noodles japan food ramen cyberpunk noir netrunner, tag: New }
 
 - category: Entertainment
   services:

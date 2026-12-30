@@ -1,123 +1,448 @@
-{{define "topping"}}<svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
-{{- if eq . "0"}}<ellipse cx="30" cy="30" rx="21" ry="26" fill="#c98a4b"/><ellipse cx="30" cy="30" rx="17" ry="22" fill="#fffaf0"/><circle cx="30" cy="33" r="11" fill="#ff9f1c"/><circle cx="27" cy="30" r="4" fill="#ffc766"/>
-{{- else if eq . "1"}}<circle cx="30" cy="30" r="25" fill="#9a4f36"/><circle cx="30" cy="30" r="20" fill="#e8b09a"/><path d="M30 14 A16 16 0 1 1 15 34 A11 11 0 1 0 30 21" fill="none" stroke="#b9654a" stroke-width="5" stroke-linecap="round"/>
-{{- else if eq . "2"}}<path d="M30 4 L36 10 L45 8 L47 16 L55 20 L52 29 L57 37 L49 41 L48 50 L39 49 L32 56 L25 50 L16 52 L14 43 L6 39 L9 30 L4 22 L12 18 L14 9 L23 11 Z" fill="#ffffff"/><path d="M30 31 Q36 26 38 33 Q36 43 26 40 Q16 32 24 22 Q36 14 45 25" fill="none" stroke="#f2668b" stroke-width="5" stroke-linecap="round"/>
-{{- else if eq . "3"}}<rect x="10" y="5" width="40" height="50" rx="2" fill="#17352b"/><path d="M16 12 L26 22 M34 10 L45 24 M16 32 L30 46 M36 34 L45 44" stroke="#3d6b58" stroke-width="3" stroke-linecap="round"/>
-{{- else if eq . "4"}}<g fill="none" stroke-width="6"><circle cx="20" cy="20" r="11" stroke="#5aa83c"/><circle cx="42" cy="28" r="10" stroke="#86cf5a"/><circle cx="24" cy="44" r="10" stroke="#86cf5a"/><circle cx="45" cy="48" r="7" stroke="#5aa83c"/></g>
-{{- else}}<path d="M8 14 L48 8 L50 18 L10 25 Z M10 29 L52 24 L53 34 L12 40 Z M9 44 L49 40 L50 50 L11 55 Z" fill="#d9a441"/><path d="M12 19 L46 14 M14 34 L50 29 M13 49 L46 45" stroke="#a87420" stroke-width="2"/>{{end}}</svg>{{end}}
-{{- define "bowl"}}<svg class="bowl" viewBox="0 0 640 620" role="img" aria-label="A steaming bowl of ramen, with chopsticks lifting the noodles">
-    <g class="steam" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"><path d="M170 210 Q140 170 172 130 T168 50"/><path d="M250 180 Q222 142 252 104 T246 24"/><path d="M520 220 Q492 180 522 142 T516 60"/></g>
-    <path d="M160 330 V196 L268 176 V330 Z" fill="#17352b"/><path d="M178 214 L206 240 M222 200 L252 232 M178 262 L214 296 M232 254 L254 280" stroke="#3d6b58" stroke-width="4" stroke-linecap="round"/>
-    <path d="M136 340 V226 L236 208 V340 Z" fill="#1f4437"/><path d="M152 244 L180 270 M196 232 L224 262 M156 290 L184 316" stroke="#4a7c67" stroke-width="4" stroke-linecap="round"/>
-    <path d="M40 340 C48 470 150 566 230 580 H410 C490 566 592 470 600 340 Z" fill="#c62a1c"/><path d="M430 578 C500 556 592 468 600 340 H540 C536 460 480 548 400 580 Z" fill="#9c1d12"/>
-    <path d="M56 412 C130 452 510 452 584 412 L578 436 C500 474 140 474 62 436 Z" fill="#ffffff"/>
-    <g fill="none" stroke="#c62a1c" stroke-width="4"><path d="M96 434 v14 h16 v-9 h-8 M154 444 v14 h16 v-9 h-8 M212 450 v14 h16 v-9 h-8 M270 452 v13 h16 v-8 h-8 M328 452 v13 h16 v-8 h-8 M386 450 v14 h16 v-9 h-8 M444 446 v14 h16 v-9 h-8 M502 438 v14 h16 v-9 h-8"/></g>
-    <path d="M222 578 H418 L408 606 H232 Z" fill="#9c1d12"/>
-    <ellipse cx="320" cy="340" rx="281" ry="88" fill="#ffffff"/><ellipse cx="320" cy="342" rx="264" ry="78" fill="#7c3210"/><ellipse cx="320" cy="346" rx="258" ry="72" fill="#cf7a26"/>
-    <g fill="#f0aa4c"><ellipse cx="130" cy="352" rx="16" ry="6"/><ellipse cx="160" cy="376" rx="10" ry="4"/><ellipse cx="478" cy="386" rx="14" ry="5"/><ellipse cx="530" cy="352" rx="13" ry="5"/><ellipse cx="452" cy="300" rx="12" ry="4"/></g>
-    <g fill="none" stroke-linecap="round"><g stroke="#b77a1e" stroke-width="13"><path d="M196 366 Q270 330 340 372 T470 352 M210 388 Q300 352 372 390 T452 376 M226 344 Q300 318 380 350 T480 332"/></g><g stroke="#ffd873" stroke-width="8"><path d="M196 366 Q270 330 340 372 T470 352 M210 388 Q300 352 372 390 T452 376 M226 344 Q300 318 380 350 T480 332"/></g></g>
-    <g class="lift"><g fill="none" stroke-linecap="round"><path stroke="#b77a1e" stroke-width="13" d="M346 366 C338 300 352 240 344 150 M364 368 C372 300 356 250 364 146 M384 366 C376 300 392 230 382 142 M404 362 C412 300 396 240 402 138 M422 356 C414 290 430 230 420 136"/><path stroke="#ffd873" stroke-width="8" d="M346 366 C338 300 352 240 344 150 M364 368 C372 300 356 250 364 146 M384 366 C376 300 392 230 382 142 M404 362 C412 300 396 240 402 138 M422 356 C414 290 430 230 420 136"/><path stroke="#b77a1e" stroke-width="13" d="M344 150 Q352 122 364 146 Q374 116 382 142 Q392 112 402 138 Q412 110 420 136"/><path stroke="#ffd873" stroke-width="8" d="M344 150 Q352 122 364 146 Q374 116 382 142 Q392 112 402 138 Q412 110 420 136"/></g>
-    <path d="M318 166 L632 62 L636 74 L320 174 Z" fill="#7a4726"/><path d="M322 146 L620 20 L626 31 L325 154 Z" fill="#94592f"/></g>
-    <g transform="translate(92 296) scale(1.7 1.15)">{{template "topping" "1"}}</g><g transform="translate(168 312) scale(1.7 1.15)">{{template "topping" "1"}}</g>
-    <g transform="translate(446 304) scale(1.5 1.05)">{{template "topping" "0"}}</g><g transform="translate(396 342) scale(1.5 1.05)">{{template "topping" "0"}}</g>
-    <g transform="translate(272 348) scale(1.3 0.95)">{{template "topping" "2"}}</g>
-    <g transform="translate(496 334) scale(1.1 0.7)">{{template "topping" "4"}}</g><g transform="translate(228 374) scale(0.8 0.5)">{{template "topping" "4"}}</g>
-  </svg>{{end}}
-{{- /* A key on the machine. ramen.js turns the div into a button that prints a ticket. */ -}}
-{{define "yen"}}<small>¥{{.}}</small>{{end -}}
 {{template "open" .}}
-<body>
+<body class="ramen-page">
 {{template "top" .}}
-<div class="shop">
-<div class="machine">
-  <header>
-    <div class="marquee"><h1>{{.C.Name}}</h1><span lang="ja" aria-hidden="true">食券</span></div>
-    <div class="poster">
-      <div>
-        <p class="hi">{{.C.Greeting}}</p>
-        <p>{{inline .C.Intro}}</p>
-        <p>{{inline .C.Work}}</p>
+<div class="ramen-bar">
+  <main class="bar-layout">
+    <section class="counter-scene" aria-label="The counter at Ichiban Noodle Bar">
+      <header class="neon-sign">
+        <span class="sign-bracket bracket-left" aria-hidden="true"></span>
+        <span class="sign-bracket bracket-right" aria-hidden="true"></span>
+        <div class="sign-face">
+          <p class="sign-top"><span class="open-dot" aria-hidden="true"></span> OPEN ALL NIGHT <span aria-hidden="true">/</span> {{.C.Location}}</p>
+          <h1><span class="japanese" lang="ja">一番麺屋</span><span class="english">Ichiban Noodle Bar</span></h1>
+          <p class="sign-bottom">RAMEN <span aria-hidden="true">·</span> BROTH <span aria-hidden="true">·</span> NO SIGNAL</p>
+        </div>
+      </header>
+
+      <div class="bowl-workspace">
+        <div class="bowl-column">
+        <div class="scene-art">
+          <p class="scene-caption">AFTER HOURS <span>/</span> RAIN ON THE GLASS</p>
+          <svg class="counter-illustration" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A rainy cyberpunk window behind a counter, with a bowl of broth, noodles, egg and scallions and chopsticks">
+            <defs>
+              <linearGradient id="ramen-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a30"/><stop offset="0.55" stop-color="#111a29"/><stop offset="1" stop-color="#080e18"/></linearGradient>
+              <linearGradient id="ramen-counter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39252a"/><stop offset="0.12" stop-color="#241a22"/><stop offset="1" stop-color="#10131b"/></linearGradient>
+              <linearGradient id="ramen-bowl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f06a5d"/><stop offset="0.45" stop-color="#a82f3d"/><stop offset="1" stop-color="#4d1c2b"/></linearGradient>
+              <radialGradient id="ramen-lamp"><stop offset="0" stop-color="#ffc76b" stop-opacity="0.32"/><stop offset="1" stop-color="#ffc76b" stop-opacity="0"/></radialGradient>
+              <clipPath id="ramen-window-clip"><rect x="32" y="30" width="836" height="334"/></clipPath>
+              <pattern id="ramen-panes-far" width="24" height="24" patternUnits="userSpaceOnUse">
+                <rect x="5" y="5" width="8" height="10" fill="#0a1420" stroke="#243448" stroke-width="1"/>
+                <path d="M24 0H0V24" fill="none" stroke="#1b2939" stroke-opacity="0.65"/>
+              </pattern>
+              <pattern id="ramen-panes-mid" width="32" height="30" patternUnits="userSpaceOnUse">
+                <rect x="7" y="7" width="12" height="14" fill="#0b1420" stroke="#2a3442" stroke-width="1"/>
+                <path d="M32 0H0V30" fill="none" stroke="#1d2935" stroke-opacity="0.7"/>
+              </pattern>
+              <pattern id="ramen-panes-near" width="40" height="36" patternUnits="userSpaceOnUse">
+                <rect x="9" y="8" width="15" height="17" fill="#080e17" stroke="#323944" stroke-width="1"/>
+                <path d="M40 0H0V36" fill="none" stroke="#18212c" stroke-opacity="0.8"/>
+              </pattern>
+              <path id="city-facade-far-a" d="M32 360V176h46v-52h76v236Z"/>
+              <path id="city-facade-far-b" d="M154 360V158h50v-46h74v46h70v202Z"/>
+              <path id="city-facade-far-c" d="M348 360V182h58v-50h86v50h74v178Z"/>
+              <path id="city-facade-far-d" d="M566 360V158h54v-38h82v38h58v-64h64v64h44v202Z"/>
+              <path id="city-facade-mid-a" d="M32 360V246h58v-52h122v166Z"/>
+              <path id="city-facade-mid-b" d="M212 360V232h52v-38h156v166Z"/>
+              <path id="city-facade-mid-c" d="M420 360V250h68v-44h162v154Z"/>
+              <path id="city-facade-mid-d" d="M650 360V232h54v-30h164v158Z"/>
+              <path id="city-facade-near-a" d="M32 360V292h48v-24h68v92Z"/>
+              <path id="city-facade-near-b" d="M758 360V278h46v-34h64v116Z"/>
+              <clipPath id="city-clip-far-a"><use href="#city-facade-far-a"/></clipPath>
+              <clipPath id="city-clip-far-b"><use href="#city-facade-far-b"/></clipPath>
+              <clipPath id="city-clip-far-c"><use href="#city-facade-far-c"/></clipPath>
+              <clipPath id="city-clip-far-d"><use href="#city-facade-far-d"/></clipPath>
+              <clipPath id="city-clip-mid-a"><use href="#city-facade-mid-a"/></clipPath>
+              <clipPath id="city-clip-mid-b"><use href="#city-facade-mid-b"/></clipPath>
+              <clipPath id="city-clip-mid-c"><use href="#city-facade-mid-c"/></clipPath>
+              <clipPath id="city-clip-mid-d"><use href="#city-facade-mid-d"/></clipPath>
+              <clipPath id="city-clip-near-a"><use href="#city-facade-near-a"/></clipPath>
+              <clipPath id="city-clip-near-b"><use href="#city-facade-near-b"/></clipPath>
+              <filter id="ramen-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <filter id="ramen-soft-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+
+            <rect width="900" height="600" fill="#080d16"/>
+            <rect x="28" y="26" width="844" height="342" rx="3" fill="url(#ramen-sky)"/>
+            <g class="city" clip-path="url(#ramen-window-clip)">
+              <g class="city-building city-far" clip-path="url(#city-clip-far-a)">
+                <use href="#city-facade-far-a" fill="#151f31"/>
+                <rect x="32" y="30" width="836" height="334" fill="url(#ramen-panes-far)"/>
+                <g class="window-lights">
+                  <path class="window-light" data-grid="far" fill="#75d9e2" opacity="0.38" d="M101 125h8v10h-8zM125 125h8v10h-8zM101 149h8v10h-8zM53 197h8v10h-8zM53 221h8v10h-8z"/>
+                  <path class="window-light" data-grid="far" fill="#ff6b8b" opacity="0.42" d="M125 173h8v10h-8zM77 197h8v10h-8z"/>
+                  <path class="window-light" data-grid="far" fill="#ffc76b" opacity="0.4" d="M125 149h8v10h-8zM101 173h8v10h-8z"/>
+                </g>
+              </g>
+              <use href="#city-facade-far-a" fill="none" stroke="#26364a" stroke-width="1.5"/>
+              <g class="city-building city-far" clip-path="url(#city-clip-far-b)">
+                <use href="#city-facade-far-b" fill="#151f31"/>
+                <rect x="32" y="30" width="836" height="334" fill="url(#ramen-panes-far)"/>
+                <g class="window-lights">
+                  <path class="window-light" data-grid="far" fill="#75d9e2" opacity="0.38" d="M221 125h8v10h-8zM245 125h8v10h-8zM269 149h8v10h-8zM173 173h8v10h-8z"/>
+                  <path class="window-light" data-grid="far" fill="#ff6b8b" opacity="0.42" d="M293 173h8v10h-8zM317 173h8v10h-8zM221 173h8v10h-8z"/>
+                  <path class="window-light" data-grid="far" fill="#ffc76b" opacity="0.4" d="M221 197h8v10h-8zM245 197h8v10h-8z"/>
+                </g>
+              </g>
+              <use href="#city-facade-far-b" fill="none" stroke="#26364a" stroke-width="1.5"/>
+              <g class="city-building city-far" clip-path="url(#city-clip-far-c)">
+                <use href="#city-facade-far-c" fill="#151f31"/>
+                <rect x="32" y="30" width="836" height="334" fill="url(#ramen-panes-far)"/>
+                <g class="window-lights">
+                  <path class="window-light" data-grid="far" fill="#75d9e2" opacity="0.38" d="M413 149h8v10h-8zM461 173h8v10h-8zM509 197h8v10h-8z"/>
+                  <path class="window-light" data-grid="far" fill="#ff6b8b" opacity="0.42" d="M437 149h8v10h-8zM485 197h8v10h-8zM533 197h8v10h-8z"/>
+                  <path class="window-light" data-grid="far" fill="#ffc76b" opacity="0.4" d="M413 173h8v10h-8zM437 197h8v10h-8z"/>
+                </g>
+              </g>
+              <use href="#city-facade-far-c" fill="none" stroke="#26364a" stroke-width="1.5"/>
+              <g class="city-building city-far" clip-path="url(#city-clip-far-d)">
+                <use href="#city-facade-far-d" fill="#151f31"/>
+                <rect x="32" y="30" width="836" height="334" fill="url(#ramen-panes-far)"/>
+                <g class="window-lights">
+                  <path class="window-light" data-grid="far" fill="#75d9e2" opacity="0.38" d="M773 101h8v10h-8zM797 101h8v10h-8zM773 125h8v10h-8zM629 125h8v10h-8zM653 125h8v10h-8z"/>
+                  <path class="window-light" data-grid="far" fill="#ff6b8b" opacity="0.42" d="M821 173h8v10h-8zM845 173h8v10h-8zM701 197h8v10h-8zM725 197h8v10h-8z"/>
+                  <path class="window-light" data-grid="far" fill="#ffc76b" opacity="0.4" d="M581 173h8v10h-8zM605 173h8v10h-8zM677 173h8v10h-8zM773 149h8v10h-8z"/>
+                </g>
+              </g>
+              <use href="#city-facade-far-d" fill="none" stroke="#26364a" stroke-width="1.5"/>
+
+              <g class="city-building city-mid" clip-path="url(#city-clip-mid-a)">
+                <use href="#city-facade-mid-a" fill="#0e1826"/>
+                <rect x="32" y="30" width="836" height="334" fill="url(#ramen-panes-mid)"/>
+                <g class="window-lights">
+                  <path class="window-light" data-grid="mid" fill="#75d9e2" opacity="0.46" d="M103 217h12v14h-12zM167 217h12v14h-12zM199 217h12v14h-12z"/>
+                  <path class="window-light" data-grid="mid" fill="#ff6b8b" opacity="0.5" d="M103 247h12v14h-12zM135 247h12v14h-12zM71 277h12v14h-12z"/>
+                  <path class="window-light" data-grid="mid" fill="#ffc76b" opacity="0.46" d="M135 217h12v14h-12zM167 247h12v14h-12zM167 277h12v14h-12zM199 277h12v14h-12z"/>
+                </g>
+              </g>
+              <use href="#city-facade-mid-a" fill="none" stroke="#1d2b3a" stroke-width="1.5"/>
+              <g class="city-building city-mid" clip-path="url(#city-clip-mid-b)">
+                <use href="#city-facade-mid-b" fill="#0e1826"/>
+                <rect x="32" y="30" width="836" height="334" fill="url(#ramen-panes-mid)"/>
+                <g class="window-lights">
+                  <path class="window-light" data-grid="mid" fill="#75d9e2" opacity="0.46" d="M295 217h12v14h-12zM359 217h12v14h-12z"/>
+                  <path class="window-light" data-grid="mid" fill="#ff6b8b" opacity="0.5" d="M327 217h12v14h-12zM391 217h12v14h-12zM231 247h12v14h-12zM263 247h12v14h-12z"/>
+                  <path class="window-light" data-grid="mid" fill="#ffc76b" opacity="0.46" d="M295 247h12v14h-12zM359 247h12v14h-12zM391 277h12v14h-12zM231 277h12v14h-12z"/>
+                </g>
+              </g>
+              <use href="#city-facade-mid-b" fill="none" stroke="#1d2b3a" stroke-width="1.5"/>
+              <g class="city-building city-mid" clip-path="url(#city-clip-mid-c)">
+                <use href="#city-facade-mid-c" fill="#0e1826"/>
+                <rect x="32" y="30" width="836" height="334" fill="url(#ramen-panes-mid)"/>
+                <g class="window-lights">
+                  <path class="window-light" data-grid="mid" fill="#75d9e2" opacity="0.46" d="M519 217h12v14h-12zM583 217h12v14h-12zM615 217h12v14h-12z"/>
+                  <path class="window-light" data-grid="mid" fill="#ff6b8b" opacity="0.5" d="M551 217h12v14h-12zM519 247h12v14h-12zM551 247h12v14h-12zM423 277h12v14h-12z"/>
+                  <path class="window-light" data-grid="mid" fill="#ffc76b" opacity="0.46" d="M519 277h12v14h-12zM583 277h12v14h-12zM455 277h12v14h-12z"/>
+                </g>
+              </g>
+              <use href="#city-facade-mid-c" fill="none" stroke="#1d2b3a" stroke-width="1.5"/>
+              <g class="city-building city-mid" clip-path="url(#city-clip-mid-d)">
+                <use href="#city-facade-mid-d" fill="#0e1826"/>
+                <rect x="32" y="30" width="836" height="334" fill="url(#ramen-panes-mid)"/>
+                <g class="window-lights">
+                  <path class="window-light" data-grid="mid" fill="#75d9e2" opacity="0.46" d="M711 217h12v14h-12zM775 217h12v14h-12zM807 217h12v14h-12zM839 217h12v14h-12z"/>
+                  <path class="window-light" data-grid="mid" fill="#ff6b8b" opacity="0.5" d="M743 217h12v14h-12zM679 247h12v14h-12zM711 247h12v14h-12zM807 247h12v14h-12z"/>
+                  <path class="window-light" data-grid="mid" fill="#ffc76b" opacity="0.46" d="M775 247h12v14h-12zM839 247h12v14h-12zM679 277h12v14h-12zM711 277h12v14h-12z"/>
+                </g>
+              </g>
+              <use href="#city-facade-mid-d" fill="none" stroke="#1d2b3a" stroke-width="1.5"/>
+
+              <g class="city-building city-near" clip-path="url(#city-clip-near-a)">
+                <use href="#city-facade-near-a" fill="#080e17"/>
+                <rect x="32" y="30" width="836" height="334" fill="url(#ramen-panes-near)"/>
+                <g class="window-lights">
+                  <path class="window-light" data-grid="near" fill="#75d9e2" opacity="0.5" d="M89 296h15v17h-15zM129 332h15v17h-15z"/>
+                  <path class="window-light" data-grid="near" fill="#ff6b8b" opacity="0.54" d="M129 296h15v17h-15zM89 332h15v17h-15z"/>
+                  <path class="window-light" data-grid="near" fill="#ffc76b" opacity="0.5" d="M49 296h15v17h-15zM49 332h15v17h-15z"/>
+                </g>
+              </g>
+              <use href="#city-facade-near-a" fill="none" stroke="#111a25" stroke-width="2"/>
+              <g class="city-building city-near" clip-path="url(#city-clip-near-b)">
+                <use href="#city-facade-near-b" fill="#080e17"/>
+                <rect x="32" y="30" width="836" height="334" fill="url(#ramen-panes-near)"/>
+                <g class="window-lights">
+                  <path class="window-light" data-grid="near" fill="#75d9e2" opacity="0.5" d="M809 260h15v17h-15zM849 260h15v17h-15z"/>
+                  <path class="window-light" data-grid="near" fill="#ff6b8b" opacity="0.54" d="M769 296h15v17h-15zM849 296h15v17h-15z"/>
+                  <path class="window-light" data-grid="near" fill="#ffc76b" opacity="0.5" d="M809 296h15v17h-15zM769 332h15v17h-15zM849 332h15v17h-15z"/>
+                </g>
+              </g>
+              <use href="#city-facade-near-b" fill="none" stroke="#111a25" stroke-width="2"/>
+            </g>
+
+            <path d="M78 146h4M78 234h4M758 124h6M758 142h6" stroke="#65505b" stroke-width="3"/>
+            <g class="neon-sign-small" filter="url(#ramen-glow)">
+              <rect x="82" y="132" width="38" height="126" rx="3" fill="#141326" stroke="#ff5c7d" stroke-width="3"/>
+              <text x="101" y="156" text-anchor="middle" fill="#ff8aa5" font-size="15" font-family="monospace" transform="rotate(90 101 156)">RAMEN</text>
+              <path d="M94 238h14M94 246h14" stroke="#ff8aa5" stroke-width="3"/>
+            </g>
+            <g class="neon-sign-small secondary" filter="url(#ramen-soft-glow)">
+              <rect x="764" y="112" width="60" height="42" rx="3" fill="#0c1c25" stroke="#67e2e7" stroke-width="2"/>
+              <text x="794" y="140" text-anchor="middle" fill="#8bf4f1" font-size="22" font-family="monospace">24H</text>
+            </g>
+
+            <g class="rain" clip-path="url(#ramen-window-clip)" stroke="#9bdbe5" stroke-width="2" stroke-linecap="round" opacity="0.42">
+              <path d="M56 44l-8 28M112 74l-8 28M168 38l-8 28M224 92l-8 28M280 52l-8 28M336 110l-8 28M392 42l-8 28M448 82l-8 28M504 36l-8 28M560 100l-8 28M616 54l-8 28M672 116l-8 28M728 44l-8 28M784 92l-8 28M840 50l-8 28"/>
+              <path d="M76 152l-8 28M132 184l-8 28M188 138l-8 28M244 202l-8 28M300 156l-8 28M356 214l-8 28M412 150l-8 28M468 196l-8 28M524 144l-8 28M580 208l-8 28M636 158l-8 28M692 214l-8 28M748 152l-8 28M804 202l-8 28M860 146l-8 28"/>
+              <path d="M56 260l-8 28M112 292l-8 28M168 246l-8 28M224 310l-8 28M280 264l-8 28M336 322l-8 28M392 258l-8 28M448 304l-8 28M504 252l-8 28M560 316l-8 28M616 266l-8 28M672 322l-8 28M728 260l-8 28M784 310l-8 28M840 254l-8 28"/>
+            </g>
+            <rect x="28" y="26" width="844" height="342" rx="3" fill="none" stroke="#111a24" stroke-width="10"/>
+            <rect x="32" y="30" width="836" height="334" fill="none" stroke="#53606c" stroke-opacity="0.5" stroke-width="2"/>
+            <path d="M450 31V363M33 220H867" stroke="#0b121c" stroke-width="7"/>
+            <path d="M447 31V363M33 217H867" stroke="#53606c" stroke-opacity="0.42" stroke-width="1.5"/>
+            <path d="M453 31V363M33 223H867" stroke="#05090f" stroke-opacity="0.8" stroke-width="2"/>
+            <rect x="16" y="360" width="868" height="24" rx="2" fill="#26303a"/>
+            <path d="M16 360h868" stroke="#7b5960" stroke-width="3"/>
+
+            <rect y="384" width="900" height="216" fill="url(#ramen-counter)"/>
+            <ellipse cx="400" cy="416" rx="360" ry="170" fill="url(#ramen-lamp)"/>
+            <path d="M0 400h900M0 410h900" stroke="#0b1018" stroke-width="4"/>
+            <path d="M0 400h900" stroke="#a56362" stroke-opacity="0.5" stroke-width="2"/>
+            <path d="M72 384L20 600M828 384l52 216M460 384l20 216" stroke="#51313a" stroke-opacity="0.45" stroke-width="3"/>
+            <path d="M0 570h900" stroke="#070b11" stroke-width="30"/>
+
+            <g class="bowl" transform="translate(80 150)">
+              <g class="steam" fill="none" stroke="#ffe7c2" stroke-width="7" stroke-linecap="round" opacity="0.55">
+                <path d="M220 164c-28-34 26-48 0-82s18-48 8-72"/>
+                <path d="M300 154c-25-32 24-50 2-80s16-46 8-70"/>
+                <path d="M380 164c-28-34 26-48 0-82s18-48 8-72"/>
+              </g>
+              <ellipse cx="300" cy="414" rx="224" ry="24" fill="#05080d" opacity="0.65"/>
+              <path d="M90 220c10 122 90 192 210 192s200-70 210-192Z" fill="url(#ramen-bowl)"/>
+              <path d="M104 258c38 86 112 128 196 128s158-42 196-128" fill="none" stroke="#f28a72" stroke-opacity="0.35" stroke-width="5"/>
+              <path d="M126 316c64 42 284 42 348 0" fill="none" stroke="#f4d7ad" stroke-width="13"/>
+              <path d="M132 330c62 38 274 38 336 0" fill="none" stroke="#641f31" stroke-width="5"/>
+              <ellipse cx="300" cy="220" rx="210" ry="62" fill="#3d1723"/>
+              <ellipse cx="300" cy="214" rx="196" ry="53" fill="#e7b06c"/>
+              <g class="ingredient ingredient-broth">
+                <ellipse cx="300" cy="218" rx="182" ry="45" fill="#a9533d"/>
+                <ellipse cx="300" cy="214" rx="168" ry="36" fill="#c8754c"/>
+                <path d="M154 208c64-24 228-24 292 0" fill="none" stroke="#e5a05d" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+              </g>
+              <g class="ingredient ingredient-noodles" fill="none" stroke-linecap="round">
+                <g stroke="#9e622e" stroke-width="12"><path d="M154 222c44-30 82 28 126 0s82 28 126 0 58 12 76 2M164 236c44-30 82 28 126 0s82 28 126 0 58 12 76 2M190 204c34-22 66 22 100 0s66 22 100 0 58 14 84 4"/></g>
+                <g stroke="#ffd477" stroke-width="7"><path d="M154 222c44-30 82 28 126 0s82 28 126 0 58 12 76 2M164 236c44-30 82 28 126 0s82 28 126 0 58 12 76 2M190 204c34-22 66 22 100 0s66 22 100 0 58 14 84 4"/></g>
+              </g>
+              <g class="ingredient ingredient-egg" transform="translate(280 214) rotate(-12)">
+                <ellipse class="egg-white" cx="0" cy="0" rx="48" ry="31" fill="#fff0d2"/>
+                <path d="M-40 12c16 14 64 14 80 0" fill="none" stroke="#dfc59d" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+                <ellipse class="egg-yolk" cx="0" cy="0" rx="25" ry="19" fill="#ffbd45"/>
+                <ellipse class="egg-highlight" cx="-7" cy="-6" rx="9" ry="6" fill="#ffe29a" opacity="0.8"/>
+              </g>
+              <g class="ingredient ingredient-scallions" fill="none" stroke="#9bd65d" stroke-width="7">
+                <ellipse cx="398" cy="198" rx="14" ry="8" transform="rotate(18 398 198)"/>
+                <ellipse cx="430" cy="220" rx="14" ry="8" transform="rotate(-20 430 220)"/>
+                <ellipse cx="382" cy="232" rx="14" ry="8" transform="rotate(28 382 232)"/>
+                <ellipse cx="452" cy="194" rx="12" ry="7" transform="rotate(-12 452 194)"/>
+                <path d="M404 242l20-12M440 238l18-14" stroke-linecap="round"/>
+              </g>
+              <ellipse cx="300" cy="220" rx="210" ry="62" fill="none" stroke="#f37a68" stroke-width="8"/>
+              <path d="M172 376c70 26 186 26 256 0" fill="none" stroke="#3d1723" stroke-width="5" opacity="0.7"/>
+              <text x="300" y="382" text-anchor="middle" fill="#f7d8ad" font-size="28" font-family="sans-serif" letter-spacing="8">一番</text>
+              <g class="chopsticks" fill="none" stroke-linecap="round">
+                <path d="M356 188L664 22" stroke="#3b2025" stroke-width="15"/>
+                <path d="M356 188L664 22" stroke="#c17b54" stroke-width="9"/>
+                <path d="M376 204L684 38" stroke="#3b2025" stroke-width="15"/>
+                <path d="M376 204L684 38" stroke="#d3936a" stroke-width="9"/>
+                <path d="M646 30l28-12M666 46l28-12" stroke="#f2bd7d" stroke-width="3"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <section class="order-ticket" aria-labelledby="order-title">
+          <div class="ticket-head"><span>ICHIBAN / HOUSE BOWL</span><span>HOUSE SPECIAL</span></div>
+          <p class="ticket-kicker">PRINTED COUNTER INSERT</p>
+          <h2 id="order-title">Four ingredients.<br><em>One bowl.</em></h2>
+          <p class="four-note">Exactly four ingredients.<br>The rest is atmosphere.</p>
+          <fieldset class="ingredient-picker">
+            <legend>Pick an ingredient to inspect the bowl</legend>
+            <div class="ingredient-options">
+              <input type="radio" name="ingredient" id="pick-broth" checked>
+              <label for="pick-broth"><b>BASE</b> broth</label>
+              <input type="radio" name="ingredient" id="pick-noodles">
+              <label for="pick-noodles"><b>STREAM</b> noodles</label>
+              <input type="radio" name="ingredient" id="pick-egg">
+              <label for="pick-egg"><b>TOPPING</b> egg</label>
+              <input type="radio" name="ingredient" id="pick-scallions">
+              <label for="pick-scallions"><b>GARNISH</b> scallions</label>
+            </div>
+          </fieldset>
+          <p class="ticket-foot">NO SUBSTITUTIONS <span>·</span> NO SMALL TALK</p>
+        </section>
+        </div>
+
+        <section class="cyberdeck" id="cyberdeck" aria-labelledby="deck-title">
+            <div class="deck-object">
+              <svg class="deck-shell-detail deck-shell-detail-top" viewBox="0 0 140 20" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <g fill="none" stroke-linecap="round">
+                  <path d="M4 5l42-3M8 10l28-2M82 4l50 5" stroke="#b7c5c8" stroke-opacity="0.32" stroke-width="1.5"/>
+                  <path d="M92 13h38M92 16h38" stroke="#82939a" stroke-opacity="0.42"/>
+                </g>
+              </svg>
+              <svg class="deck-shell-detail deck-shell-detail-bottom" viewBox="0 0 140 20" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <g fill="none" stroke-linecap="round">
+                  <path d="M8 15l46 3M62 18l30-4M94 6l38-3" stroke="#b7c5c8" stroke-opacity="0.26" stroke-width="1.5"/>
+                  <path d="M8 5h38M8 8h38" stroke="#82939a" stroke-opacity="0.38"/>
+                </g>
+              </svg>
+              <svg class="deck-cable-art" viewBox="0 0 120 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <defs>
+                  <radialGradient id="deck-port-glow"><stop offset="0" stop-color="#ff8aa5" stop-opacity="0.9"/><stop offset="1" stop-color="#ff5c7d" stop-opacity="0"/></radialGradient>
+                  <filter id="deck-soft-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+                </defs>
+                <g class="deck-cable">
+                  <path d="M18 18C78 24 30 72 94 108" fill="none" stroke="#05090d" stroke-width="15" stroke-linecap="round"/>
+                  <path d="M18 18C78 24 30 72 94 108" fill="none" stroke="#4b2838" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M18 18C78 24 30 72 94 108" fill="none" stroke="#ff6b8b" stroke-opacity="0.42" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="18" cy="18" r="18" fill="url(#deck-port-glow)" filter="url(#deck-soft-glow)"/>
+                </g>
+              </svg>
+
+              <div class="deck-screen-ui">
+                <div class="deck-screen-head"><p>DR-07 / SHOP NET</p><p id="deck-screen-status" class="deck-screen-status" aria-hidden="true">DECK IDLE_</p></div>
+                <h2 id="deck-title">Patch the house bowl.</h2>
+                <p class="terminal-intro">Something is humming beneath the counter.</p>
+                <div id="deck-interactive" class="deck-interactive" hidden>
+                  <p class="network-intro">Poke around. Failed patches name missing uplinks and never reset progress.</p>
+                  <p id="deck-readout" class="deck-readout">BOWL ROUTE // 0/4 · HOUSE UNKNOWN · REMOTE LOCKED</p>
+                  <div id="deck-network" class="deck-network" role="group" aria-label="Ramen shop network nodes">
+                    <div class="patch-nodes" role="group" aria-label="Ingredient uplinks; activate a patched leaf to unplug it">
+                      <button type="button" data-node="broth" aria-pressed="false"><span class="node-name">broth</span><span class="node-state">unpatched</span></button>
+                      <button type="button" data-node="noodles" aria-pressed="false"><span class="node-name">noodles</span><span class="node-state">unpatched</span></button>
+                      <button type="button" data-node="egg" aria-pressed="false"><span class="node-name">egg</span><span class="node-state">unpatched</span></button>
+                      <button type="button" data-node="scallions" aria-pressed="false"><span class="node-name">scallions</span><span class="node-state">unpatched</span></button>
+                    </div>
+                    <div class="service-nodes" role="group" aria-label="Shop network services">
+                      <button type="button" data-node="tea"><span class="node-name">tea</span><span class="node-state">diagnostic</span></button>
+                      <button type="button" data-node="ichiban"><span class="node-name">ichiban</span><span class="node-state">unknown</span></button>
+                      <button type="button" data-node="remote"><span class="node-name">remote</span><span class="node-state">locked</span></button>
+                    </div>
+                  </div>
+                </div>
+                <p id="deck-response" class="deck-response" role="status" aria-live="polite" aria-atomic="true">SHOP NET // scanner asleep.</p>
+                <p id="deck-solved" class="deck-solved" hidden>TUNNEL OPEN · REMOTE HOST</p>
+                <p class="deck-noscript">Manual deck mode. The scanner needs JavaScript; the counter menu is still readable.</p>
+                <a id="deck-friend-link" class="deck-friend-link" href="https://danielrunge.dk/" hidden>Go say hi to Daniel's site <span aria-hidden="true">→</span></a>
+              </div>
+
+              <div class="deck-controls" aria-hidden="true">
+                <div class="deck-keypad">
+                  <span>1</span><span>2</span><span>3</span>
+                  <span>4</span><span>5</span><span>6</span>
+                  <span>7</span><span>8</span><span>9</span>
+                  <span class="key-function">*</span><span class="key-zero">0</span><span class="key-function">#</span>
+                </div>
+                <div class="deck-dial-cluster">
+                  <span class="deck-dial"><i></i></span>
+                  <span class="deck-dial-label">GAIN</span>
+                  <span class="deck-leds"><i></i><i></i><i></i></span>
+                </div>
+              </div>
+              <p class="deck-hardware-label" aria-hidden="true">PROPERTY OF THE COUNTER <span>·</span> KEEP DRY</p>
+              <a id="deck-connection" class="deck-connection" href="https://danielrunge.dk/" aria-label="Follow the open tunnel to Daniel's site" title="The remote host is waiting" hidden><span class="connection-light" aria-hidden="true"></span><span class="connection-mark" aria-hidden="true">D.</span></a>
+            </div>
+            <p class="deck-caption">DR-07 <span>/</span> HOUSE BOWL LINK</p>
+        </section>
       </div>
-      {{template "bowl"}}
-      <b lang="ja" aria-hidden="true"><i>ラ</i><i class="long">ー</i><i>メ</i><i>ン</i></b>
-    </div>
-  </header>
-
-  <main>
-    <div class="keys">
-      <section class="noodles">
-        <h2>Noodles</h2>
-        <ul>
-          {{- range $i, $t := .C.Languages}}
-          <li><div class="key" data-yen="{{pick $i "900" "950" "1000"}}"><span>{{$t}}</span>{{template "yen" (pick $i "900" "950" "1000")}}</div></li>
-          {{- end}}
-        </ul>
-      </section>
-      <section class="toppings">
-        <h2>Toppings</h2>
-        <ul>
-          {{- range $i, $t := .C.Interests}}
-          <li><div class="key" data-yen="{{pick $i "150" "200" "100" "80" "120" "130"}}">{{$n := pick $i "0" "1" "2" "3" "4" "5"}}{{template "topping" $n}}<span>{{$t}}</span>{{template "yen" (pick $i "150" "200" "100" "80" "120" "130")}}</div></li>
-          {{- end}}
-        </ul>
-      </section>
-      <section class="late">
-        <h2>After hours</h2>
-        <ul>
-          {{- range $i, $t := .C.Hobbies}}
-          <li><div class="key" data-yen="{{pick $i "350" "400" "550" "200" "480" "500"}}"><span>{{$t}}</span>{{template "yen" (pick $i "350" "400" "550" "200" "480" "500")}}</div></li>
-          {{- end}}
-        </ul>
-      </section>
-      <section class="sides">
-        <h2>On the house</h2>
-        <ul>
-          {{- range .C.Facts}}
-          <li><div class="key" data-yen="0"><span>{{plain .}}</span>{{template "yen" "0"}}</div></li>
-          {{- end}}
-        </ul>
-      </section>
-    </div>
-
-    <div class="controls">
-      <div class="display" hidden><span>Total</span><output id="total">¥0</output></div>
-      <div class="slots" aria-hidden="true"><div class="bill"><i></i></div><div class="coin"><i></i></div></div>
-      <a class="change" href="/{{.Next}}/" data-shuffle><i aria-hidden="true"></i><span><b lang="ja" aria-hidden="true">おつり</b>Change, for another theme</span></a>
-      <section class="plate">
-        <h2>Specifications</h2>
-        <dl>
-          <div><dt>Handle</dt><dd>{{.C.Handle}}</dd></div>
-          <div><dt>Location</dt><dd>{{.C.Location}}</dd></div>
-          <div><dt>Host</dt><dd>{{.C.Host}}</dd></div>
-          <div><dt>OS</dt><dd>{{.C.OS}}</dd></div>
-          <div><dt>Editor</dt><dd>{{.C.Editor}}</dd></div>
-          <div><dt>WM</dt><dd>{{.C.WM}}</dd></div>
-        </dl>
-      </section>
-      <section class="notice">
-        <h2>Notice</h2>
-        {{- range .C.About}}
-        <p>{{inline .}}</p>
-        {{- end}}
-      </section>
-    </div>
-
-    <section class="calls">
-      <h2>Call the staff</h2>
-      <ul>
-        {{- range .C.Links}}
-        <li><p><a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a> {{.Label}}</p>{{with .Note}}<b lang="ja" aria-hidden="true">売切</b><p class="note">{{.}}</p>{{end}}</li>
-        {{- end}}
-      </ul>
     </section>
-  </main>
 
-  <div class="tray">
-    <p id="hint">Tickets come out here</p>
-    <ul id="tickets" aria-live="polite" aria-label="Your tickets"></ul>
-  </div>
+    <div class="counter-still-life">
+      <div class="counter-shelf counter-shelf-menu">
+      <section class="wall-menu" aria-labelledby="menu-title">
+        <div class="menu-board">
+          <header class="menu-identity">
+            <p class="menu-eyebrow">TONIGHT'S REGULAR</p>
+            <p class="greeting">{{.C.Greeting}}</p>
+            <p class="owner">{{.C.Name}} <span>@{{.C.Handle}}</span></p>
+            <p>{{inline .C.Intro}}</p>
+            <p>{{inline .C.Work}}</p>
+          </header>
+          <div class="panel-heading"><p>MOUNTED WALL MENU</p><h2 id="menu-title">On the side</h2></div>
+          <div class="menu-columns">
+            <div>
+              <h3>Interests</h3>
+              <ul class="menu-list">
+                {{- range .C.Interests}}
+                <li><span>{{.}}</span></li>
+                {{- end}}
+              </ul>
+            </div>
+            <div>
+              <h3>Languages</h3>
+              <ul class="menu-list languages-list">
+                {{- range .C.Languages}}
+                <li><span>{{.}}</span></li>
+                {{- end}}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="receipt-panel" aria-labelledby="receipt-title">
+        <div class="receipt-paper">
+          <div class="panel-heading"><p>COUNTER RECEIPT</p><h2 id="receipt-title">Counter specs</h2></div>
+          <dl class="specs">
+            <div><dt>Handle</dt><dd>{{.C.Handle}}</dd></div>
+            <div><dt>Location</dt><dd>{{.C.Location}}</dd></div>
+            <div><dt>Host</dt><dd>{{.C.Host}}</dd></div>
+            <div><dt>OS</dt><dd>{{.C.OS}}</dd></div>
+            <div><dt>Editor</dt><dd>{{.C.Editor}}</dd></div>
+            <div><dt>WM</dt><dd>{{.C.WM}}</dd></div>
+          </dl>
+          <h3>House facts</h3>
+          <ul class="facts-list">
+            {{- range .C.Facts}}
+            <li>{{inline .}}</li>
+            {{- end}}
+          </ul>
+          <p class="receipt-thanks">THANK YOU · KEEP THE CHANGE</p>
+        </div>
+      </section>
+      </div>
+
+      <div class="counter-shelf counter-shelf-notes">
+      <section class="notes-panel" aria-labelledby="notes-title">
+        <span class="note-tape" aria-hidden="true"></span>
+        <div class="panel-heading"><p>PINNED NOTES</p><h2 id="notes-title">After the last bowl</h2></div>
+        <div class="about-notes">
+          {{- range .C.About}}
+          <p>{{inline .}}</p>
+          {{- end}}
+        </div>
+        <h3>Off-menu</h3>
+        <ul class="hobbies-list">
+          {{- range .C.Hobbies}}
+          <li>{{inline .}}</li>
+          {{- end}}
+        </ul>
+      </section>
+
+      <section class="contact-panel" aria-labelledby="contact-title">
+        <div class="message-tray">
+          <div class="contact-slip">
+            <div class="panel-heading"><p>MESSAGE TRAY</p><h2 id="contact-title">Leave a message</h2></div>
+            <p class="contact-intro">The counter is closed. The channel is not.</p>
+            <ul class="contact-list">
+              {{- range .C.Links}}
+              <li>
+                <a{{with .URL}} href="{{.}}"{{end}}>{{.Name}}</a>
+                <span>{{.Label}}</span>
+                {{with .Note}}<small>{{.}}</small>{{end}}
+              </li>
+              {{- end}}
+            </ul>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <footer class="back-door">
+        <p>THE RAIN IS FREE. THE REFILLS ARE NOT.</p>
+        <a href="/{{.Next}}/" data-shuffle>Back into the rain <span aria-hidden="true">→</span></a>
+      </footer>
+    </div>
+  </main>
 </div>
-</div>
-<script src="/ramen/ramen.js" defer></script>
+<script src="/{{.Theme}}/deck.js" defer></script>
 </body>
 </html>

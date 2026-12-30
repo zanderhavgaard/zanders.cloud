@@ -1,0 +1,163 @@
+/* Ramen: the content on the buttons of a meal ticket machine, the kind by the door of a ramen shop. */
+
+@font-face { font-family: "Dela Gothic One"; font-weight: 400; font-display: swap; src: url(/fonts/dela-gothic-one-400.woff2) format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 300 900; font-display: swap; src: url(/fonts/rubik-var.woff2) format("woff2"); }
+@font-face { font-family: "VT323"; font-weight: 400; font-display: swap; src: url(/fonts/vt323-400.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --tile: #bfe0dc;
+  --grout: #9cc7c2;
+  --ink: #221713;
+  --red: #c62a1c;
+  --dark-red: #9c1d12;
+  --yolk: #ffb627;
+  --lit: #fffdf6;
+  --sign: "Dela Gothic One", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); font: 400 18px/1.4 Rubik, system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 4px solid #1467d8; outline-offset: 3px; }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1 { font-family: var(--sign); font-weight: 400; line-height: 1.1; }
+i { font-style: normal; }
+
+/* A tiled wall, and the floor that the machine stands on. */
+.shop {
+  padding: 36px 16px 52px;
+  background:
+    linear-gradient(#57423a, #57423a) bottom / 100% 110px no-repeat,
+    linear-gradient(var(--grout) 3px, transparent 3px) 0 0 / 72px 72px,
+    linear-gradient(90deg, var(--grout) 3px, transparent 3px) 0 0 / 72px 72px,
+    var(--tile);
+}
+.machine {
+  max-width: 1130px;
+  margin: 0 auto;
+  padding: 18px;
+  border-radius: 18px 18px 8px 8px;
+  background: linear-gradient(90deg, #a92216, var(--red) 6% 90%, var(--dark-red));
+  box-shadow: inset 0 3px 0 #ec6a58, 14px 0 0 -4px #741208, 0 26px 30px -8px rgb(34 23 19 / 0.65);
+}
+
+/* The lit sign and the poster on top. */
+.marquee { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 28px; padding: 18px 20px 20px; border-radius: 8px 8px 0 0; background: var(--lit); box-shadow: inset 0 0 34px #ffd98a; }
+h1 { color: var(--red); font-size: clamp(32px, 4.3vw, 56px); text-align: center; text-wrap: balance; }
+.marquee span { padding: 4px 16px 8px; border-radius: 6px; background: var(--red); color: #ffffff; font: 400 36px/1.2 var(--sign); }
+.poster { display: flex; align-items: center; justify-content: space-between; gap: 12px 30px; padding: 14px 34px; background: radial-gradient(70% 110% at 62% 60%, #7d2f16, #32130c 75%); color: #ffffff; overflow: hidden; }
+.poster > div { flex: 1 1 300px; max-width: 420px; font-size: 22px; line-height: 1.35; }
+.poster p + p { margin-top: 10px; }
+.poster .hi { color: var(--yolk); font: 400 clamp(26px, 2.8vw, 34px)/1.15 var(--sign); }
+.poster > b { display: flex; flex-direction: column; color: var(--yolk); font: 400 66px/1.06 var(--sign); }
+.poster .long { transform: rotate(90deg); } /* as it is in vertical text */
+.bowl { flex: 0 1 400px; min-width: 0; margin-bottom: -26px; }
+@media (prefers-reduced-motion: no-preference) {
+  .steam path { animation: rise 5s ease-in-out infinite; }
+  .steam path:nth-child(2) { animation-delay: -1.7s; }
+  .steam path:nth-child(3) { animation-delay: -3.3s; }
+  #tickets li { animation: drop 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); }
+}
+.steam path { opacity: 0.45; }
+@keyframes rise { 0% { opacity: 0; transform: translateY(26px); } 50% { opacity: 0.5; } 100% { opacity: 0; transform: translateY(-26px); } }
+@keyframes drop { from { transform: translateY(-120px); } }
+
+/* The steel front with all the keys. */
+main { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 22px 26px; padding: 22px; background: linear-gradient(100deg, #d3dadd, #f1f4f5 35%, #dde3e6 70%, #c7d0d4); }
+.keys { display: flex; flex-direction: column; gap: 18px; }
+h2 { font-size: 18px; font-weight: 700; line-height: 1.2; }
+.keys h2 { margin-bottom: 8px; padding-left: 12px; border-left: 12px solid var(--key); }
+.keys ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.keys li { display: grid; }
+.key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  padding: 11px 10px 9px;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  background: linear-gradient(rgb(255 255 255 / 0.5), transparent 40%), var(--key);
+  box-shadow: 0 5px 0 var(--ink);
+  color: var(--ink);
+  font: 700 18px/1.15 Rubik, system-ui, sans-serif;
+  text-align: center;
+}
+button.key { cursor: pointer; }
+button.key:hover { background: var(--key); }
+button.key:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+.key span { flex-grow: 1; display: grid; place-items: center; }
+.key small { font-size: 16px; font-weight: 500; }
+.key svg { width: 46px; height: 46px; }
+.noodles { --key: var(--yolk); }
+.noodles .key { font-size: 27px; }
+.toppings { --key: #ffffff; }
+.toppings h2 { border-color: var(--ink); }
+.late { --key: #9fd0ff; }
+.sides { --key: #b6e39a; }
+.sides .key { font-size: 17px; font-weight: 600; }
+
+/* The column with the slots. */
+.controls { display: flex; flex-direction: column; gap: 18px; }
+.display { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; border: 4px solid #59636a; border-radius: 8px; background: #1b0705; color: #ff9d8c; }
+output { color: #ff4a30; font: 400 52px/1 VT323, monospace; text-shadow: 0 0 12px rgb(255 74 48 / 0.7); }
+.slots { display: flex; gap: 14px; }
+.bill, .coin { display: grid; place-items: center; height: 74px; border-radius: 8px; background: #59636a; box-shadow: inset 0 2px 0 #87929a; }
+.bill { flex: 1; }
+.bill i { width: 78%; height: 13px; border-radius: 3px; background: #15181a; box-shadow: 0 0 0 5px #3fce6b; }
+.coin { width: 82px; }
+.coin i { width: 9px; height: 42px; border-radius: 4px; background: #15181a; box-shadow: 0 0 0 9px #aeb8bd; }
+.change { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border: 3px solid var(--ink); border-radius: 9px; background: var(--ink); color: #ffffff; font-weight: 600; line-height: 1.2; text-decoration: none; }
+.change:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.change i { flex: none; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(#e3e8ea, #e3e8ea) center / 14px 44px no-repeat, #7b878e; transition: transform 0.2s; }
+.change:hover i { transform: rotate(50deg); }
+.change b { display: block; color: var(--yolk); font: 400 26px/1.2 var(--sign); }
+.plate { padding: 14px 16px 12px; border: 2px solid #59636a; border-radius: 6px; background: linear-gradient(120deg, #bcc5c9, #dbe1e4 50%, #b3bdc2); }
+dl { margin-top: 6px; }
+dl div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-top: 1px solid #87929a; }
+dd { font-weight: 700; }
+.notice { flex-grow: 1; padding: 16px 18px 18px; background: #fff27a; box-shadow: 0 3px 5px rgb(34 23 19 / 0.3); }
+.notice h2 { color: var(--dark-red); }
+.notice p { margin-top: 8px; }
+
+.calls { grid-column: 1 / -1; }
+.calls ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
+.calls li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; padding: 14px 18px; border: 3px solid var(--ink); border-radius: 9px; background: #ffffff; }
+.calls li:has(b) { background: #dcdcd8; }
+.calls a { font: 400 24px/1.3 var(--sign); }
+/* The sold out lamp. */
+.calls b { grid-row: span 2; padding: 6px 12px 9px; border-radius: 6px; background: var(--red); color: #ffffff; font: 400 25px/1.2 var(--sign); box-shadow: 0 0 14px rgb(230 50 30 / 0.8); }
+
+/* The tray that tickets fall into. With tickets in it, it stays in view while there are keys to press. */
+.tray { min-height: 146px; margin-top: 18px; padding: 16px; border-radius: 8px; background: linear-gradient(#0f0908, #2d1f1a 40%); box-shadow: inset 0 14px 14px #000000; color: #ffffff; overflow: hidden; }
+.tray.full { position: sticky; bottom: calc(var(--banner-h) + 8px); z-index: 1; }
+#hint { padding: 42px 0; text-align: center; font-size: 20px; }
+#tickets { display: flex; gap: 14px; }
+#tickets li { display: grid; grid-template-columns: 1fr auto; align-content: space-between; gap: 6px 12px; flex: none; width: 262px; min-height: 114px; padding: 11px 18px 10px; background: radial-gradient(circle at 0 50%, transparent 8px, var(--lit) 9px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 8px, var(--lit) 9px) right / 51% 100% no-repeat; color: var(--ink); }
+#tickets b { grid-column: 1 / -1; font-size: 17px; line-height: 1.2; }
+#tickets span { font: 400 20px/1.2 var(--sign); }
+#tickets small { align-self: end; font-size: 16px; }
+#tickets li:nth-child(3n + 2) { transform: rotate(1.5deg); }
+#tickets li:nth-child(3n) { transform: rotate(-2deg); }
+
+@media (max-width: 960px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .poster > b { display: none; }
+}
+@media (max-width: 640px) {
+  .shop { padding: 16px 8px 36px; }
+  .machine { padding: 10px; }
+  .poster { flex-direction: column; padding: 22px 18px 0; }
+  .poster > div { flex: none; }
+  .bowl { flex: none; width: min(100%, 330px); margin-top: -10px; }
+  main { padding: 16px 12px; }
+  .toppings ul, .late ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sides ul, .calls ul { grid-template-columns: minmax(0, 1fr); }
+  .noodles .key { font-size: 21px; }
+}
