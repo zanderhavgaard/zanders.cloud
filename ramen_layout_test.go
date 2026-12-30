@@ -230,7 +230,7 @@ func TestRamenLayoutAccessibilityRegressions(t *testing.T) {
 		links := regexp.MustCompile(`<a\b[^>]*>`).FindAllString(page, -1)
 		daniel, hidden := 0, 0
 		for _, link := range links {
-			if !strings.Contains(link, `href="https://danielrunge.dk/"`) {
+			if !strings.Contains(link, `href="https://danielrunge.dk/#ramen-bar"`) {
 				continue
 			}
 			daniel++
